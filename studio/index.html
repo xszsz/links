@@ -352,13 +352,14 @@ details[open] summary{margin-bottom:10px}
 
     <div class="card">
       <h2>النشر على بلوجر</h2>
-      <p class="hint">طريقتان، استخدم ما يناسبك. الأولى تحتاج لصق سكربت Google مرة واحدة.</p>
+      <p class="hint">طريقتان، استخدم ما يناسبك. الأولى تحتاج لصق سكربت Google مرة واحدة. التطبيق مضبوط مسبقًا على مدونة showvideoyoutube.blogspot.com.</p>
       <label class="f"><span>رابط Apps Script (ينتهي بـ /exec)</span><input id="sAsUrl" placeholder="https://script.google.com/macros/s/.../exec" type="text"/></label>
       <div class="grid2">
         <label class="f"><span>رمز الحماية (token)</span><input id="sAsToken" placeholder="اختر كلمة سر طويلة" type="password"/></label>
         <label class="f"><span>رقم المدونة (Blog ID)</span><input id="sBlogId" placeholder="1234567890123456789" type="text"/></label>
       </div>
       <label class="f"><span>بريد بلوجر للنشر (Mail2Blogger)</span><input id="sMail" placeholder="username.secret@blogger.com" type="text"/></label>
+      <div class="note" style="margin:12px 0">المدونة المضبوطة: <b>showvideoyoutube.blogspot.com</b> — الرقم <span id="blogIdNow">979382813148619785</span>. يمكن تغييره من خانة رقم المدونة أعلاه.</div>
       <div class="row"><button class="btn" id="sPub">حفظ إعدادات النشر</button><button class="btn ghost" id="sPing">اختبار Apps Script</button><span class="pill" id="sPubStat">—</span></div>
     </div>
 
@@ -407,19 +408,23 @@ function toast(msg,kind){
 function pill(el,txt,kind){el.className='pill'+(kind?' '+kind:'');el.textContent=txt;}
 
 /* ---------- settings ---------- */
-var DEF={gem:'',gemModel:'gemini-3.8-flash',oai:'',oaiModel:'gpt-4.1-mini',cmpBase:'',cmpKey:'',cmpModel:'',def:'gemini',asUrl:'',asToken:'',blogId:'',mail:''};
+var DEF={gem:'',gemModel:'gemini-3.8-flash',oai:'',oaiModel:'gpt-4.1-mini',cmpBase:'',cmpKey:'',cmpModel:'',def:'gemini',asUrl:'',asToken:'',blogId:'979382813148619785',mail:''};
+var BLOG_NAME='showvideoyoutube.blogspot.com';
 var S=DEF;
 try{var raw=localStorage.getItem(LS); if(raw){S=Object.assign({},DEF,JSON.parse(raw));}}catch(e){}
+if(!S.blogId){S.blogId=DEF.blogId; try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
 function saveS(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){toast('تعذر الحفظ في المتصفح','err');}}
 
 var F={gem:'#sGem',gemModel:'#sGemModel',oai:'#sOai',oaiModel:'#sOaiModel',cmpBase:'#sCmpBase',cmpKey:'#sCmpKey',cmpModel:'#sCmpModel',def:'#sDefault',asUrl:'#sAsUrl',asToken:'#sAsToken',blogId:'#sBlogId',mail:'#sMail'};
 function bindSettings(){
   Object.keys(F).forEach(function(k){var el=$(F[k]); if(el){el.value=S[k]||'';}});
+  var bnow=$('#blogIdNow'); if(bnow){bnow.textContent=S.blogId||DEF.blogId;}
   var has=(S.gem||S.oai||S.cmpKey);
   pill($('#sStat'),has?'محفوظ':'لم يُضبط بعد',has?'ok':'wait');
 }
 function readSettings(){
   Object.keys(F).forEach(function(k){var el=$(F[k]); if(el){S[k]=el.value.trim();}});
+  if(!S.blogId){S.blogId=DEF.blogId;}
   saveS(); fillProv(); bindSettings();
 }
 
