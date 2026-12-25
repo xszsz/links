@@ -10881,6 +10881,43 @@ idbProbe().then(function(){svBoot();},function(){svBoot();});
   refresh=function(){_v36r();if(open)paint();};
 })();
 
+/* ===== v37: a site that refuses framing goes straight to the browser ===== */
+(function(){
+  var _v37open=siteOpen;
+  siteOpen=function(u,title){
+    u=String(u==null?'':u).trim();if(!u)return;
+    try{
+      if(webNoembed(u)){try{sitesAdd(u,title);}catch(e){}openExt(u);return;}
+    }catch(e){}
+    _v37open(u,title);
+  };
+  /* the card is gone: a tab that ends up refusing hands its address to the browser
+     and closes itself, so nothing stays in the project */
+  webCardHTML=function(tab){
+    setTimeout(function(){
+      try{
+        if(!tab||!tab.url)return;
+        NOEMB[webHost(tab.url)]=Date.now();noembSave();
+        openExt(tab.url);
+        var i=TABS.indexOf(tab);if(i>=0)tvClose(i);
+      }catch(e){}
+    },0);
+    return '';
+  };
+  /* "nothing showing?" now means: open it in the browser */
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('[data-a="wbad"]'):null;
+    if(!b)return;
+    e.preventDefault();e.stopPropagation();
+    try{
+      var tb=TABS[TABI];if(!tb)return;
+      NOEMB[webHost(tb.url)]=Date.now();noembSave();
+      openExt(tb.url);
+      tvClose(TABI);
+    }catch(x){}
+  },true);
+})();
+
 })();
 
 
