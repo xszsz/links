@@ -12,6 +12,9 @@ if(t!=='light'&&t!=='dark')return;var d=document.documentElement;
 d.setAttribute('data-theme',t);d.style.colorScheme=t;
 var m=document.getElementById('metaTheme');
 if(m)m.setAttribute('content',t==='light'?'#f4f6f9':'#0a0d12');}catch(e){}})();</script>
+<script>/* in-app: the Android app loads the project with ?inapp=1 */
+(function(){try{if(/(?:^|[?&])inapp=1(?:&|$)/.test(location.search||'')){
+document.documentElement.classList.add('inapp');}}catch(e){}})();</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="روابطي">
@@ -995,6 +998,33 @@ html.boot #bootskel{animation:v35gone .01s linear 9s forwards}
 /* one behaviour: a site opens here. the sheet no longer offers a second way */
 #openSeg30,#webSeg{display:none!important}
 </style>
+<style id="v36css">
+/* ===== v36: in-app mode - the app passes ?inapp=1, the page keeps one row ===== */
+html.inapp header{padding:6px 10px 6px}
+html.inapp .top{display:none!important}
+html.inapp .stat{display:none!important}
+html.inapp .chips,html.inapp .chips2{display:none!important}
+html.inapp #cnt{display:none!important}
+html.inapp #qpill{display:none!important}
+html.inapp .sbox{display:flex!important;margin-top:0;height:48px}
+html.inapp main{padding-top:6px}
+html.inapp #moreBtn{display:none!important}
+html.inapp .mpf{display:none!important}
+#inFilter{display:none;flex:0 0 34px;width:34px;height:34px;border-radius:50%;border:0;
+  background:var(--card2);color:var(--tx2);align-items:center;justify-content:center;padding:0}
+html.inapp #inFilter{display:flex}
+#inFilter.on{background:var(--on);color:var(--onfg)}
+#inFilters{position:fixed;inset-inline:0;bottom:0;z-index:75;display:none;max-height:68vh;overflow:auto;
+  background:var(--card);border-top:1px solid var(--line);border-radius:16px 16px 0 0;
+  padding:8px 10px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -14px 34px rgba(0,0,0,.45)}
+#inFilters.on{display:block}
+#inFilters .fh{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 6px}
+#inFilters .fh b{font-size:13.5px;font-weight:800}
+#inFilters .fh button{width:30px;height:30px;border-radius:50%;border:0;background:var(--card2);
+  color:var(--tx2);font-size:13px;line-height:1}
+#inFilters .inrow{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0}
+#inFilters .inrow .chip{flex:0 0 auto}
+</style>
 </head>
 <body data-tlen="full" data-tsize="s" class="" style="">
 <header>
@@ -1008,6 +1038,7 @@ html.boot #bootskel{animation:v35gone .01s linear 9s forwards}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.2"></circle><path d="M15.2 15.2 20 20"></path></svg>
     <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" data-i18n-ph="search.ph" placeholder="قلّب في العناوين والقنوات والروابط…">
     <button id="clr" data-i18n-aria="search.clear" aria-label="مسح البحث">✕</button>
+    <button id="inFilter" type="button" aria-label="الفلاتر" title="الفلاتر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" width="18" height="18" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
   </div>
   <nav class="chips" id="chips"></nav>
   <nav class="chips2" id="chips3"></nav>
@@ -10795,6 +10826,59 @@ idbProbe().then(function(){svBoot();},function(){svBoot();});
     }
     setTimeout(done,4000);
   })();
+})();
+
+/* ===== v36: in-app mode - one row of chrome ===== */
+(function(){
+  var root=document.documentElement;
+  if(!root.classList.contains('inapp'))return;
+  var S={ar:{'inapp.filters':'\u0627\u0644\u0641\u0644\u0627\u062a\u0631'},en:{'inapp.filters':'Filters'},
+         fr:{'inapp.filters':'Filtres'},es:{'inapp.filters':'Filtros'}};
+  for(var l in S){if(!I18N[l])continue;for(var k in S[l])I18N[l][k]=S[l][k];}
+  var btn=$('inFilter');
+  var panel=document.createElement('div');
+  panel.id='inFilters';
+  document.body.appendChild(panel);
+  var open=0;
+  function clean(html){
+    var d=document.createElement('div');d.innerHTML=html;
+    var drop=d.querySelectorAll('[data-chipedit],[data-k="__ch"],[data-k="__cats"],[data-cat="__new"]');
+    for(var i=0;i<drop.length;i++){if(drop[i].parentNode)drop[i].parentNode.removeChild(drop[i]);}
+    return d.innerHTML;
+  }
+  function paint(){
+    var a=$('chips'),b=$('cchips');
+    panel.innerHTML='<div class="fh"><b>'+esc(t('inapp.filters'))+'</b>'+
+      '<button type="button" data-inx="1" aria-label="\u2715">\u2715</button></div>'+
+      '<div class="inrow">'+(a?clean(a.innerHTML):'')+'</div>'+
+      '<div class="inrow">'+(b?clean(b.innerHTML):'')+'</div>';
+  }
+  function show(){paint();panel.classList.add('on');open=1;if(btn)btn.classList.add('on');}
+  function hide(){panel.classList.remove('on');open=0;if(btn)btn.classList.remove('on');}
+  if(btn)btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(open)hide();else show();});
+  panel.addEventListener('click',function(e){
+    if(e.target.closest('[data-inx]')){hide();return;}
+    var b=e.target.closest('[data-k],[data-cat]');if(!b)return;
+    var isK=b.hasAttribute('data-k'),v=b.getAttribute(isK?'data-k':'data-cat');
+    var src=isK?$('chips'):$('cchips');if(!src)return;
+    var all=src.querySelectorAll(isK?'[data-k]':'[data-cat]'),orig=null,i;
+    for(i=0;i<all.length;i++){if(all[i].getAttribute(isK?'data-k':'data-cat')===v){orig=all[i];break;}}
+    if(orig)orig.click();
+    hide();
+  });
+  document.addEventListener('click',function(e){
+    if(!open)return;
+    if(panel.contains(e.target)||(btn&&btn.contains(e.target)))return;
+    hide();
+  },true);
+  /* one tab is not a tab strip: it only appears from the second tab on */
+  var _v36act=tvActivate;
+  tvActivate=function(i,o){
+    _v36act(i,o);
+    try{var strip=$('mpTabs');if(strip)strip.style.display=(TABS.length<2)?'none':'';}catch(e){}
+  };
+  var _v36r=refresh;
+  refresh=function(){_v36r();if(open)paint();};
 })();
 
 })();
