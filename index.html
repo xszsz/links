@@ -3367,11 +3367,14 @@ window.addEventListener('pageshow',function(ev){
   if(ev&&ev.persisted&&TABS.length)tvWake(TABI,99999);
 });
 window.addEventListener('pagehide',function(){tvSaveNow();});
+/* keep the position on disk while it plays, so a browser that kills the page
+   still comes back to the same second */
 setInterval(function(){
-  if(TABI<0)return;
-  var tb=TABS[TABI];
-  if(!tb||!tb.playing)return;
-  if(tb.mode==='media'&&tb.video&&!tb.video.paused){posSet(tb.url,tb.video.currentTime);posSave();}
+  if(TABI>=0){
+    var tb=TABS[TABI];
+    if(tb&&tb.playing&&tb.mode==='media'&&tb.video&&!tb.video.paused)posSet(tb.url,tb.video.currentTime);
+  }
+  posSave();
 },5000);
 
 function dlBlob(name,blob){
