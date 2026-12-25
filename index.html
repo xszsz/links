@@ -1157,6 +1157,67 @@ t.me/somechannel"></textarea></label>
   </div>
 </div>
 
+
+<div class="sheet" id="qSheet">
+  <div class="shd"><h2 data-i18n="q.title">لائحة التشغيل</h2><button class="x" data-close="">✕</button></div>
+  <div class="sbd">
+    <div class="hint" id="qHint"></div>
+    <div id="qList"></div>
+  </div>
+  <div class="sft"><button class="btn" id="qClear" data-i18n="q.clear">تفريغ اللائحة</button><button class="btn pri" id="qStart" data-i18n="q.start">شغّل من اللول</button></div>
+</div>
+
+<div class="sheet" id="watchSheet">
+  <div class="shd"><h2 data-i18n="w.title">سجل المشاهدة</h2><button class="x" data-close="">✕</button></div>
+  <div class="sbd" id="watchBody"></div>
+</div>
+
+<div class="sheet" id="chPageSheet">
+  <div class="shd"><h2 id="chPageTitle" dir="auto">صفحة القناة</h2><button class="x" data-close="">✕</button></div>
+  <div class="sbd" id="chPageBody"></div>
+</div>
+
+<div class="sheet" id="lockSheet">
+  <div class="shd"><h2 data-i18n="lock.title">القفل</h2><button class="x" data-close="">✕</button></div>
+  <div class="sbd" id="lockBody"></div>
+</div>
+
+<div class="sheet" id="keysSheet">
+  <div class="shd"><h2 data-i18n="keys.title">اختصارات الكيبورد</h2><button class="x" data-close="">✕</button></div>
+  <div class="sbd" id="keysBody"></div>
+</div>
+
+<div class="qbar" id="qbar">
+  <button id="qbarPrev" data-i18n-aria="q.prev" aria-label="اللي قبل">⏮</button>
+  <div class="qbt"><b id="qbarPos">—</b><span id="qbarTtl" dir="auto"></span></div>
+  <button id="qbarList" data-i18n-aria="q.title" aria-label="لائحة التشغيل">☰</button>
+  <button id="qbarStop" data-i18n-aria="q.stop" aria-label="وقّف التشغيل بالتتابع">✕</button>
+</div>
+
+<div class="lockov" id="lockOv" role="dialog" aria-modal="true" aria-labelledby="lockTtl">
+  <div class="lockbox">
+    <div class="lockico">🔒</div>
+    <h2 id="lockTtl" data-i18n="lock.locked">روابطي مقفول</h2>
+    <div class="lockmsg" id="lockMsg" data-i18n="lock.enter">دخل الرمز باش تفتح</div>
+    <div class="lockdots" id="lockDots"></div>
+    <div class="lockpad" id="lockPad">
+      <button type="button" data-lk="1">1</button><button type="button" data-lk="2">2</button><button type="button" data-lk="3">3</button>
+      <button type="button" data-lk="4">4</button><button type="button" data-lk="5">5</button><button type="button" data-lk="6">6</button>
+      <button type="button" data-lk="7">7</button><button type="button" data-lk="8">8</button><button type="button" data-lk="9">9</button>
+      <button type="button" data-lk="0" class="lk0">0</button><button type="button" data-lk="del" class="lkdel" data-i18n="lock.del">مسح</button>
+    </div>
+    <div class="lockalt">
+      <button type="button" id="lockBio" style="display:none">افتح بالبصمة</button>
+      <button type="button" id="lockForgot" data-i18n="lock.forgot">نسيت الرمز؟</button>
+    </div>
+    <div class="lockrec" id="lockRec">
+      <input id="lockRecIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" maxlength="16" data-i18n-ph="lock.recPh" placeholder="رمز الاسترجاع">
+      <div class="row"><button type="button" id="lockRecGo" class="pri" data-i18n="lock.recBtn">حل</button><button type="button" id="lockRecNo" data-i18n="lock.back">رجوع</button></div>
+    </div>
+  </div>
+</div>
+
+
 <div class="mp" id="mp">
   <div class="mph">
     <button id="mpMin" class="mphb" aria-label="الرئيسية" title="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="M3.4 10.4 12 3.5l8.6 6.9"/><path d="M5.8 9.6V20.4h12.4V9.6"/><path d="M9.8 20.4v-5.3h4.4v5.3"/></svg></button>
@@ -7925,30 +7986,9 @@ if($('mpTabs'))$('mpTabs').addEventListener('click',function(){
 });
 
 
-/* ---------- go ---------- */
-try{ensureToken();}catch(e){}
-applyI18N();
-renderSortSeg();
-applyLayout();
-applySearchMode();
-applyTitleLen();
-try{healData();}catch(e){}
-refresh();
-try{shareBootWhenReady();}catch(e){}
-svEnvInit();
-try{renderSoundSeg();}catch(e){}
-try{renderSB();}catch(e){}
-idbProbe().then(function(){svBoot();},function(){svBoot();});
-})();
 
+/* ===== brave launch (moved inside the app scope so its helpers exist) ===== */
 
-</script>
-<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><symbol id="plyr-airplay" viewBox="0 0 18 18"><path d="M16 1H2a1 1 0 00-1 1v10a1 1 0 001 1h3v-2H3V3h12v8h-2v2h3a1 1 0 001-1V2a1 1 0 00-1-1z"></path><path d="M4 17h10l-5-6z"></path></symbol><symbol id="plyr-captions-off" viewBox="0 0 18 18"><path d="M1 1c-.6 0-1 .4-1 1v11c0 .6.4 1 1 1h4.6l2.7 2.7c.2.2.4.3.7.3.3 0 .5-.1.7-.3l2.7-2.7H17c.6 0 1-.4 1-1V2c0-.6-.4-1-1-1H1zm4.52 10.15c1.99 0 3.01-1.32 3.28-2.41l-1.29-.39c-.19.66-.78 1.45-1.99 1.45-1.14 0-2.2-.83-2.2-2.34 0-1.61 1.12-2.37 2.18-2.37 1.23 0 1.78.75 1.95 1.43l1.3-.41C8.47 4.96 7.46 3.76 5.5 3.76c-1.9 0-3.61 1.44-3.61 3.7 0 2.26 1.65 3.69 3.63 3.69zm7.57 0c1.99 0 3.01-1.32 3.28-2.41l-1.29-.39c-.19.66-.78 1.45-1.99 1.45-1.14 0-2.2-.83-2.2-2.34 0-1.61 1.12-2.37 2.18-2.37 1.23 0 1.78.75 1.95 1.43l1.3-.41c-.28-1.15-1.29-2.35-3.25-2.35-1.9 0-3.61 1.44-3.61 3.7 0 2.26 1.65 3.69 3.63 3.69z" fill-rule="evenodd" fill-opacity=".5"></path></symbol><symbol id="plyr-captions-on" viewBox="0 0 18 18"><path d="M1 1c-.6 0-1 .4-1 1v11c0 .6.4 1 1 1h4.6l2.7 2.7c.2.2.4.3.7.3.3 0 .5-.1.7-.3l2.7-2.7H17c.6 0 1-.4 1-1V2c0-.6-.4-1-1-1H1zm4.52 10.15c1.99 0 3.01-1.32 3.28-2.41l-1.29-.39c-.19.66-.78 1.45-1.99 1.45-1.14 0-2.2-.83-2.2-2.34 0-1.61 1.12-2.37 2.18-2.37 1.23 0 1.78.75 1.95 1.43l1.3-.41C8.47 4.96 7.46 3.76 5.5 3.76c-1.9 0-3.61 1.44-3.61 3.7 0 2.26 1.65 3.69 3.63 3.69zm7.57 0c1.99 0 3.01-1.32 3.28-2.41l-1.29-.39c-.19.66-.78 1.45-1.99 1.45-1.14 0-2.2-.83-2.2-2.34 0-1.61 1.12-2.37 2.18-2.37 1.23 0 1.78.75 1.95 1.43l1.3-.41c-.28-1.15-1.29-2.35-3.25-2.35-1.9 0-3.61 1.44-3.61 3.7 0 2.26 1.65 3.69 3.63 3.69z" fill-rule="evenodd"></path></symbol><symbol id="plyr-download" viewBox="0 0 18 18"><path d="M9 13c.3 0 .5-.1.7-.3L15.4 7 14 5.6l-4 4V1H8v8.6l-4-4L2.6 7l5.7 5.7c.2.2.4.3.7.3zm-7 2h14v2H2z"></path></symbol><symbol id="plyr-enter-fullscreen" viewBox="0 0 18 18"><path d="M10 3h3.6l-4 4L11 8.4l4-4V8h2V1h-7zM7 9.6l-4 4V10H1v7h7v-2H4.4l4-4z"></path></symbol><symbol id="plyr-exit-fullscreen" viewBox="0 0 18 18"><path d="M1 12h3.6l-4 4L2 17.4l4-4V17h2v-7H1zM16 .6l-4 4V1h-2v7h7V6h-3.6l4-4z"></path></symbol><symbol id="plyr-fast-forward" viewBox="0 0 18 18"><path d="M7.875 7.171L0 1v16l7.875-6.171V17L18 9 7.875 1z"></path></symbol><symbol id="plyr-logo-vimeo" viewBox="0 0 18 18"><path d="M17 5.3c-.1 1.6-1.2 3.7-3.3 6.4-2.2 2.8-4 4.2-5.5 4.2-.9 0-1.7-.9-2.4-2.6C5 10.9 4.4 6 3 6c-.1 0-.5.3-1.2.8l-.8-1c.8-.7 3.5-3.4 4.7-3.5 1.2-.1 2 .7 2.3 2.5.3 2 .8 6.1 1.8 6.1.9 0 2.5-3.4 2.6-4 .1-.9-.3-1.9-2.3-1.1.8-2.6 2.3-3.8 4.5-3.8 1.7.1 2.5 1.2 2.4 3.3z"></path></symbol><symbol id="plyr-logo-youtube" viewBox="0 0 18 18"><path d="M16.8 5.8c-.2-1.3-.8-2.2-2.2-2.4C12.4 3 9 3 9 3s-3.4 0-5.6.4C2 3.6 1.3 4.5 1.2 5.8 1 7.1 1 9 1 9s0 1.9.2 3.2c.2 1.3.8 2.2 2.2 2.4C5.6 15 9 15 9 15s3.4 0 5.6-.4c1.4-.3 2-1.1 2.2-2.4.2-1.3.2-3.2.2-3.2s0-1.9-.2-3.2zM7 12V6l5 3-5 3z"></path></symbol><symbol id="plyr-muted" viewBox="0 0 18 18"><path d="M12.4 12.5l2.1-2.1 2.1 2.1 1.4-1.4L15.9 9 18 6.9l-1.4-1.4-2.1 2.1-2.1-2.1L11 6.9 13.1 9 11 11.1zM3.786 6.008H.714C.286 6.008 0 6.31 0 6.76v4.512c0 .452.286.752.714.752h3.072l4.071 3.858c.5.3 1.143 0 1.143-.602V2.752c0-.601-.643-.977-1.143-.601L3.786 6.008z"></path></symbol><symbol id="plyr-pause" viewBox="0 0 18 18"><path d="M6 1H3c-.6 0-1 .4-1 1v14c0 .6.4 1 1 1h3c.6 0 1-.4 1-1V2c0-.6-.4-1-1-1zm6 0c-.6 0-1 .4-1 1v14c0 .6.4 1 1 1h3c.6 0 1-.4 1-1V2c0-.6-.4-1-1-1h-3z"></path></symbol><symbol id="plyr-pip" viewBox="0 0 18 18"><path d="M13.293 3.293L7.022 9.564l1.414 1.414 6.271-6.271L17 7V1h-6z"></path><path d="M13 15H3V5h5V3H2a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1v-6h-2v5z"></path></symbol><symbol id="plyr-play" viewBox="0 0 18 18"><path d="M15.562 8.1L3.87.225c-.818-.562-1.87 0-1.87.9v15.75c0 .9 1.052 1.462 1.87.9L15.563 9.9c.584-.45.584-1.35 0-1.8z"></path></symbol><symbol id="plyr-restart" viewBox="0 0 18 18"><path d="M9.7 1.2l.7 6.4 2.1-2.1c1.9 1.9 1.9 5.1 0 7-.9 1-2.2 1.5-3.5 1.5-1.3 0-2.6-.5-3.5-1.5-1.9-1.9-1.9-5.1 0-7 .6-.6 1.4-1.1 2.3-1.3l-.6-1.9C6 2.6 4.9 3.2 4 4.1 1.3 6.8 1.3 11.2 4 14c1.3 1.3 3.1 2 4.9 2 1.9 0 3.6-.7 4.9-2 2.7-2.7 2.7-7.1 0-9.9L16 1.9l-6.3-.7z"></path></symbol><symbol id="plyr-rewind" viewBox="0 0 18 18"><path d="M10.125 1L0 9l10.125 8v-6.171L18 17V1l-7.875 6.171z"></path></symbol><symbol id="plyr-settings" viewBox="0 0 18 18"><path d="M16.135 7.784a2 2 0 01-1.23-2.969c.322-.536.225-.998-.094-1.316l-.31-.31c-.318-.318-.78-.415-1.316-.094a2 2 0 01-2.969-1.23C10.065 1.258 9.669 1 9.219 1h-.438c-.45 0-.845.258-.997.865a2 2 0 01-2.969 1.23c-.536-.322-.999-.225-1.317.093l-.31.31c-.318.318-.415.781-.093 1.317a2 2 0 01-1.23 2.969C1.26 7.935 1 8.33 1 8.781v.438c0 .45.258.845.865.997a2 2 0 011.23 2.969c-.322.536-.225.998.094 1.316l.31.31c.319.319.782.415 1.316.094a2 2 0 012.969 1.23c.151.607.547.865.997.865h.438c.45 0 .845-.258.997-.865a2 2 0 012.969-1.23c.535.321.997.225 1.316-.094l.31-.31c.318-.318.415-.781.094-1.316a2 2 0 011.23-2.969c.607-.151.865-.547.865-.997v-.438c0-.451-.26-.846-.865-.997zM9 12a3 3 0 110-6 3 3 0 010 6z"></path></symbol><symbol id="plyr-volume" viewBox="0 0 18 18"><path d="M15.6 3.3c-.4-.4-1-.4-1.4 0-.4.4-.4 1 0 1.4C15.4 5.9 16 7.4 16 9c0 1.6-.6 3.1-1.8 4.3-.4.4-.4 1 0 1.4.2.2.5.3.7.3.3 0 .5-.1.7-.3C17.1 13.2 18 11.2 18 9s-.9-4.2-2.4-5.7z"></path><path d="M11.282 5.282a.909.909 0 000 1.316c.735.735.995 1.458.995 2.402 0 .936-.425 1.917-.995 2.487a.909.909 0 000 1.316c.145.145.636.262 1.018.156a.725.725 0 00.298-.156C13.773 11.733 14.13 10.16 14.13 9c0-.17-.002-.34-.011-.51-.053-.992-.319-2.005-1.522-3.208a.909.909 0 00-1.316 0zm-7.496.726H.714C.286 6.008 0 6.31 0 6.76v4.512c0 .452.286.752.714.752h3.072l4.071 3.858c.5.3 1.143 0 1.143-.602V2.752c0-.601-.643-.977-1.143-.601L3.786 6.008z"></path></symbol></svg>
-<style>
-  #mpBrave{font-size:12px;padding-left:4px;padding-right:4px}
-  #mpBrave[hidden]{display:none!important}
-  </style>
-  <script id="brave-launch-v1">
     (function(){
         var HINT_KEY='linksBraveHintV1';
         var words={
@@ -7976,7 +8016,1140 @@ idbProbe().then(function(){svBoot();},function(){svBoot();});
       document.addEventListener('click',function(e){var x=e.target.closest('#mpBrave, #actList [data-a="brave"]');if(!x)return;e.preventDefault();e.stopPropagation();var raw=x.id==='mpBrave'&&TABS[TABI]?TABS[TABI].url:(typeof cur!=='undefined'&&items[cur]?items[cur].u:'');if(x.id!=='mpBrave')hideSheets();launch(raw);},true);
       update();
     })();
-  </script>
+  
+/* ================= v29: queue, duplicate merge, watch log, lock, channel page, keyboard ================= */
+(function(){
+  var T={
+    en:{'q.title':'Playlist queue','q.add':'Add to the queue','q.added':'{n} added to the queue',
+      'q.playFrom':'Play from here in order','q.playSel':'Play these in order','q.clear':'Empty the queue','q.start':'Play from the top',
+      'q.count':'{i} of {n}','q.end':'The queue finished','q.stop':'Stop playing in order','q.off':'Playing in order stopped',
+      'q.empty':'The queue is empty. Add videos from ⋮ or from multi-select.','q.none':'No video in this selection',
+      'q.hint':'These play one after another. Tap one to start from it.','q.rm':'Remove from the queue','q.one':'Add at least two videos.','q.already':'Already in the queue',
+      'q.prev':'Previous','q.more':'Playlist queue','q.n':' · {n}',
+      'dup.same':'Same video','dup.sameUrl':'Same link','dup.merge':'Merge','dup.mergeAll':'Merge every group',
+      'dup.stay':'Stays','dup.go':'Goes','dup.confirm':'{n} duplicate links will go. Each group keeps one link, and the categories, notes and tags of the others are added to it. Nothing is lost, and there is an undo.',
+      'dup.merged':'{n} links merged',
+      'w.title':'Watch log','w.total':'All time','w.today':'Today','w.week':'Last 7 days','w.ch':'Most watched channels',
+      'w.items':'What you return to most','w.empty':'Nothing recorded yet.','w.hint':'Only time played on this device is recorded. Nothing is sent anywhere.',
+      'w.reset':'Clear the log','w.resetQ':'The whole watch log is cleared from this device. Your links stay.','w.times':'{n}×','w.h':'{n}h','w.m':'{n}m','w.s':'{n}s',
+      'lock.title':'Lock','lock.locked':'Your links are locked','lock.enter':'Enter the PIN to open','lock.wrong':'That PIN is not right.',
+      'lock.on':'The lock is on','lock.off':'The lock is off','lock.set':'Turn the lock on','lock.change':'Change the PIN',
+      'lock.turnOff':'Turn the lock off','lock.now':'Lock now','lock.pin':'PIN (4 digits or more)','lock.pin2':'Repeat the PIN',
+      'lock.short':'Too short: 4 digits or more.','lock.mismatch':'The two PINs are different.',
+      'lock.onOk':'The lock is on. From now on the PIN is asked every time.','lock.offOk':'The lock is off.',
+      'lock.recTitle':'Recovery code','lock.recBody':'Keep this code somewhere safe. If you forget the PIN, this is what opens it. It will not be shown again.',
+      'lock.recCopy':'Copy','lock.recPh':'Recovery code','lock.recBtn':'Open','lock.recBad':'That recovery code is not right.',
+      'lock.recOk':'Opened. Now set a new PIN.','lock.forgot':'Forgot the PIN?','lock.back':'Back',
+      'lock.bio':'Open with fingerprint','lock.bioNo':'This device does not offer fingerprint in the browser.',
+      'lock.bioFail':'The fingerprint check did not work. Use the PIN.','lock.bioAdd':'Add fingerprint','lock.bioRm':'Remove fingerprint',
+      'lock.bioOn':'Fingerprint is on','lock.bioOff':'Fingerprint is off',
+      'lock.note':'The lock stops someone else opening the project from this device. It is not file encryption: whoever has the file itself can still open it with other tools.',
+      'lock.need':'Enter the current PIN to change or turn it off.','lock.wrongCur':'That current PIN is not right.','lock.save':'Saved',
+      'lock.pinLen':'The PIN must be 4 to 8 digits.','lock.digits':'Numbers only.','lock.del':'Del',
+      'chp.title':'Channel page','chp.open':'Channel page','chp.n':'{n} videos from this channel','chp.playAll':'Play all of them in order',
+      'chp.empty':'No video from this channel is in the file.',
+      'keys.title':'Keyboard shortcuts','keys.hint':'These work on a computer. Press ? anywhere to show this list.',
+      'keys.play':'Play / pause','keys.seek':'Back or forward 5 seconds (Shift: 10)','keys.move':'Previous / next video','keys.full':'Fullscreen',
+      'keys.tabs':'Switch tab (1 to 9)','keys.close':'Close the video or the panel','keys.search':'Search','keys.ch':'Channel page of the playing video','keys.help':'This list',
+      'keys.more':'Keyboard shortcuts'},
+    fr:{'q.title':'File de lecture','q.add':'Ajouter à la file','q.added':'{n} ajoutés à la file','q.playFrom':'Lire d’ici dans l’ordre',
+      'q.playSel':'Lire dans l’ordre','q.clear':'Vider la file','q.start':'Lire depuis le début','q.count':'{i} sur {n}','q.end':'La file est terminée',
+      'q.stop':'Arrêter la lecture dans l’ordre','q.off':'Lecture dans l’ordre arrêtée','q.empty':'La file est vide. Ajoutez des vidéos depuis ⋮ ou la sélection.',
+      'q.none':'Aucune vidéo dans cette sélection','q.hint':'Elles se lisent l’une après l’autre. Touchez-en une pour commencer là.',
+      'q.rm':'Retirer de la file','q.one':'Ajoutez au moins deux vidéos.','q.already':'Déjà dans la file','q.prev':'Précédent','q.more':'File de lecture','q.n':' · {n}',
+      'dup.same':'Même vidéo','dup.sameUrl':'Même lien','dup.merge':'Fusionner','dup.mergeAll':'Fusionner tous les groupes',
+      'dup.stay':'Reste','dup.go':'Part','dup.confirm':'{n} liens en double vont partir. Chaque groupe garde un lien, et les catégories, notes et étiquettes des autres y sont ajoutées. Rien ne se perd, et il y a un retour.',
+      'dup.merged':'{n} liens fusionnés',
+      'w.title':'Historique','w.total':'Total','w.today':'Aujourd’hui','w.week':'7 derniers jours','w.ch':'Chaînes les plus vues',
+      'w.items':'Ce que vous revoyez le plus','w.empty':'Rien enregistré pour l’instant.','w.hint':'Seul le temps lu sur cet appareil est enregistré. Rien n’est envoyé.',
+      'w.reset':'Effacer l’historique','w.resetQ':'Tout l’historique est effacé de cet appareil. Vos liens restent.','w.times':'{n}×','w.h':'{n} h','w.m':'{n} min','w.s':'{n} s',
+      'lock.title':'Verrou','lock.locked':'Vos liens sont verrouillés','lock.enter':'Entrez le code pour ouvrir','lock.wrong':'Ce code n’est pas le bon.',
+      'lock.on':'Le verrou est actif','lock.off':'Le verrou est inactif','lock.set':'Activer le verrou','lock.change':'Changer le code',
+      'lock.turnOff':'Désactiver le verrou','lock.now':'Verrouiller','lock.pin':'Code (4 chiffres ou plus)','lock.pin2':'Répétez le code',
+      'lock.short':'Trop court : 4 chiffres ou plus.','lock.mismatch':'Les deux codes sont différents.',
+      'lock.onOk':'Le verrou est actif. Le code sera demandé à chaque ouverture.','lock.offOk':'Le verrou est désactivé.',
+      'lock.recTitle':'Code de secours','lock.recBody':'Gardez ce code en lieu sûr. Si vous oubliez le code, c’est lui qui ouvre. Il ne sera plus affiché.',
+      'lock.recCopy':'Copier','lock.recPh':'Code de secours','lock.recBtn':'Ouvrir','lock.recBad':'Ce code de secours n’est pas le bon.',
+      'lock.recOk':'Ouvert. Définissez un nouveau code.','lock.forgot':'Code oublié ?','lock.back':'Retour',
+      'lock.bio':'Ouvrir par empreinte','lock.bioNo':'Cet appareil n’offre pas l’empreinte dans le navigateur.',
+      'lock.bioFail':'La vérification par empreinte a échoué. Utilisez le code.','lock.bioAdd':'Ajouter l’empreinte','lock.bioRm':'Retirer l’empreinte',
+      'lock.bioOn':'Empreinte activée','lock.bioOff':'Empreinte désactivée',
+      'lock.note':'Le verrou empêche quelqu’un d’autre d’ouvrir le projet depuis cet appareil. Ce n’est pas du chiffrement : celui qui a le fichier peut l’ouvrir autrement.',
+      'lock.need':'Entrez le code actuel pour le changer ou le désactiver.','lock.wrongCur':'Ce code actuel n’est pas le bon.','lock.save':'Enregistré',
+      'lock.pinLen':'Le code doit faire de 4 à 8 chiffres.','lock.digits':'Chiffres seulement.','lock.del':'Eff',
+      'chp.title':'Page de la chaîne','chp.open':'Page de la chaîne','chp.n':'{n} vidéos de cette chaîne','chp.playAll':'Tout lire dans l’ordre',
+      'chp.empty':'Aucune vidéo de cette chaîne dans le fichier.',
+      'keys.title':'Raccourcis clavier','keys.hint':'Ils marchent sur ordinateur. Appuyez sur ? pour afficher cette liste.',
+      'keys.play':'Lecture / pause','keys.seek':'Reculer ou avancer de 5 s (Maj : 10)','keys.move':'Vidéo précédente / suivante','keys.full':'Plein écran',
+      'keys.tabs':'Changer d’onglet (1 à 9)','keys.close':'Fermer la vidéo ou le panneau','keys.search':'Rechercher','keys.ch':'Page de la chaîne de la vidéo','keys.help':'Cette liste',
+      'keys.more':'Raccourcis clavier'},
+    es:{'q.title':'Cola de reproducción','q.add':'Añadir a la cola','q.added':'{n} añadidos a la cola','q.playFrom':'Reproducir desde aquí en orden',
+      'q.playSel':'Reproducir en orden','q.clear':'Vaciar la cola','q.start':'Reproducir desde el principio','q.count':'{i} de {n}','q.end':'La cola terminó',
+      'q.stop':'Parar la reproducción en orden','q.off':'Reproducción en orden parada','q.empty':'La cola está vacía. Añade vídeos desde ⋮ o desde la selección.',
+      'q.none':'Ningún vídeo en esta selección','q.hint':'Se reproducen uno tras otro. Toca uno para empezar por él.',
+      'q.rm':'Quitar de la cola','q.one':'Añade al menos dos vídeos.','q.already':'Ya está en la cola','q.prev':'Anterior','q.more':'Cola de reproducción','q.n':' · {n}',
+      'dup.same':'Mismo vídeo','dup.sameUrl':'Mismo enlace','dup.merge':'Fusionar','dup.mergeAll':'Fusionar todos los grupos',
+      'dup.stay':'Se queda','dup.go':'Se va','dup.confirm':'Se irán {n} enlaces duplicados. Cada grupo conserva un enlace, y las categorías, notas y etiquetas de los demás se le añaden. No se pierde nada, y hay deshacer.',
+      'dup.merged':'{n} enlaces fusionados',
+      'w.title':'Historial','w.total':'Total','w.today':'Hoy','w.week':'Últimos 7 días','w.ch':'Canales más vistos',
+      'w.items':'A lo que más vuelves','w.empty':'Nada registrado todavía.','w.hint':'Solo se registra el tiempo visto en este dispositivo. No se envía nada.',
+      'w.reset':'Borrar el historial','w.resetQ':'Se borra todo el historial de este dispositivo. Tus enlaces se quedan.','w.times':'{n}×','w.h':'{n} h','w.m':'{n} min','w.s':'{n} s',
+      'lock.title':'Bloqueo','lock.locked':'Tus enlaces están bloqueados','lock.enter':'Introduce el PIN para abrir','lock.wrong':'Ese PIN no es correcto.',
+      'lock.on':'El bloqueo está activo','lock.off':'El bloqueo está desactivado','lock.set':'Activar el bloqueo','lock.change':'Cambiar el PIN',
+      'lock.turnOff':'Desactivar el bloqueo','lock.now':'Bloquear ahora','lock.pin':'PIN (4 dígitos o más)','lock.pin2':'Repite el PIN',
+      'lock.short':'Demasiado corto: 4 dígitos o más.','lock.mismatch':'Los dos PIN son distintos.',
+      'lock.onOk':'El bloqueo está activo. Se pedirá el PIN cada vez.','lock.offOk':'El bloqueo está desactivado.',
+      'lock.recTitle':'Código de recuperación','lock.recBody':'Guarda este código en un lugar seguro. Si olvidas el PIN, es lo que abre. No se volverá a mostrar.',
+      'lock.recCopy':'Copiar','lock.recPh':'Código de recuperación','lock.recBtn':'Abrir','lock.recBad':'Ese código no es correcto.',
+      'lock.recOk':'Abierto. Ahora pon un PIN nuevo.','lock.forgot':'¿Olvidaste el PIN?','lock.back':'Volver',
+      'lock.bio':'Abrir con huella','lock.bioNo':'Este dispositivo no ofrece huella en el navegador.',
+      'lock.bioFail':'La huella no funcionó. Usa el PIN.','lock.bioAdd':'Añadir huella','lock.bioRm':'Quitar huella',
+      'lock.bioOn':'Huella activada','lock.bioOff':'Huella desactivada',
+      'lock.note':'El bloqueo impide que otra persona abra el proyecto desde este dispositivo. No es cifrado: quien tenga el archivo puede abrirlo de otra forma.',
+      'lock.need':'Introduce el PIN actual para cambiarlo o desactivarlo.','lock.wrongCur':'Ese PIN actual no es correcto.','lock.save':'Guardado',
+      'lock.pinLen':'El PIN debe tener de 4 a 8 dígitos.','lock.digits':'Solo números.','lock.del':'Borrar',
+      'chp.title':'Página del canal','chp.open':'Página del canal','chp.n':'{n} vídeos de este canal','chp.playAll':'Reproducirlos todos en orden',
+      'chp.empty':'Ningún vídeo de este canal está en el archivo.',
+      'keys.title':'Atajos de teclado','keys.hint':'Funcionan en el ordenador. Pulsa ? para ver esta lista.',
+      'keys.play':'Reproducir / pausar','keys.seek':'Atrás o adelante 5 s (Mayús: 10)','keys.move':'Vídeo anterior / siguiente','keys.full':'Pantalla completa',
+      'keys.tabs':'Cambiar de pestaña (1 a 9)','keys.close':'Cerrar el vídeo o el panel','keys.search':'Buscar','keys.ch':'Página del canal del vídeo','keys.help':'Esta lista',
+      'keys.more':'Atajos de teclado'}
+  };
+  for(var l in T){if(!I18N[l])continue;for(var k in T[l])I18N[l][k]=T[l][k];}
+})();
+(function(){
+  var A={
+    'q.title':'لائحة التشغيل','q.add':'زيد للائحة التشغيل','q.added':'تزاد {n} فلائحة التشغيل',
+    'q.playFrom':'شغّل من هنا بالتتابع','q.playSel':'شغّلهم بالتتابع','q.clear':'تفريغ اللائحة','q.start':'شغّل من اللول',
+    'q.count':'{i} من {n}','q.end':'خلصات اللائحة','q.stop':'وقّف التشغيل بالتتابع','q.off':'توقف التشغيل بالتتابع',
+    'q.empty':'اللائحة خاوية. زيد فيديوهات من ⋮ ولا من التحديد المتعدد.','q.none':'ما كاين حتى فيديو فهاد الاختيار',
+    'q.hint':'هادو كيتشغّلو واحد من بعد واحد. دوس على واحد باش تبدا منو.','q.rm':'حيّد من اللائحة','q.one':'زيد جوج فيديوهات على الأقل.','q.already':'كاين ديجا فلائحة',
+    'q.prev':'اللي قبل','q.more':'لائحة التشغيل','q.n':' · {n}',
+    'dup.same':'نفس الفيديو','dup.sameUrl':'نفس الرابط','dup.merge':'دمج','dup.mergeAll':'دمج كل المجموعات',
+    'dup.stay':'كيبقى','dup.go':'كيتحيّد',
+    'dup.confirm':'غادي يتحيدو {n} روابط مكررة. كل مجموعة كيبقى فيها رابط واحد، وكيتزادو فيه الأقسام والملاحظات والوسوم ديال الباقي. ما كاين حتى حاجة كتضيع، وكاين زر رجوع.',
+    'dup.merged':'تدمجو {n} روابط',
+    'w.title':'سجل المشاهدة','w.total':'المجموع كامل','w.today':'اليوم','w.week':'آخر 7 أيام','w.ch':'أكثر القنوات',
+    'w.items':'أكثر اللي كترجع ليه','w.empty':'ما تسجلت حتى مشاهدة دابا.',
+    'w.hint':'كيتسجل غير الوقت اللي كتشغّل فيه الفيديو فهاد الجهاز. ما كيتصيفطش لحتى بلاصة.',
+    'w.reset':'مسح السجل','w.resetQ':'غادي يتمسح سجل المشاهدة كامل من هاد الجهاز. الروابط ما كتتمسحش.',
+    'w.times':'{n} مرة','w.h':'{n} س','w.m':'{n} د','w.s':'{n} ث',
+    'lock.title':'القفل','lock.locked':'روابطي مقفول','lock.enter':'دخل الرمز باش تفتح','lock.wrong':'الرمز ماشي هو.',
+    'lock.on':'القفل شاعل','lock.off':'القفل مطفي','lock.set':'شغّل القفل','lock.change':'بدّل الرمز',
+    'lock.turnOff':'طفّي القفل','lock.now':'قفل دابا','lock.pin':'الرمز (4 أرقام على الأقل)','lock.pin2':'عاود الرمز',
+    'lock.short':'الرمز قصير: 4 أرقام على الأقل.','lock.mismatch':'الرمزين ماشي كيفكيف.',
+    'lock.onOk':'القفل شاعل. من دابا كل مرة كتحل المشروع كيطلب الرمز.','lock.offOk':'القفل تطفي.',
+    'lock.recTitle':'رمز الاسترجاع','lock.recBody':'حافظ على هاد الرمز فبلاصة آمنة. إلا نسيتي الرمز، هو اللي كيحل ليك الباب. ما غاديش يبان مرة أخرى.',
+    'lock.recCopy':'نسخ','lock.recPh':'رمز الاسترجاع','lock.recBtn':'حل','lock.recBad':'رمز الاسترجاع ماشي هو.',
+    'lock.recOk':'تحل. دابا بدّل الرمز.','lock.forgot':'نسيت الرمز؟','lock.back':'رجوع',
+    'lock.bio':'افتح بالبصمة','lock.bioNo':'هاد الجهاز ما كيدعمش البصمة فالمتصفح.',
+    'lock.bioFail':'ما قدرناش نتحققو من البصمة. دخل الرمز.','lock.bioAdd':'زيد البصمة','lock.bioRm':'حيّد البصمة',
+    'lock.bioOn':'البصمة شاعلة','lock.bioOff':'البصمة مطفية',
+    'lock.note':'القفل كيمنع شي واحد آخر يفتح المشروع من هاد الجهاز. ماشي تشفير للملف: اللي عندو الملف نفسو كيقدر يحلو بأدوات أخرى.',
+    'lock.need':'دخل الرمز الحالي باش تبدلو ولا تطفيه.','lock.wrongCur':'الرمز الحالي ماشي هو.','lock.save':'تسجّل',
+    'lock.pinLen':'الرمز خاصو يكون من 4 حتى 8 أرقام.','lock.digits':'أرقام غير.','lock.del':'مسح',
+    'chp.title':'صفحة القناة','chp.open':'صفحة القناة','chp.n':'{n} فيديو من هاد القناة','chp.playAll':'شغّلهم كاملين بالتتابع',
+    'chp.empty':'ما كاين حتى فيديو لهاد القناة فالملف.',
+    'keys.title':'اختصارات الكيبورد','keys.hint':'كتخدم فالكمبيوتر. دوس على ? فاي بلاصة باش تبان هاد اللائحة.',
+    'keys.play':'تشغيل / توقيف','keys.seek':'رجّع ولا قدّم 5 ثواني (Shift = 10)','keys.move':'الفيديو اللي قبل / اللي من بعد',
+    'keys.full':'شاشة كاملة','keys.tabs':'بدّل التبويب (1 حتى 9)','keys.close':'سدّ الفيديو ولا النافذة','keys.search':'قلّب',
+    'keys.ch':'صفحة القناة ديال الفيديو اللي كيتشغّل','keys.help':'هاد اللائحة','keys.more':'اختصارات الكيبورد'
+  };
+  for(var k in A)I18N.ar[k]=A[k];
+})();
+
+/* ---------- v29: playlist queue ---------- */
+var QKEY29='linksQ29';
+var Q29={ids:[],i:-1,on:false};
+(function(){try{var o=JSON.parse(localStorage.getItem(QKEY29)||'null');if(o&&o.ids&&typeof o.ids.length==='number')Q29={ids:o.ids,i:(typeof o.i==='number'?o.i:-1),on:!!o.on};}catch(e){}})();
+function qSave29(){try{localStorage.setItem(QKEY29,JSON.stringify({ids:Q29.ids,i:Q29.i,on:Q29.on}));}catch(e){}}
+function qPlayable29(it){return !!it&&(it.k==='video'||it.k==='short'||!!mediaExt(it.u));}
+function qList29(){
+  var by={},out=[],i,it;
+  for(i=0;i<items.length;i++)by[items[i].id]=items[i];
+  for(i=0;i<Q29.ids.length;i++){it=by[Q29.ids[i]];if(it&&qPlayable29(it))out.push(it);}
+  return out;
+}
+function qPaint29(){
+  var bar=$('qbar');if(!bar)return;
+  var on=!!(Q29.on&&Q29.ids.length);
+  bar.classList.toggle('on',on);
+  if(!on)return;
+  var L=qList29(),cur=L[Q29.i];
+  var pos=$('qbarPos'),ttl=$('qbarTtl');
+  if(pos)pos.textContent=t('q.count',{i:Math.min(Math.max(Q29.i+1,1),L.length),n:L.length});
+  if(ttl)ttl.textContent=cur?titleOf(cur):'';
+}
+function qPlayAt29(idx){
+  var L=qList29();
+  if(idx<0||idx>=L.length)return false;
+  var it=L[idx],old=TABI;
+  Q29.i=idx;Q29.on=true;qSave29();qPaint29();
+  Q_OPENING29=true;
+  tvOpen(it.u,titleOf(it));
+  Q_OPENING29=false;
+  if(TABS.length>1&&old>=0&&old<TABS.length&&TABS[old]&&uKey(TABS[old].url)!==uKey(it.u))tvClose(old);
+  qPaint29();
+  return true;
+}
+function qSet29(list,start){
+  var ids=[],seen={},i,it;
+  for(i=0;i<list.length;i++){it=list[i];if(!qPlayable29(it)||seen[it.id])continue;seen[it.id]=1;ids.push(it.id);}
+  Q29.ids=ids;Q29.i=(start==null?-1:start);Q29.on=false;
+  qSave29();qPaint29();
+  return ids.length;
+}
+function qAdd29(list){
+  var seen={},n=0,i,it;
+  for(i=0;i<Q29.ids.length;i++)seen[Q29.ids[i]]=1;
+  for(i=0;i<list.length;i++){it=list[i];if(!qPlayable29(it)||seen[it.id])continue;seen[it.id]=1;Q29.ids.push(it.id);n++;}
+  qSave29();qPaint29();
+  return n;
+}
+function qOrderedSel29(){
+  var sel={},out=[],i,its=selItems();
+  for(i=0;i<its.length;i++)sel[its[i].id]=1;
+  for(i=0;i<LASTIDX.length;i++){var it=items[LASTIDX[i]];if(it&&sel[it.id])out.push(it);}
+  return out;
+}
+function qFromHere29(i){
+  var it=items[i];
+  if(!qPlayable29(it)){say(t('q.none'),null,'err');return;}
+  var L=[],k=-1,j,x;
+  for(j=0;j<LASTIDX.length;j++){
+    x=items[LASTIDX[j]];
+    if(qPlayable29(x)){L.push(x);if(LASTIDX[j]===i)k=L.length-1;}
+  }
+  if(k<0){L=[it];k=0;}
+  if(L.length<2){qSet29([it],0);qPlayAt29(0);return;}
+  qSet29(L,k);
+  qPlayAt29(k);
+}
+function renderQ29(){
+  var L=qList29(),box=$('qList');if(!box)return;
+  var hint=$('qHint');if(hint)hint.textContent=L.length?t('q.hint'):t('q.empty');
+  var st=$('qStart'),cl=$('qClear');
+  if(st)st.disabled=!L.length;
+  if(cl)cl.disabled=!L.length;
+  var h='';
+  for(var i=0;i<L.length;i++){
+    var it=L[i];
+    h+='<div class="chprow'+(i===Q29.i&&Q29.on?' cur':'')+'">'+
+      '<button class="p" data-qi="'+i+'" type="button"><span class="n">'+(i+1)+'</span>'+
+      (it.th?'<img src="'+esc(it.th)+'" loading="lazy" decoding="async" alt="" onerror="this.style.display=\'none\'">':'<span class="ph2"></span>')+
+      '<span class="t2" dir="auto">'+esc(titleOf(it))+'</span></button>'+
+      '<button class="x2" data-qrm="'+esc(it.id)+'" type="button" aria-label="'+esc(t('q.rm'))+'">✕</button></div>';
+  }
+  box.innerHTML=h;
+}
+function openQ29(){renderQ29();showSheet('qSheet');}
+function qMore29(){
+  var b=$('mQNow');
+  if(b){var L=qList29();b.textContent=L.length?t('q.n',{n:L.length}):'';}
+}
+(function(){
+  var bar=$('qbar');
+  if(bar)bar.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button'):null;if(!b)return;
+    var id=b.id;
+    if(id==='qbarPrev'){if(Q29.i>0)qPlayAt29(Q29.i-1);else say(t('q.none'),null,'err');}
+    else if(id==='qbarList'){openQ29();}
+    else if(id==='qbarStop'){Q29.on=false;Q29.i=-1;qSave29();qPaint29();say(t('q.off'));}
+  });
+  var qs=$('qSheet');
+  if(qs)qs.addEventListener('click',function(e){
+    var p=e.target.closest?e.target.closest('[data-qi]'):null;
+    if(p){qPlayAt29(parseInt(p.getAttribute('data-qi'),10));hideSheets();return;}
+    var r=e.target.closest?e.target.closest('[data-qrm]'):null;
+    if(r){
+      var id=r.getAttribute('data-qrm'),at=Q29.ids.indexOf(id);
+      if(at>=0){Q29.ids.splice(at,1);if(Q29.i>=at&&Q29.i>0)Q29.i--;qSave29();qPaint29();renderQ29();}
+    }
+  });
+  var st=$('qStart');if(st)st.onclick=function(){if(qList29().length)qPlayAt29(0);hideSheets();};
+  var cl=$('qClear');if(cl)cl.onclick=function(){Q29.ids=[];Q29.i=-1;Q29.on=false;qSave29();qPaint29();renderQ29();say(t('q.clear'));};
+})();
+/* opening a video from outside the queue either moves the queue to it or stops the queue */
+var Q_OPENING29=false;
+var _tvOpen29=tvOpen;
+tvOpen=function(u,title){
+  _tvOpen29(u,title);
+  if(Q_OPENING29){Q_OPENING29=false;return;}
+  if(!Q29.on||!Q29.ids.length)return;
+  var L=qList29(),k=uKey(u),i;
+  for(i=0;i<L.length;i++){if(uKey(L[i].u)===k){Q29.i=i;qSave29();qPaint29();return;}}
+  Q29.on=false;qSave29();qPaint29();
+};
+/* the queue takes over when a video ends; autoplay-next still runs when it is empty */
+var _autoNext29=autoNext;
+autoNext=function(){
+  if(Q29.on&&Q29.ids.length){
+    if(qPlayAt29(Q29.i+1))return true;
+    Q29.on=false;qSave29();qPaint29();
+    say(t('q.end'),null,'tap');
+    return false;
+  }
+  return _autoNext29();
+};
+/* bulk bar: play the selection in order */
+(function(){
+  var bulkEl=$('bulk'),done=bulkEl?bulkEl.querySelector('[data-b="done"]'):null;
+  if(!bulkEl||!done)return;
+  var b=document.createElement('button');
+  b.id='bulkQ29';b.setAttribute('data-b','q29');b.type='button';
+  b.setAttribute('data-i18n-aria','q.playSel');b.setAttribute('aria-label','تشغيل بالتتابع');
+  b.textContent='▶';
+  bulkEl.insertBefore(b,done);
+  bulkEl.addEventListener('click',function(e){
+    var hit=e.target.closest?e.target.closest('[data-b="q29"]'):null;if(!hit)return;
+    var its=qOrderedSel29();
+    if(!its.length){say(t('q.none'),null,'err');return;}
+    qSet29(its,0);qPlayAt29(0);exitSel();
+  });
+})();
+
+/* ---------- v29: duplicate merge (same video in different forms) ---------- */
+function shortUrl29(u){
+  var s=String(u||'').replace(/^https?:\/\//,'').replace(/^www\./,'');
+  return s.length>46?s.slice(0,46)+'…':s;
+}
+function dupKind29(g){
+  var k=uKey(items[g[0]].u);
+  return k.indexOf('yt:')===0?'dup.same':'dup.sameUrl';
+}
+function dupMergeGroup29(g){
+  var keep=dupKeep(g),k=items[keep],gset={},i,j,x;
+  if(k.g)for(i=0;i<k.g.length;i++)gset[k.g[i]]=1;
+  var note=k.no||'',tags=(k.tg||[]).slice(),th=k.th||'',p=k.p||0,best=null;
+  for(i=0;i<g.length;i++){
+    if(g[i]===keep)continue;
+    x=items[g[i]];
+    if(x.g)for(j=0;j<x.g.length;j++)gset[x.g[j]]=1;
+    if(!note&&x.no)note=x.no;
+    if(x.tg)for(j=0;j<x.tg.length;j++)if(tags.indexOf(x.tg[j])<0)tags.push(x.tg[j]);
+    if(!th&&x.th)th=x.th;
+    if(x.p)p=1;
+    if((!k.t||looksBad(k.t))&&x.t&&!looksBad(x.t))best=x;
+  }
+  k.g=Object.keys(gset);
+  if(note)k.no=note;
+  if(tags.length)k.tg=tags;
+  if(th)k.th=th;
+  if(p)k.p=p;
+  if(best){k.t=best.t;if(!k.a&&best.a)k.a=best.a;if(!k.s&&best.s)k.s=best.s;}
+  return k;
+}
+function dupMergeAll29(gs){
+  var snap=serializeItems(),kill={},n=0,i,j;
+  for(i=0;i<gs.length;i++){
+    var g=gs[i],keep=dupKeep(g);
+    dupMergeGroup29(g);
+    for(j=0;j<g.length;j++){if(g[j]!==keep){kill[items[g[j]].id]=1;n++;}}
+  }
+  if(!n)return 0;
+  var keepArr=[];
+  for(i=0;i<items.length;i++)if(!kill[items[i].id])keepArr.push(items[i]);
+  items=keepArr;
+  for(var sid in kill)if(state.sel[sid])delete state.sel[sid];
+  refresh();touch();
+  if($('dupSheet').classList.contains('on'))renderDup();
+  say(t('dup.merged',{n:n}),function(){
+    items=itemsFrom(snap);refresh();touch();
+    if($('dupSheet').classList.contains('on'))renderDup();
+  },'save');
+  return n;
+}
+function dupConfirm29(gs){
+  var n=0,i;
+  for(i=0;i<gs.length;i++)n+=gs[i].length-1;
+  if(!n){say(t('dup.none'),null,'err');return;}
+  confirmSheet(t('dup.mergeAll'),t('dup.confirm',{n:n}),t('act.yes'),function(){dupMergeAll29(gs);});
+}
+renderDup=function(){
+  var gs=dupGroups(),extras=0,i,j;
+  for(i=0;i<gs.length;i++)extras+=gs[i].length-1;
+  var hint=$('dupHint');
+  if(hint)hint.textContent=gs.length?t('dup.groups',{g:gs.length,n:extras}):t('dup.none');
+  var one=$('dupOne');
+  if(one){one.disabled=!gs.length;one.textContent=t('dup.mergeAll');}
+  var box=$('dupList');if(!box)return;
+  var h='';
+  for(i=0;i<gs.length;i++){
+    var g=gs[i],keep=dupKeep(g);
+    h+='<div class="dupgrp"><div class="duphd"><span class="b">'+g.length+'</span><span class="u">'+esc(t(dupKind29(g)))+'</span></div>';
+    for(j=0;j<g.length;j++){
+      var it=items[g[j]],isk=(g[j]===keep);
+      h+='<div class="duprow'+(isk?' keep':'')+'"><span class="tag">'+esc(isk?t('dup.stay'):t('dup.go'))+'</span>'+
+         '<span class="dt" dir="auto">'+esc(titleOf(it))+'</span>'+
+         '<span class="du" dir="ltr">'+esc(shortUrl29(it.u))+'</span></div>';
+    }
+    h+='<div class="dupf"><button class="btn" type="button" data-dgm="'+i+'">'+esc(t('dup.merge'))+'</button></div></div>';
+  }
+  box.innerHTML=h;
+};
+(function(){
+  /* the old list listener deleted on one tap; replace the node so only the confirm path is left */
+  var old=$('dupList');
+  if(old&&old.parentNode){
+    var nw=old.cloneNode(false);
+    old.parentNode.replaceChild(nw,old);
+    nw.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-dgm]'):null;if(!b)return;
+      var gs=dupGroups(),idx=parseInt(b.getAttribute('data-dgm'),10);
+      if(!gs[idx])return;
+      dupConfirm29([gs[idx]]);
+    });
+  }
+  var one=$('dupOne');
+  if(one)one.onclick=function(){var gs=dupGroups();if(!gs.length)return;dupConfirm29(gs);};
+})();
+
+/* ---------- v29: watch log ---------- */
+var WKEY29='linksWatch29';
+var W29={total:0,items:{},ch:{},days:{}};
+(function(){try{var o=JSON.parse(localStorage.getItem(WKEY29)||'null');if(o&&typeof o==='object')W29={total:o.total||0,items:o.items||{},ch:o.ch||{},days:o.days||{}};}catch(e){}})();
+var W_DIRTY29=false;
+function wFlush29(){if(!W_DIRTY29)return;W_DIRTY29=false;try{localStorage.setItem(WKEY29,JSON.stringify(W29));}catch(e){}}
+function wSave29(){W_DIRTY29=true;}
+setInterval(wFlush29,5000);
+window.addEventListener('pagehide',wFlush29);
+window.addEventListener('visibilitychange',function(){if(document.hidden)wFlush29();});
+var W_IDX29={n:-1,by:null};
+function wIndex29(){
+  if(W_IDX29.n!==items.length){
+    var by={},i;
+    for(i=0;i<items.length;i++)by[uKey(items[i].u)]=items[i];
+    W_IDX29={n:items.length,by:by};
+  }
+  return W_IDX29.by;
+}
+function wItemByKey29(k){var by=wIndex29();return by[k]||null;}
+function wItemOf29(u){return wItemByKey29(uKey(u));}
+function wTick29(u,secs){
+  if(!(secs>0)||secs>25)return;
+  var k=uKey(u);if(!k)return;
+  var r=W29.items[k]||(W29.items[k]={s:0,c:0,t:0});
+  r.s+=secs;r.t=Date.now();
+  W29.total+=secs;
+  var d=today();W29.days[d]=(W29.days[d]||0)+secs;
+  var it=wItemByKey29(k),chn=it?chNameOf(it):'';
+  if(chn){var c=W29.ch[chn]||(W29.ch[chn]={s:0,c:0});c.s+=secs;}
+  wSave29();
+}
+function wCount29(u){
+  var k=uKey(u);if(!k)return;
+  var r=W29.items[k]||(W29.items[k]={s:0,c:0,t:0});
+  r.c++;r.t=Date.now();
+  var it=wItemByKey29(k),chn=it?chNameOf(it):'';
+  if(chn){var c=W29.ch[chn]||(W29.ch[chn]={s:0,c:0});c.c++;}
+  wSave29();
+}
+/* YouTube reports its own position; media elements report theirs */
+window.addEventListener('message',function(e){
+  var o=e.data;
+  if(typeof o==='string'){if(o.charAt(0)!=='{')return;try{o=JSON.parse(o);}catch(_){return;}}
+  if(!o||o.event!=='infoDelivery'||!o.info)return;
+  var tab=null,i;
+  for(i=0;i<TABS.length;i++){var tb=TABS[i];if(!tb.frame||!e.source)continue;try{if(tb.frame.contentWindow===e.source){tab=tb;break;}}catch(_){}}
+  if(!tab)return;
+  var ct=o.info.currentTime,st=o.info.playerState;
+  if(typeof ct!=='number')return;
+  if(st===1){
+    if(typeof tab._ct29==='number'&&ct>tab._ct29)wTick29(tab.url,ct-tab._ct29);
+    if(!tab._p29){tab._p29=1;wCount29(tab.url);}
+    tab._ct29=ct;
+  }else{
+    if(tab._p29)tab._p29=0;
+    tab._ct29=(st===0?0:ct);
+  }
+});
+var _tvPaint29=tvPaint;
+tvPaint=function(tab,o){
+  _tvPaint29(tab,o);
+  try{
+    var el=tab&&tab.video;
+    if(el&&!el._w29){
+      el._w29=1;
+      el.addEventListener('timeupdate',function(){
+        var ct=el.currentTime;
+        if(typeof tab._ct29==='number'&&ct>tab._ct29&&(ct-tab._ct29)<25)wTick29(tab.url,ct-tab._ct29);
+        tab._ct29=ct;
+      });
+      el.addEventListener('playing',function(){if(!tab._p29){tab._p29=1;wCount29(tab.url);}});
+      el.addEventListener('pause',function(){tab._p29=0;wFlush29();});
+      el.addEventListener('ended',function(){tab._p29=0;tab._ct29=0;wFlush29();});
+    }
+  }catch(e){}
+};
+function wDur29(s){
+  s=Math.round(s||0);
+  if(s<1)return '—';
+  var h=Math.floor(s/3600),m=Math.floor((s%3600)/60);
+  if(h)return t('w.h',{n:h})+' '+t('w.m',{n:m});
+  if(m)return t('w.m',{n:m});
+  return t('w.s',{n:s});
+}
+function wSum29(days){
+  var s=0,t0=new Date(),i;
+  for(i=0;i<days;i++){
+    var d=new Date(t0.getTime()-i*86400000),p=function(n){return (n<10?'0':'')+n;};
+    s+=W29.days[d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())]||0;
+  }
+  return s;
+}
+function wPaint29(){
+  var box=$('watchBody');if(!box)return;
+  var h='',i,k,it;
+  h+='<div class="kv"><span>'+esc(t('w.total'))+'</span><b>'+esc(wDur29(W29.total))+'</b></div>';
+  h+='<div class="kv"><span>'+esc(t('w.today'))+'</span><b>'+esc(wDur29(wSum29(1)))+'</b></div>';
+  h+='<div class="kv"><span>'+esc(t('w.week'))+'</span><b>'+esc(wDur29(wSum29(7)))+'</b></div>';
+  var chs=[];
+  for(k in W29.ch)chs.push({n:k,s:W29.ch[k].s,c:W29.ch[k].c});
+  chs.sort(function(a,b){return b.s-a.s;});
+  h+='<div class="hint" style="margin:14px 0 4px;font-weight:800">'+esc(t('w.ch'))+'</div>';
+  if(!chs.length)h+='<div class="hint">'+esc(t('w.empty'))+'</div>';
+  for(i=0;i<chs.length&&i<12;i++)h+='<div class="kv"><span dir="auto">'+esc(chs[i].n)+'</span><b>'+esc(wDur29(chs[i].s))+'</b></div>';
+  var its=[];
+  for(k in W29.items)its.push({k:k,s:W29.items[k].s,c:W29.items[k].c,t:W29.items[k].t});
+  its.sort(function(a,b){return b.c-a.c||b.s-a.s;});
+  h+='<div class="hint" style="margin:14px 0 4px;font-weight:800">'+esc(t('w.items'))+'</div>';
+  if(!its.length)h+='<div class="hint">'+esc(t('w.empty'))+'</div>';
+  for(i=0;i<its.length&&i<12;i++){
+    it=wItemByKey29(its[i].k);
+    var ttl=it?titleOf(it):shortUrl29(its[i].k);
+    h+='<div class="chprow"><button class="p" type="button" data-wi="'+esc(its[i].k)+'"'+(it?'':' disabled')+'>'+
+       '<span class="n">'+(i+1)+'</span>'+
+       (it&&it.th?'<img src="'+esc(it.th)+'" loading="lazy" decoding="async" alt="" onerror="this.style.display=\'none\'">':'<span class="ph2"></span>')+
+       '<span class="t2" dir="auto">'+esc(ttl)+'</span></button>'+
+       '<span class="n" style="flex:0 0 46px">'+esc(t('w.times',{n:its[i].c}))+'</span></div>';
+  }
+  h+='<div class="hint" style="margin-top:14px">'+esc(t('w.hint'))+'</div>';
+  h+='<div class="acts wreset"><button type="button" data-wx="reset"><i>🗑</i>'+esc(t('w.reset'))+'</button></div>';
+  box.innerHTML=h;
+}
+function openWatch29(){wPaint29();showSheet('watchSheet');}
+(function(){
+  var box=$('watchBody');if(!box)return;
+  box.addEventListener('click',function(e){
+    var r=e.target.closest?e.target.closest('[data-wx="reset"]'):null;
+    if(r){
+      confirmSheet(t('w.reset'),t('w.resetQ'),t('act.yes'),function(){
+        W29={total:0,items:{},ch:{},days:{}};W_DIRTY29=true;wFlush29();wPaint29();
+        say(t('lock.save'),null,'save');
+      });
+      return;
+    }
+    var p=e.target.closest?e.target.closest('[data-wi]'):null;
+    if(!p)return;
+    var it=wItemByKey29(p.getAttribute('data-wi'));
+    if(!it)return;
+    hideSheets();tvOpen(it.u,titleOf(it));
+  });
+})();
+
+/* ---------- v29: channel page ---------- */
+function chPageList29(key){
+  var out=[],i,it;
+  for(i=0;i<items.length;i++){
+    it=items[i];
+    if(!qPlayable29(it))continue;
+    if(chKeyOf(it)===key)out.push(it);
+  }
+  return out;
+}
+function chPageRow29(it,i,curKey){
+  return '<div class="chprow'+(uKey(it.u)===curKey?' cur':'')+'">'+
+    '<button class="p" type="button" data-cpi="'+esc(it.id)+'"><span class="n">'+(i+1)+'</span>'+
+    (it.th?'<img src="'+esc(it.th)+'" loading="lazy" decoding="async" alt="" onerror="this.style.display=\'none\'">':'<span class="ph2"></span>')+
+    '<span class="t2" dir="auto">'+esc(titleOf(it))+'</span></button></div>';
+}
+function openChPage29(key,curUrl){
+  var arr=chIndex(),ent=null,i;
+  for(i=0;i<arr.length;i++)if(arr[i].key===key){ent=arr[i];break;}
+  var L=chPageList29(key),curKey=curUrl?uKey(curUrl):'';
+  var ttl=$('chPageTitle');
+  if(ttl)ttl.textContent=ent?ent.name:(key||t('chp.title'));
+  var h='';
+  if(ent){
+    h+='<div class="chpTop">'+chAvatarHTML(ent)+'<div style="min-width:0">'+
+       '<div class="chname" dir="auto">'+esc(ent.name)+'</div>'+
+       (chHandleOf(ent)?'<div class="chhandle" dir="ltr">'+esc(chHandleOf(ent))+'</div>':'')+
+       '<div class="chcount">'+esc(t('chp.n',{n:L.length}))+'</div></div></div>';
+  }
+  if(L.length){
+    h+='<div class="acts"><button type="button" data-cpx="play"><i>▶</i>'+esc(t('chp.playAll'))+'</button>'+
+       (ent&&ent.url?'<button type="button" data-cpx="open"><i>↗</i>'+esc(t('ch.open'))+'</button>':'')+'</div>';
+    h+='<div style="margin-top:6px">';
+    for(i=0;i<L.length;i++)h+=chPageRow29(L[i],i,curKey);
+    h+='</div>';
+  }else{
+    h+='<div class="hint">'+esc(t('chp.empty'))+'</div>';
+  }
+  var body=$('chPageBody');
+  if(!body)return;
+  body.innerHTML=h;
+  body.setAttribute('data-chk29',key);
+  showSheet('chPageSheet');
+}
+(function(){
+  var body=$('chPageBody');if(!body)return;
+  body.addEventListener('click',function(e){
+    var p=e.target.closest?e.target.closest('[data-cpi]'):null;
+    if(p){
+      var id=p.getAttribute('data-cpi'),it=null,i;
+      for(i=0;i<items.length;i++)if(items[i].id===id){it=items[i];break;}
+      if(it){hideSheets();tvOpen(it.u,titleOf(it));}
+      return;
+    }
+    var x=e.target.closest?e.target.closest('[data-cpx]'):null;
+    if(!x)return;
+    var key=body.getAttribute('data-chk29')||'',L=chPageList29(key),arr=chIndex(),ent=null,i2;
+    for(i2=0;i2<arr.length;i2++)if(arr[i2].key===key){ent=arr[i2];break;}
+    if(x.getAttribute('data-cpx')==='play'){
+      if(!L.length)return;
+      qSet29(L,0);qPlayAt29(0);hideSheets();
+    }else if(ent&&ent.url){openExt(ent.url);}
+  });
+})();
+/* a button on every channel card opens its page */
+var _chCardHTML29=chCardHTML;
+chCardHTML=function(e){
+  var h=_chCardHTML29(e);
+  var cnt='<div class="chcount">'+esc(t('ch.n',{n:e.count}))+'</div>';
+  var btn='<button class="chcount chpg" type="button" data-chpg="'+esc(e.key)+'" aria-label="'+esc(t('chp.open'))+'" title="'+esc(t('chp.open'))+'">'+esc(t('ch.n',{n:e.count}))+' ›</button>';
+  if(h.indexOf(cnt)>=0)h=h.replace(cnt,btn);
+  return h;
+};
+(function(){
+  var cl=$('chList');if(!cl)return;
+  cl.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-chpg]'):null;if(!b)return;
+    e.preventDefault();e.stopPropagation();
+    openChPage29(b.getAttribute('data-chpg'),'');
+  });
+})();
+/* and from any video's ⋮ menu */
+var _openActions29=openActions;
+openActions=function(i){
+  _openActions29(i);
+  var it=items[i];if(!it)return;
+  var box=$('actList');if(!box)return;
+  var extra='';
+  if(qPlayable29(it)){
+    extra+='<button type="button" data-a="q29add"><i>＋</i>'+esc(t('q.add'))+'</button>';
+    extra+='<button type="button" data-a="q29from"><i>▶</i>'+esc(t('q.playFrom'))+'</button>';
+  }
+  var ck=chKeyOf(it);
+  if(ck)extra+='<button type="button" data-a="chp29"><i>📺</i>'+esc(t('chp.open'))+'</button>';
+  if(extra)box.insertAdjacentHTML('beforeend',extra);
+};
+(function(){
+  var box=$('actList');if(!box)return;
+  box.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-a]'):null;if(!b)return;
+    var a=b.getAttribute('data-a');
+    if(a==='q29add'){
+      var n=qAdd29([items[cur]]);
+      hideSheets();
+      say(n?t('q.added',{n:n}):t('q.already'),null,n?'save':'err');
+      qMore29();
+    }else if(a==='q29from'){
+      var ci=cur;hideSheets();qFromHere29(ci);qMore29();
+    }else if(a==='chp29'){
+      var ci2=cur,it=items[ci2];if(!it)return;
+      hideSheets();openChPage29(chKeyOf(it),it.u);
+    }
+  });
+})();
+
+/* ---------- v29: keyboard shortcuts ---------- */
+function tvPlayState29(tab){
+  if(!tab)return false;
+  if(tab.mode==='media'&&tab.video)return !tab.video.paused;
+  return !!tab._p29;
+}
+function tvToggle29(){
+  var tab=TABS[TABI];if(!tab)return;
+  if(tab.mode==='media'&&tab.video){
+    try{if(tab.video.paused)tab.video.play();else tab.video.pause();}catch(e){}
+    return;
+  }
+  if(tab.frame&&(tab.mode==='yt'||tab.mode==='ytlist')){
+    var playing=tvPlayState29(tab);
+    tvCmd(tab,playing?'pauseVideo':'playVideo',[]);
+    tab._p29=playing?0:1;
+  }
+}
+function tvSeek29(d){
+  var tab=TABS[TABI];if(!tab)return;
+  if(tab.mode==='media'&&tab.video){
+    try{tab.video.currentTime=Math.max(0,Math.min(tab.video.duration||1e9,tab.video.currentTime+d));}catch(e){}
+    return;
+  }
+  if(tab.frame){
+    var ct=(typeof tab._ct29==='number'?tab._ct29:0),to=Math.max(0,ct+d);
+    tvCmd(tab,'seekTo',[to,true]);
+    tab._ct29=to;
+  }
+}
+function quiet29(p){try{if(p&&p.catch)p.catch(function(){});}catch(e){}}
+function tvFull29(){
+  var tab=TABS[TABI];if(!tab)return;
+  var d=document;
+  if(d.fullscreenElement){try{quiet29(d.exitFullscreen());}catch(e){}return;}
+  if(tab.plyr&&tab.plyr.fullscreen){try{quiet29(tab.plyr.fullscreen.toggle());return;}catch(e){}}
+  var el=tab.video||tab.frame;
+  if(el&&el.requestFullscreen){try{quiet29(el.requestFullscreen());}catch(e){}}
+}
+var KEYS29=[['Space','keys.play'],['← →','keys.seek'],['↑ ↓','keys.move'],['F','keys.full'],['1-9','keys.tabs'],['C','keys.ch'],['Esc','keys.close'],['/','keys.search'],['?','keys.help']];
+function openKeys29(){
+  var box=$('keysBody');if(!box)return;
+  var h='<div class="hint" style="margin-bottom:8px">'+esc(t('keys.hint'))+'</div>',i;
+  for(i=0;i<KEYS29.length;i++)h+='<div class="keyrow"><kbd>'+esc(KEYS29[i][0])+'</kbd><span>'+esc(t(KEYS29[i][1]))+'</span></div>';
+  box.innerHTML=h;
+  showSheet('keysSheet');
+}
+function typing29(e){
+  var el=e.target;if(!el)return false;
+  var tag=String(el.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select')return true;
+  if(el.isContentEditable)return true;
+  return false;
+}
+document.addEventListener('keydown',function(e){
+  if(document.body.classList.contains('locked')){
+    if(e.target&&e.target.id==='lockRecIn')return;
+    var k0=e.key;
+    if(/^[0-9]$/.test(k0)){e.preventDefault();lkPress29(k0);}
+    else if(k0==='Backspace'){e.preventDefault();lkPress29('del');}
+    else if(k0==='Enter'){e.preventDefault();lkTry29();}
+    return;
+  }
+  if(typing29(e))return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  var k=e.key;
+  if(k==='?'||(k==='/'&&e.shiftKey)){e.preventDefault();openKeys29();return;}
+  if(document.body.classList.contains('sheetopen')){
+    if(k==='Escape'){e.preventDefault();hideSheets();}
+    return;
+  }
+  var tab=TABS[TABI];
+  if(k===' '&&tab){e.preventDefault();tvToggle29();return;}
+  if(k==='ArrowLeft'&&tab){e.preventDefault();tvSeek29(e.shiftKey?-10:-5);return;}
+  if(k==='ArrowRight'&&tab){e.preventDefault();tvSeek29(e.shiftKey?10:5);return;}
+  if(k==='ArrowUp'&&tab){e.preventDefault();tvNeighbor(-1);return;}
+  if(k==='ArrowDown'&&tab){e.preventDefault();tvNeighbor(1);return;}
+  if((k==='f'||k==='F')&&tab){e.preventDefault();tvFull29();return;}
+  if(k==='Escape'&&tab){e.preventDefault();tvClose(TABI);return;}
+  if(k==='/'){
+    e.preventDefault();
+    if(document.body.classList.contains('sicon'))openSov();
+    else if($('q')){try{$('q').focus();}catch(_){}}
+    return;
+  }
+  if((k==='c'||k==='C')&&tab){
+    var cit=null,ci;
+    for(ci=0;ci<items.length;ci++)if(uKey(items[ci].u)===uKey(tab.url)){cit=items[ci];break;}
+    if(cit){e.preventDefault();openChPage29(chKeyOf(cit),cit.u);}
+    return;
+  }
+  if(/^[1-9]$/.test(k)&&TABS.length>1){
+    var n=parseInt(k,10)-1;
+    if(n<TABS.length){e.preventDefault();tvActivate(n,{auto:false});}
+  }
+});
+
+/* ---------- v29: lock (PIN on every device, fingerprint where the browser offers it) ---------- */
+var LKEY29='linksLock29';
+var LK29={on:false,pin:'',salt:'',len:4,rec:'',bio:0,cred:''};
+(function(){try{var o=JSON.parse(localStorage.getItem(LKEY29)||'null');if(o&&typeof o==='object')LK29={on:!!o.on,pin:o.pin||'',salt:o.salt||'',len:o.len||4,rec:o.rec||'',bio:o.bio||0,cred:o.cred||''};}catch(e){}})();
+function lkSave29(){try{localStorage.setItem(LKEY29,JSON.stringify(LK29));}catch(e){}}
+function lkSalt29(){var s='',i,ch='abcdefghijkmnpqrstuvwxyz23456789';for(i=0;i<10;i++)s+=ch.charAt(Math.floor(Math.random()*ch.length));return s;}
+function lkCode29(){var s='',i,ch='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';for(i=0;i<8;i++)s+=ch.charAt(Math.floor(Math.random()*ch.length));return s;}
+function lkHash29(v,salt){
+  var s=String(salt)+'|'+String(v)+'|links29',a=5381,b=52711,i,r;
+  for(r=0;r<2500;r++){
+    for(i=0;i<s.length;i++){var c=s.charCodeAt(i);a=((a*33)^c)>>>0;b=((b*37)+c)>>>0;}
+    s=a.toString(36)+b.toString(36);
+  }
+  return a.toString(36)+'.'+b.toString(36);
+}
+var LK_IN29='';
+function lkDots29(){
+  var d=$('lockDots');if(!d)return;
+  var n=Math.max(LK29.len||4,4),h='',i;
+  for(i=0;i<n;i++)h+='<i'+(i<LK_IN29.length?' class="f"':'')+'></i>';
+  d.innerHTML=h;
+}
+function lkMsg29(m,kind){
+  var el=$('lockMsg');if(!el)return;
+  if(m!=null)el.textContent=m;
+  el.className='lockmsg'+(kind?' '+kind:'');
+}
+function lkShake29(){
+  var b=document.querySelector('.lockbox');if(!b)return;
+  b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+}
+function lkBioShow29(){
+  var b=$('lockBio');if(!b)return;
+  b.style.display=(LK29.bio&&LK29.cred)?'':'none';
+}
+function lkShow29(){
+  var ov=$('lockOv');if(!ov)return;
+  LK_IN29='';lkDots29();lkMsg29(t('lock.enter'));
+  var rec=$('lockRec');if(rec)rec.classList.remove('on');
+  var rin=$('lockRecIn');if(rin)rin.value='';
+  lkBioShow29();
+  ov.classList.add('on');document.body.classList.add('locked');
+}
+function lkHide29(){
+  var ov=$('lockOv');if(!ov)return;
+  ov.classList.remove('on');document.body.classList.remove('locked');
+  LK_IN29='';
+}
+function lkPress29(d){
+  if(d==='del'){LK_IN29=LK_IN29.slice(0,-1);lkDots29();return;}
+  if(LK_IN29.length>=(LK29.len||4))return;
+  LK_IN29+=d;lkDots29();
+  if(LK_IN29.length===(LK29.len||4))setTimeout(lkTry29,90);
+}
+function lkTry29(){
+  if(!LK29.on||!LK29.pin)return;
+  if(lkHash29(LK_IN29,LK29.salt)===LK29.pin){lkHide29();return;}
+  LK_IN29='';lkDots29();lkMsg29(t('lock.wrong'),'err');lkShake29();
+}
+function lkForgot29(){
+  var rec=$('lockRec');if(!rec)return;
+  rec.classList.add('on');
+  var rin=$('lockRecIn');if(rin){rin.value='';try{rin.focus();}catch(e){}}
+  lkMsg29(t('lock.recPh'));
+}
+function lkRecTry29(){
+  var rin=$('lockRecIn');
+  var v=rin?String(rin.value||'').trim().toUpperCase():'';
+  if(!v){return;}
+  if(LK29.rec&&lkHash29(v,LK29.salt+':rec')===LK29.rec){
+    lkHide29();
+    say(t('lock.recOk'),null,'save');
+    LK_PEND29='';
+    lkOpen29('change');
+  }else{
+    lkMsg29(t('lock.recBad'),'err');lkShake29();
+  }
+}
+/* --- fingerprint --- */
+function b64u29(buf){
+  var b=new Uint8Array(buf),s='',i;
+  for(i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function unb64u29(str){
+  var s=String(str).replace(/-/g,'+').replace(/_/g,'/');
+  while(s.length%4)s+='=';
+  var bin=atob(s),a=new Uint8Array(bin.length),i;
+  for(i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+  return a;
+}
+var LK_BIO29=false;
+(function(){
+  try{
+    if(!window.PublicKeyCredential||!navigator.credentials||!window.isSecureContext)return;
+    if(!PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)return;
+    PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(v){LK_BIO29=!!v;},function(){});
+  }catch(e){}
+})();
+function lkBioAdd29(){
+  if(!LK_BIO29){say(t('lock.bioNo'),null,'err');return;}
+  try{
+    var ch=new Uint8Array(32),uid=new Uint8Array(16);
+    crypto.getRandomValues(ch);crypto.getRandomValues(uid);
+    navigator.credentials.create({publicKey:{
+      challenge:ch,
+      rp:{name:'روابطي',id:location.hostname},
+      user:{id:uid,name:'links',displayName:'روابطي'},
+      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},
+      timeout:60000,attestation:'none'
+    }}).then(function(c){
+      if(!c||!c.rawId)throw new Error('none');
+      LK29.cred=b64u29(c.rawId);LK29.bio=1;lkSave29();lkRender29();
+      say(t('lock.bioOn'),null,'save');
+    },function(){say(t('lock.bioFail'),null,'err');});
+  }catch(e){say(t('lock.bioFail'),null,'err');}
+}
+function lkBioUnlock29(){
+  if(!LK29.cred)return;
+  try{
+    var ch=new Uint8Array(32);crypto.getRandomValues(ch);
+    navigator.credentials.get({publicKey:{
+      challenge:ch,
+      allowCredentials:[{type:'public-key',id:unb64u29(LK29.cred)}],
+      userVerification:'required',timeout:60000
+    }}).then(function(a){
+      if(a&&a.rawId)lkHide29();else lkMsg29(t('lock.bioFail'),'err');
+    },function(){lkMsg29(t('lock.bioFail'),'err');});
+  }catch(e){lkMsg29(t('lock.bioFail'),'err');}
+}
+/* --- the settings sheet --- */
+function lkMore29(){
+  var b=$('mLNow');
+  if(b)b.textContent=t(LK29.on?'auto.on':'auto.off');
+}
+function lkRender29(mode){
+  var box=$('lockBody');if(!box)return;
+  var h='';
+  if(!LK29.on){
+    h+='<div class="hint">'+esc(t('lock.note'))+'</div>';
+    h+='<label class="field" style="margin-top:12px"><span>'+esc(t('lock.pin'))+'</span><input id="lkPin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" dir="ltr"></label>';
+    h+='<label class="field"><span>'+esc(t('lock.pin2'))+'</span><input id="lkPin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" dir="ltr"></label>';
+    h+='<div class="acts" style="margin-top:8px"><button type="button" data-lkx="on"><i>🔒</i>'+esc(t('lock.set'))+'</button></div>';
+    box.innerHTML=h;
+    return;
+  }
+  h+='<div class="kv"><span>'+esc(t('lock.title'))+'</span><b>'+esc(t(LK29.on?'lock.on':'lock.off'))+'</b></div>';
+  if(mode==='need'){
+    h+='<div class="hint" style="margin:10px 0 4px">'+esc(t('lock.need'))+'</div>';
+    h+='<label class="field"><span>'+esc(t('lock.pin'))+'</span><input id="lkCur" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" dir="ltr"></label>';
+    h+='<div class="acts" style="margin-top:8px"><button type="button" data-lkx="needgo"><i>✓</i>'+esc(t('lock.recBtn'))+'</button>'+
+       '<button type="button" data-lkx="cancel"><i>↩</i>'+esc(t('lock.back'))+'</button></div>';
+    h+='<div class="hint" style="margin-top:14px">'+esc(t('lock.note'))+'</div>';
+    box.innerHTML=h;
+    var ci=$('lkCur');if(ci){try{ci.focus();}catch(e){}}
+    return;
+  }
+  if(mode==='change'){
+    h+='<label class="field" style="margin-top:10px"><span>'+esc(t('lock.pin'))+'</span><input id="lkPin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" dir="ltr"></label>';
+    h+='<label class="field"><span>'+esc(t('lock.pin2'))+'</span><input id="lkPin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" dir="ltr"></label>';
+    h+='<div class="acts" style="margin-top:8px"><button type="button" data-lkx="setnew"><i>✓</i>'+esc(t('lock.change'))+'</button></div>';
+  }else{
+    h+='<div class="acts" style="margin-top:10px">';
+    h+='<button type="button" data-lkx="now"><i>🔒</i>'+esc(t('lock.now'))+'</button>';
+    h+='<button type="button" data-lkx="change"><i>✎</i>'+esc(t('lock.change'))+'</button>';
+    if(LK_BIO29)h+='<button type="button" data-lkx="bio"><i>☝</i>'+esc(LK29.bio?t('lock.bioRm'):t('lock.bioAdd'))+'</button>';
+    h+='<button type="button" data-lkx="recnew"><i>🔑</i>'+esc(t('lock.recTitle'))+'</button>';
+    h+='<button type="button" data-lkx="off" class="dan"><i>✕</i>'+esc(t('lock.turnOff'))+'</button>';
+    h+='</div>';
+  }
+  h+='<div class="hint" style="margin-top:14px">'+esc(t('lock.note'))+'</div>';
+  box.innerHTML=h;
+}
+function lkOpen29(mode){lkRender29(mode);showSheet('lockSheet');}
+var LK_PEND29='';
+function lkAsk29(what){LK_PEND29=what;lkRender29('need');}
+function lkNeedGo29(){
+  var el=$('lkCur');
+  var v=el?String(el.value||'').trim():'';
+  if(!v)return;
+  if(lkHash29(v,LK29.salt)!==LK29.pin){say(t('lock.wrongCur'),null,'err');return;}
+  var what=LK_PEND29;LK_PEND29='';
+  if(what==='off'){
+    LK29={on:false,pin:'',salt:'',len:4,rec:'',bio:0,cred:''};
+    lkSave29();lkMore29();lkRender29();
+    say(t('lock.offOk'),null,'save');
+    return;
+  }
+  if(what==='recnew'){
+    var code=lkCode29();
+    LK29.rec=lkHash29(code,LK29.salt+':rec');lkSave29();
+    lkRecShow29(code);
+    return;
+  }
+  lkRender29('change');
+}
+function lkSetPin29(pin,pin2){
+  pin=String(pin||'').trim();
+  if(!/^\d{4,8}$/.test(pin)){say(t('lock.pinLen'),null,'err');return false;}
+  if(pin!==String(pin2||'').trim()){say(t('lock.mismatch'),null,'err');return false;}
+  LK29.salt=LK29.salt||lkSalt29();
+  LK29.pin=lkHash29(pin,LK29.salt);
+  LK29.len=pin.length;
+  LK29.on=true;
+  lkSave29();lkMore29();
+  return true;
+}
+function lkRecShow29(code){
+  var box=$('lockBody');if(!box)return;
+  box.innerHTML='<div class="hint" style="margin:4px 0 10px">'+esc(t('lock.recBody'))+'</div>'+
+    '<div class="lockcode" dir="ltr">'+esc(code)+'</div>'+
+    '<div class="acts" style="margin-top:10px"><button type="button" data-lkx="copyrec"><i>⧉</i>'+esc(t('lock.recCopy'))+'</button>'+
+    '<button type="button" data-lkx="done"><i>✓</i>'+esc(t('lock.save'))+'</button></div>';
+  box.setAttribute('data-code29',code);
+}
+(function(){
+  var box=$('lockBody');if(!box)return;
+  box.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-lkx]'):null;if(!b)return;
+    var a=b.getAttribute('data-lkx');
+    if(a==='on'||a==='setnew'){
+      var p=$('lkPin'),p2=$('lkPin2');
+      if(!lkSetPin29(p?p.value:'',p2?p2.value:''))return;
+      var code=lkCode29();
+      LK29.rec=lkHash29(code,LK29.salt+':rec');lkSave29();
+      lkRecShow29(code);
+      say(a==='on'?t('lock.onOk'):t('lock.save'),null,'save');
+      return;
+    }
+    if(a==='copyrec'){copyText(box.getAttribute('data-code29')||'');return;}
+    if(a==='done'){lkRender29();return;}
+    if(a==='now'){hideSheets();lkShow29();return;}
+    if(a==='change'){lkAsk29('change');return;}
+    if(a==='recnew'){lkAsk29('recnew');return;}
+    if(a==='needgo'){lkNeedGo29();return;}
+    if(a==='cancel'){LK_PEND29='';lkRender29();return;}
+    if(a==='bio'){
+      if(LK29.bio){LK29.bio=0;LK29.cred='';lkSave29();lkRender29();say(t('lock.bioOff'));}
+      else lkBioAdd29();
+      return;
+    }
+    if(a==='off'){lkAsk29('off');}
+  });
+})();
+(function(){
+  var ov=$('lockOv');if(!ov)return;
+  ov.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-lk]'):null;
+    if(b){lkPress29(b.getAttribute('data-lk'));return;}
+    if(e.target.id==='lockForgot'){lkForgot29();return;}
+    if(e.target.id==='lockBio'){lkBioUnlock29();return;}
+    if(e.target.id==='lockRecGo'){lkRecTry29();return;}
+    if(e.target.id==='lockRecNo'){var rec=$('lockRec');if(rec)rec.classList.remove('on');lkMsg29(t('lock.enter'));return;}
+  });
+  var rin=$('lockRecIn');
+  if(rin)rin.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();lkRecTry29();}});
+})();
+
+/* ---------- v29: wiring in the more sheet, sheets registry, boot ---------- */
+(function(){
+  SHEETS.push('qSheet','watchSheet','chPageSheet','lockSheet','keysSheet');
+  var more=$('moreSheet');
+  if(more){
+    var statsBtn=more.querySelector('[data-m="stats"]');
+    var rows=''+
+      '<button data-m="q29" type="button"><i>▶</i><span data-i18n="q.more">لائحة التشغيل</span><b id="mQNow"></b></button>'+
+      '<button data-m="w29" type="button"><i>📈</i><span data-i18n="w.title">سجل المشاهدة</span></button>'+
+      '<button data-m="lock29" type="button"><i>🔒</i><span data-i18n="lock.title">القفل</span><b id="mLNow"></b></button>'+
+      '<button data-m="keys29" type="button"><i>⌨</i><span data-i18n="keys.more">اختصارات الكيبورد</span></button>';
+    if(statsBtn&&statsBtn.parentNode)statsBtn.insertAdjacentHTML('afterend',rows);
+    more.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-m]'):null;if(!b)return;
+      var m=b.getAttribute('data-m');
+      if(m==='q29')openQ29();
+      else if(m==='w29')openWatch29();
+      else if(m==='lock29')lkOpen29();
+      else if(m==='keys29')openKeys29();
+    });
+  }
+})();
+/* keep the queue bar and the more-sheet badges in step with edits */
+var _refresh29=refresh;
+refresh=function(){
+  _refresh29();
+  try{qPaint29();qMore29();lkMore29();}catch(e){}
+};
+(function(){
+  qPaint29();qMore29();lkMore29();
+  if(LK29.on&&LK29.pin)lkShow29();
+})();
+
+/* ---------- go ---------- */
+try{ensureToken();}catch(e){}
+applyI18N();
+renderSortSeg();
+applyLayout();
+applySearchMode();
+applyTitleLen();
+try{healData();}catch(e){}
+refresh();
+try{shareBootWhenReady();}catch(e){}
+svEnvInit();
+try{renderSoundSeg();}catch(e){}
+try{renderSB();}catch(e){}
+idbProbe().then(function(){svBoot();},function(){svBoot();});
+})();
+
+
+</script>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><symbol id="plyr-airplay" viewBox="0 0 18 18"><path d="M16 1H2a1 1 0 00-1 1v10a1 1 0 001 1h3v-2H3V3h12v8h-2v2h3a1 1 0 001-1V2a1 1 0 00-1-1z"></path><path d="M4 17h10l-5-6z"></path></symbol><symbol id="plyr-captions-off" viewBox="0 0 18 18"><path d="M1 1c-.6 0-1 .4-1 1v11c0 .6.4 1 1 1h4.6l2.7 2.7c.2.2.4.3.7.3.3 0 .5-.1.7-.3l2.7-2.7H17c.6 0 1-.4 1-1V2c0-.6-.4-1-1-1H1zm4.52 10.15c1.99 0 3.01-1.32 3.28-2.41l-1.29-.39c-.19.66-.78 1.45-1.99 1.45-1.14 0-2.2-.83-2.2-2.34 0-1.61 1.12-2.37 2.18-2.37 1.23 0 1.78.75 1.95 1.43l1.3-.41C8.47 4.96 7.46 3.76 5.5 3.76c-1.9 0-3.61 1.44-3.61 3.7 0 2.26 1.65 3.69 3.63 3.69zm7.57 0c1.99 0 3.01-1.32 3.28-2.41l-1.29-.39c-.19.66-.78 1.45-1.99 1.45-1.14 0-2.2-.83-2.2-2.34 0-1.61 1.12-2.37 2.18-2.37 1.23 0 1.78.75 1.95 1.43l1.3-.41c-.28-1.15-1.29-2.35-3.25-2.35-1.9 0-3.61 1.44-3.61 3.7 0 2.26 1.65 3.69 3.63 3.69z" fill-rule="evenodd" fill-opacity=".5"></path></symbol><symbol id="plyr-captions-on" viewBox="0 0 18 18"><path d="M1 1c-.6 0-1 .4-1 1v11c0 .6.4 1 1 1h4.6l2.7 2.7c.2.2.4.3.7.3.3 0 .5-.1.7-.3l2.7-2.7H17c.6 0 1-.4 1-1V2c0-.6-.4-1-1-1H1zm4.52 10.15c1.99 0 3.01-1.32 3.28-2.41l-1.29-.39c-.19.66-.78 1.45-1.99 1.45-1.14 0-2.2-.83-2.2-2.34 0-1.61 1.12-2.37 2.18-2.37 1.23 0 1.78.75 1.95 1.43l1.3-.41C8.47 4.96 7.46 3.76 5.5 3.76c-1.9 0-3.61 1.44-3.61 3.7 0 2.26 1.65 3.69 3.63 3.69zm7.57 0c1.99 0 3.01-1.32 3.28-2.41l-1.29-.39c-.19.66-.78 1.45-1.99 1.45-1.14 0-2.2-.83-2.2-2.34 0-1.61 1.12-2.37 2.18-2.37 1.23 0 1.78.75 1.95 1.43l1.3-.41c-.28-1.15-1.29-2.35-3.25-2.35-1.9 0-3.61 1.44-3.61 3.7 0 2.26 1.65 3.69 3.63 3.69z" fill-rule="evenodd"></path></symbol><symbol id="plyr-download" viewBox="0 0 18 18"><path d="M9 13c.3 0 .5-.1.7-.3L15.4 7 14 5.6l-4 4V1H8v8.6l-4-4L2.6 7l5.7 5.7c.2.2.4.3.7.3zm-7 2h14v2H2z"></path></symbol><symbol id="plyr-enter-fullscreen" viewBox="0 0 18 18"><path d="M10 3h3.6l-4 4L11 8.4l4-4V8h2V1h-7zM7 9.6l-4 4V10H1v7h7v-2H4.4l4-4z"></path></symbol><symbol id="plyr-exit-fullscreen" viewBox="0 0 18 18"><path d="M1 12h3.6l-4 4L2 17.4l4-4V17h2v-7H1zM16 .6l-4 4V1h-2v7h7V6h-3.6l4-4z"></path></symbol><symbol id="plyr-fast-forward" viewBox="0 0 18 18"><path d="M7.875 7.171L0 1v16l7.875-6.171V17L18 9 7.875 1z"></path></symbol><symbol id="plyr-logo-vimeo" viewBox="0 0 18 18"><path d="M17 5.3c-.1 1.6-1.2 3.7-3.3 6.4-2.2 2.8-4 4.2-5.5 4.2-.9 0-1.7-.9-2.4-2.6C5 10.9 4.4 6 3 6c-.1 0-.5.3-1.2.8l-.8-1c.8-.7 3.5-3.4 4.7-3.5 1.2-.1 2 .7 2.3 2.5.3 2 .8 6.1 1.8 6.1.9 0 2.5-3.4 2.6-4 .1-.9-.3-1.9-2.3-1.1.8-2.6 2.3-3.8 4.5-3.8 1.7.1 2.5 1.2 2.4 3.3z"></path></symbol><symbol id="plyr-logo-youtube" viewBox="0 0 18 18"><path d="M16.8 5.8c-.2-1.3-.8-2.2-2.2-2.4C12.4 3 9 3 9 3s-3.4 0-5.6.4C2 3.6 1.3 4.5 1.2 5.8 1 7.1 1 9 1 9s0 1.9.2 3.2c.2 1.3.8 2.2 2.2 2.4C5.6 15 9 15 9 15s3.4 0 5.6-.4c1.4-.3 2-1.1 2.2-2.4.2-1.3.2-3.2.2-3.2s0-1.9-.2-3.2zM7 12V6l5 3-5 3z"></path></symbol><symbol id="plyr-muted" viewBox="0 0 18 18"><path d="M12.4 12.5l2.1-2.1 2.1 2.1 1.4-1.4L15.9 9 18 6.9l-1.4-1.4-2.1 2.1-2.1-2.1L11 6.9 13.1 9 11 11.1zM3.786 6.008H.714C.286 6.008 0 6.31 0 6.76v4.512c0 .452.286.752.714.752h3.072l4.071 3.858c.5.3 1.143 0 1.143-.602V2.752c0-.601-.643-.977-1.143-.601L3.786 6.008z"></path></symbol><symbol id="plyr-pause" viewBox="0 0 18 18"><path d="M6 1H3c-.6 0-1 .4-1 1v14c0 .6.4 1 1 1h3c.6 0 1-.4 1-1V2c0-.6-.4-1-1-1zm6 0c-.6 0-1 .4-1 1v14c0 .6.4 1 1 1h3c.6 0 1-.4 1-1V2c0-.6-.4-1-1-1h-3z"></path></symbol><symbol id="plyr-pip" viewBox="0 0 18 18"><path d="M13.293 3.293L7.022 9.564l1.414 1.414 6.271-6.271L17 7V1h-6z"></path><path d="M13 15H3V5h5V3H2a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1v-6h-2v5z"></path></symbol><symbol id="plyr-play" viewBox="0 0 18 18"><path d="M15.562 8.1L3.87.225c-.818-.562-1.87 0-1.87.9v15.75c0 .9 1.052 1.462 1.87.9L15.563 9.9c.584-.45.584-1.35 0-1.8z"></path></symbol><symbol id="plyr-restart" viewBox="0 0 18 18"><path d="M9.7 1.2l.7 6.4 2.1-2.1c1.9 1.9 1.9 5.1 0 7-.9 1-2.2 1.5-3.5 1.5-1.3 0-2.6-.5-3.5-1.5-1.9-1.9-1.9-5.1 0-7 .6-.6 1.4-1.1 2.3-1.3l-.6-1.9C6 2.6 4.9 3.2 4 4.1 1.3 6.8 1.3 11.2 4 14c1.3 1.3 3.1 2 4.9 2 1.9 0 3.6-.7 4.9-2 2.7-2.7 2.7-7.1 0-9.9L16 1.9l-6.3-.7z"></path></symbol><symbol id="plyr-rewind" viewBox="0 0 18 18"><path d="M10.125 1L0 9l10.125 8v-6.171L18 17V1l-7.875 6.171z"></path></symbol><symbol id="plyr-settings" viewBox="0 0 18 18"><path d="M16.135 7.784a2 2 0 01-1.23-2.969c.322-.536.225-.998-.094-1.316l-.31-.31c-.318-.318-.78-.415-1.316-.094a2 2 0 01-2.969-1.23C10.065 1.258 9.669 1 9.219 1h-.438c-.45 0-.845.258-.997.865a2 2 0 01-2.969 1.23c-.536-.322-.999-.225-1.317.093l-.31.31c-.318.318-.415.781-.093 1.317a2 2 0 01-1.23 2.969C1.26 7.935 1 8.33 1 8.781v.438c0 .45.258.845.865.997a2 2 0 011.23 2.969c-.322.536-.225.998.094 1.316l.31.31c.319.319.782.415 1.316.094a2 2 0 012.969 1.23c.151.607.547.865.997.865h.438c.45 0 .845-.258.997-.865a2 2 0 012.969-1.23c.535.321.997.225 1.316-.094l.31-.31c.318-.318.415-.781.094-1.316a2 2 0 011.23-2.969c.607-.151.865-.547.865-.997v-.438c0-.451-.26-.846-.865-.997zM9 12a3 3 0 110-6 3 3 0 010 6z"></path></symbol><symbol id="plyr-volume" viewBox="0 0 18 18"><path d="M15.6 3.3c-.4-.4-1-.4-1.4 0-.4.4-.4 1 0 1.4C15.4 5.9 16 7.4 16 9c0 1.6-.6 3.1-1.8 4.3-.4.4-.4 1 0 1.4.2.2.5.3.7.3.3 0 .5-.1.7-.3C17.1 13.2 18 11.2 18 9s-.9-4.2-2.4-5.7z"></path><path d="M11.282 5.282a.909.909 0 000 1.316c.735.735.995 1.458.995 2.402 0 .936-.425 1.917-.995 2.487a.909.909 0 000 1.316c.145.145.636.262 1.018.156a.725.725 0 00.298-.156C13.773 11.733 14.13 10.16 14.13 9c0-.17-.002-.34-.011-.51-.053-.992-.319-2.005-1.522-3.208a.909.909 0 00-1.316 0zm-7.496.726H.714C.286 6.008 0 6.31 0 6.76v4.512c0 .452.286.752.714.752h3.072l4.071 3.858c.5.3 1.143 0 1.143-.602V2.752c0-.601-.643-.977-1.143-.601L3.786 6.008z"></path></symbol></svg>
+<style>
+  #mpBrave{font-size:12px;padding-left:4px;padding-right:4px}
+  #mpBrave[hidden]{display:none!important}
+  
+/* ===== v29: queue bar, watch log, channel page, lock, shortcuts ===== */
+.qbar{position:fixed;inset-inline:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:39;display:none;align-items:center;gap:8px;padding:7px 10px;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.qbar.on{display:flex}
+body.selmode .qbar{display:none}
+body.playeropen .qbar{display:none}
+.qbar .qbt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.qbar .qbt b{font-size:11.5px;color:var(--ok);font-weight:800}
+.qbar .qbt span{font-size:11.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qbar>button{flex:0 0 auto;height:34px;min-width:36px;padding:0 9px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:inherit;font-size:13px;font-weight:800}
+@media (min-width:900px){
+  .qbar{width:min(620px,92vw);margin-inline:auto;bottom:calc(66px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:14px}
+}
+
+/* queue + channel page rows */
+.chpTop{display:flex;align-items:center;gap:11px;margin:2px 0 12px}
+.chpTop .chname{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chpTop .chhandle{font-size:11.5px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chpTop .chcount{font-size:11.5px;color:var(--tx2);font-weight:700;margin-top:2px}
+.chprow{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.chprow>button.p{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0;background:transparent;border:0;color:var(--tx);font:inherit;text-align:start;padding:8px 2px;cursor:pointer}
+.chprow>button.p:active{background:var(--card2)}
+.chprow .n{flex:0 0 20px;font-size:11px;color:var(--tx3);font-weight:800;text-align:center}
+.chprow img,.chprow .ph2{flex:0 0 64px;width:64px;height:38px;border-radius:7px;object-fit:cover;background:var(--thumbbg);display:block}
+.chprow .t2{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chprow.cur{background:var(--seltint)}
+.chprow>button.x2{flex:0 0 36px;background:transparent;border:0;color:var(--tx3);font-size:15px;padding:0;height:36px;cursor:pointer}
+
+/* duplicate merge */
+.duprow .du{flex:1 1 100%;font-size:10.5px;color:var(--tx3);font-weight:600;word-break:break-all;margin-top:-2px}
+.duprow{flex-wrap:wrap}
+.dupf .btn{height:36px;font-size:12.5px}
+
+/* watch log */
+.wreset{margin-top:12px}
+
+/* keyboard shortcuts */
+.keyrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px;color:var(--tx2)}
+.keyrow kbd{flex:0 0 auto;min-width:40px;text-align:center;padding:4px 8px;border-radius:7px;border:1px solid var(--line2);background:var(--card2);color:var(--tx);font:inherit;font-size:12px;font-weight:800}
+.keyrow span{flex:1 1 auto}
+
+/* the count line on a channel card opens the channel page */
+.chcard .chpg{background:transparent;border:0;padding:0;margin:0;font:inherit;font-size:11.5px;font-weight:800;color:var(--ok);cursor:pointer;line-height:1.4}
+.chcard .chpg:hover{text-decoration:underline}
+
+/* lock */
+.lockov{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);padding:24px;text-align:center}
+.lockov.on{display:flex}
+body.locked{overflow:hidden}
+.lockbox{width:min(340px,92vw);display:flex;flex-direction:column;align-items:center;gap:10px}
+.lockbox.shake{animation:lkShake .3s ease}
+@keyframes lkShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.lockico{font-size:32px;line-height:1}
+.lockbox h2{font-size:17px;margin:0;font-weight:800}
+.lockmsg{font-size:12.5px;color:var(--tx2);min-height:18px}
+.lockmsg.err{color:var(--danger)}
+.lockdots{display:flex;gap:9px;justify-content:center;min-height:14px;margin:2px 0}
+.lockdots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--cbxline);display:block}
+.lockdots i.f{background:var(--ok);border-color:var(--ok)}
+.lockpad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%;max-width:280px;margin-top:4px;direction:ltr}
+.lockpad button{height:54px;border-radius:14px;border:1px solid var(--line2);background:var(--card);color:var(--tx);font:inherit;font-size:19px;font-weight:800;cursor:pointer}
+.lockpad button:active{background:var(--card2)}
+.lockpad .lk0{grid-column:2}
+.lockpad .lkdel{grid-column:3;font-size:13px;font-weight:800}
+.lockalt{display:flex;flex-direction:column;gap:8px;width:100%;max-width:280px}
+.lockalt button{height:42px;border-radius:11px;border:1px solid var(--line);background:transparent;color:var(--tx2);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.lockalt #lockBio{color:var(--ok);border-color:var(--ok)}
+.lockrec{width:100%;max-width:280px;display:none;flex-direction:column;gap:8px}
+.lockrec.on{display:flex}
+.lockrec input{height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:15px;text-align:center;letter-spacing:2px;padding:0 10px}
+.lockrec .row{display:flex;gap:8px}
+.lockrec .row button{flex:1;height:42px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.lockrec .row button.pri{background:var(--ok);color:#0a0d12;border-color:transparent}
+.lockcode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:20px;letter-spacing:3px;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:12px;text-align:center;color:var(--ok);font-weight:800;direction:ltr}
+
 </style>
 
+
 </body></html>
+
