@@ -9867,10 +9867,11 @@ mpFoot30=function(){
 /* a video that cannot play here says so, and offers nothing that leaves the project */
 tvBlockHTML=function(tab){
   var h=hostOf(tab.url)||tab.url;
+  var nm=(tab.title&&tab.title!==tab.url)?tab.title:h;
   var msg=(tab.mode==='blocked')?t('v32.cantHost'):t('v32.cantYt');
   return '<div class="pblk">'+
     '<div class="pblkico">▶</div>'+
-    '<b dir="auto">'+esc(tab.title||h)+'</b>'+
+    '<b dir="auto">'+esc(nm)+'</b>'+
     '<p dir="auto">'+esc(msg)+'</p>'+
     '<small dir="auto">'+esc(tab.url)+'</small>'+
   '</div>';
@@ -10141,6 +10142,7 @@ body.swopen .scrim{z-index:69}
 #mpKind.k-video{color:#7dd3fc}
 #mpKind.k-audio{color:#a78bfa}
 #mpKind svg{width:16px;height:16px;display:block}
+.pblk b{overflow-wrap:anywhere;word-break:break-word;max-width:100%}
 </style>
 </body></html>
 
