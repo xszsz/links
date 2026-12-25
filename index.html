@@ -3671,7 +3671,7 @@ applyI18N=function(){
   try{tvRender(true);}catch(e){}
 };
 /* tabs restored from the last session may still carry an old mode name */
-(function(){
+function webNormalizeTabs(){
   var changed=0,i,tb;
   for(i=0;i<TABS.length;i++){
     tb=TABS[i];
@@ -3679,11 +3679,13 @@ applyI18N=function(){
       tb.mode=tvMode(tb.url);tb.built=false;changed=1;
     }
   }
-  if(changed&&TABI>=0&&TABI<TABS.length&&TABS[TABI].mode==='web'){
-    webPaint(TABS[TABI],{});
-    try{tvRender(true);}catch(e){}
-  }
-})();
+  if(!changed)return;
+  if(TABI>=0&&TABI<TABS.length&&TABS[TABI].mode==='web')webPaint(TABS[TABI],{});
+  try{tvRender(true);}catch(e){}
+}
+var _tvRestore27=tvRestore;
+tvRestore=function(){_tvRestore27();try{webNormalizeTabs();}catch(e){}};
+webNormalizeTabs();
 try{renderWebSeg();}catch(e){}
 
 /* ---------- v25: installable app, offline shell ---------- */
