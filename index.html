@@ -1024,6 +1024,10 @@ html.inapp #inSettings{display:flex}
 #inFilters .inrow{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0}
 #inFilters .inrow .chip{flex:0 0 auto}
 </style>
+<style id="v42css">
+/* ===== v42: no continue-watching row, no recently-added row ===== */
+#rows{display:none!important}
+</style>
 </head>
 <body data-tlen="full" data-tsize="s" class="" style="">
 <header>
@@ -10947,6 +10951,12 @@ idbProbe().then(function(){svBoot();},function(){svBoot();});
       if(TABS[i]&&TABS[i].mode==='web'){try{tvClose(i);}catch(e){}}
     }
   }catch(e){}
+})();
+
+/* ===== v42: the continue-watching and recently-added rows are removed ===== */
+(function(){
+  renderRows=function(){var box=$('rows');if(box&&box.innerHTML)box.innerHTML='';};
+  try{var box=$('rows');if(box)box.innerHTML='';}catch(e){}
 })();
 
 })();
