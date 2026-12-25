@@ -9955,6 +9955,367 @@ applyI18N=function(){
 };
 try{mpFoot30();}catch(e){}
 
+/* ============================================================
+   v33 — a channel link opens the channel page inside the project,
+         and a search link shows what the library itself has.
+   Nothing here sends him out on its own.
+   ============================================================ */
+(function(){
+  var S={
+    ar:{
+      'v33.inLib':'{n} فيديو من هاد القناة فالمكتبة ديالك',
+      'v33.inLib1':'فيديو واحد من هاد القناة فالمكتبة ديالك',
+      'v33.notInLib':'هاد القناة مازال ما كايناش فالمكتبة ديالك.',
+      'v33.noVids':'ما كاين حتى فيديو من هاد القناة فالمكتبة ديالك. القناة محفوظة، ولكن الفيديوهات ديالها مازال ما زدتيهاش.',
+      'v33.addChannel':'زيد القناة للمكتبة',
+      'v33.addedChannel':'تزادت القناة للمكتبة',
+      'v33.wasInLib':'هاد القناة راه فالمكتبة ديالك',
+      'v33.addLinks':'زيد فيديوهات للمكتبة',
+      'v33.filterLib':'شوف القناة فالمكتبة',
+      'v33.browser':'حل صفحة القناة الحقيقية فالمتصفح',
+      'v33.here':'هادشي كامل داخل المشروع: الفيديوهات اللي عندك من هاد القناة، بلا ما تخرج. صفحة القناة الحقيقية كتبقى عند يوتيوب.',
+      'v33.playAll':'شغلهم كاملين بالتتابع',
+      'v33.searchTitle':'البحث فالمكتبة: {q}',
+      'v33.searchN':'{n} نتيجة فالمكتبة ديالك على هاد البحث',
+      'v33.searchEmpty':'المكتبة ديالك ما فيها حتى رابط على هاد البحث.',
+      'v33.searchHint':'هادي نتيجة البحث داخل المكتبة ديالك، ماشي نتيجة يوتيوب. يوتيوب ما كيسمحش لصفحة أخرى تعرض نتائجو.',
+      'v33.searchGo':'قلب فالمكتبة',
+      'v33.back':'رجع للمكتبة'
+    },
+    en:{
+      'v33.inLib':'{n} videos from this channel in your library',
+      'v33.inLib1':'One video from this channel in your library',
+      'v33.notInLib':'This channel is not in your library yet.',
+      'v33.noVids':'No video from this channel is in your library yet. The channel is saved, but its videos are not.',
+      'v33.addChannel':'Add the channel to the library',
+      'v33.addedChannel':'The channel was added to the library',
+      'v33.wasInLib':'This channel is already in your library',
+      'v33.addLinks':'Add videos to the library',
+      'v33.filterLib':'Show the channel in the library',
+      'v33.browser':'Open the real channel page in the browser',
+      'v33.here':'All of this is inside the project: the videos you have from this channel, without leaving. The real channel page stays on YouTube.',
+      'v33.playAll':'Play all of them in order',
+      'v33.searchTitle':'Search in the library: {q}',
+      'v33.searchN':'{n} results in your library for this search',
+      'v33.searchEmpty':'Your library has nothing for this search.',
+      'v33.searchHint':'These are results from your own library, not from YouTube. YouTube does not let another page show its results.',
+      'v33.searchGo':'Search the library',
+      'v33.back':'Back to the library'
+    },
+    fr:{
+      'v33.inLib':'{n} vidéos de cette chaîne dans votre bibliothèque',
+      'v33.inLib1':'Une vidéo de cette chaîne dans votre bibliothèque',
+      'v33.notInLib':'Cette chaîne n’est pas encore dans votre bibliothèque.',
+      'v33.noVids':'Aucune vidéo de cette chaîne n’est encore dans votre bibliothèque. La chaîne est enregistrée, ses vidéos non.',
+      'v33.addChannel':'Ajouter la chaîne à la bibliothèque',
+      'v33.addedChannel':'La chaîne a été ajoutée à la bibliothèque',
+      'v33.wasInLib':'Cette chaîne est déjà dans votre bibliothèque',
+      'v33.addLinks':'Ajouter des vidéos à la bibliothèque',
+      'v33.filterLib':'Voir la chaîne dans la bibliothèque',
+      'v33.browser':'Ouvrir la vraie page de la chaîne dans le navigateur',
+      'v33.here':'Tout ceci est dans le projet : les vidéos que vous avez de cette chaîne, sans sortir. La vraie page de la chaîne reste sur YouTube.',
+      'v33.playAll':'Tout lire dans l’ordre',
+      'v33.searchTitle':'Recherche dans la bibliothèque : {q}',
+      'v33.searchN':'{n} résultats dans votre bibliothèque pour cette recherche',
+      'v33.searchEmpty':'Votre bibliothèque n’a rien pour cette recherche.',
+      'v33.searchHint':'Ce sont les résultats de votre propre bibliothèque, pas ceux de YouTube. YouTube n’autorise pas une autre page à afficher ses résultats.',
+      'v33.searchGo':'Chercher dans la bibliothèque',
+      'v33.back':'Retour à la bibliothèque'
+    },
+    es:{
+      'v33.inLib':'{n} vídeos de este canal en tu biblioteca',
+      'v33.inLib1':'Un vídeo de este canal en tu biblioteca',
+      'v33.notInLib':'Este canal todavía no está en tu biblioteca.',
+      'v33.noVids':'Ningún vídeo de este canal está todavía en tu biblioteca. El canal está guardado, sus vídeos no.',
+      'v33.addChannel':'Añadir el canal a la biblioteca',
+      'v33.addedChannel':'El canal se añadió a la biblioteca',
+      'v33.wasInLib':'Este canal ya está en tu biblioteca',
+      'v33.addLinks':'Añadir vídeos a la biblioteca',
+      'v33.filterLib':'Ver el canal en la biblioteca',
+      'v33.browser':'Abrir la página real del canal en el navegador',
+      'v33.here':'Todo esto está dentro del proyecto: los vídeos que tienes de este canal, sin salir. La página real del canal sigue en YouTube.',
+      'v33.playAll':'Reproducirlos todos en orden',
+      'v33.searchTitle':'Buscar en la biblioteca: {q}',
+      'v33.searchN':'{n} resultados en tu biblioteca para esta búsqueda',
+      'v33.searchEmpty':'Tu biblioteca no tiene nada para esta búsqueda.',
+      'v33.searchHint':'Son resultados de tu propia biblioteca, no de YouTube. YouTube no deja que otra página muestre sus resultados.',
+      'v33.searchGo':'Buscar en la biblioteca',
+      'v33.back':'Volver a la biblioteca'
+    }
+  };
+  for(var l in S){if(!I18N[l])continue;for(var k in S[l])I18N[l][k]=S[l][k];}
+})();
+
+var CHP33={mode:'',ref:null,key:'',name:'',handle:'',url:'',entry:null,list:[],q:''};
+
+/* letters and spaces do not decide who a channel is: fold both sides */
+function v33Tight(s){return snorm(s).replace(/[^0-9a-z\u0600-\u06ff]+/g,'');}
+function v33HostOK(u){var h=(hostOf(u)||'').toLowerCase();return /(^|\.)youtube\.com$/.test(h);}
+/* a link to a channel (@handle, /c/, /user/, /channel/UC…) and nothing else */
+function v33Ref(u){
+  var s=String(u==null?'':u).trim();
+  if(!s||!v33HostOK(s))return null;
+  if(ytId(s))return null;
+  if(/\/(results|playlist|feed|watch)\b/.test(s))return null;
+  return chRefOf(s);
+}
+function v33IsSearchLink(u){
+  var s=String(u==null?'':u).trim();
+  if(!s||!v33HostOK(s))return null;
+  if(!/\/results\b/.test(s))return null;
+  return queryOf(s)||'';
+}
+function v33SameRef(a,b){return !!(a&&b&&a.v&&b.v&&v33Tight(a.v)===v33Tight(b.v));}
+/* which channel of the library this link is: by its own channel link first, then by its name */
+function v33Entry(ref){
+  var arr=chIndex(),i,j,it,r,kk,tk=v33Tight(ref.v);
+  for(i=0;i<items.length;i++){
+    it=items[i];
+    if(it.k!=='channel')continue;
+    r=chRefOf(it.u);
+    if(!v33SameRef(r,ref))continue;
+    kk=chKeyOf(it);
+    for(j=0;j<arr.length;j++)if(arr[j].key===kk)return arr[j];
+  }
+  for(j=0;j<arr.length;j++){if(tk&&v33Tight(arr[j].key)===tk)return arr[j];}
+  return null;
+}
+function v33HasLink(ref){
+  var i,it,r;
+  for(i=0;i<items.length;i++){
+    it=items[i];
+    if(it.k!=='channel')continue;
+    r=chRefOf(it.u);
+    if(v33SameRef(r,ref))return true;
+  }
+  return false;
+}
+/* the videos of this channel that are already in the library, in library order */
+function v33Videos(ref,entry){
+  var out=[],seen={},i,it,hit,nm,tk=v33Tight(ref.v),k=entry?entry.key:'',uk;
+  for(i=0;i<items.length;i++){
+    it=items[i];
+    if(!qPlayable29(it))continue;
+    hit=false;
+    if(k&&chKeyOf(it)===k)hit=true;
+    else{
+      nm=chNameOf(it);
+      if(nm&&nm!=='YouTube'&&tk&&v33Tight(nm)===tk)hit=true;
+    }
+    if(!hit)continue;
+    uk=uKey(it.u);
+    if(seen[uk])continue;
+    seen[uk]=1;out.push(it);
+  }
+  return out;
+}
+function v33Actions(arr){
+  var h='<div class="acts v33acts">',i;
+  for(i=0;i<arr.length;i++){
+    h+='<button type="button" data-cp33="'+arr[i][0]+'"'+(arr[i][3]?' class="'+arr[i][3]+'"':'')+'><i>'+arr[i][1]+'</i>'+esc(arr[i][2])+'</button>';
+  }
+  return h+'</div>';
+}
+function v33Head(name,handle,line,av){
+  return '<div class="chpTop">'+av+'<div style="min-width:0">'+
+    '<div class="chname" dir="auto">'+esc(name)+'</div>'+
+    (handle?'<div class="chhandle" dir="ltr">'+esc(handle)+'</div>':'')+
+    (line?'<div class="chcount" dir="auto">'+esc(line)+'</div>':'')+'</div></div>';
+}
+function v33PaintCh(){
+  var r=CHP33,body=$('chPageBody');if(!body)return;
+  var ttl=$('chPageTitle');if(ttl)ttl.textContent=r.name||t('chp.title');
+  var av=r.entry?chAvatarHTML(r.entry):('<span class="chav" style="background:'+esc(chColorOf(r.key||r.name||'?'))+'">'+esc(chLetter(r.name))+'</span>');
+  var n=r.list.length,h='',i;
+  h+=v33Head(r.name,r.handle,n?(n===1?t('v33.inLib1'):t('v33.inLib',{n:n})):'',av);
+  var saved=v33HasLink(r.ref);
+  if(n){
+    var acts1=[['play','▶',t('v33.playAll')],['filter','📺',t('v33.filterLib'),'sub']];
+    if(!saved)acts1.push(['addch','＋',t('v33.addChannel'),'sub']);
+    h+=v33Actions(acts1);
+    for(i=0;i<n;i++)h+=chPageRow29(r.list[i],i,'');
+  }else{
+    h+='<div class="v33empty" dir="auto">'+esc(saved?t('v33.noVids'):t('v33.notInLib'))+'</div>';
+    var acts=[];
+    if(!saved)acts.push(['addch','＋',t('v33.addChannel')]);
+    acts.push(['addlinks','➕',t('v33.addLinks'),saved?'':'sub']);
+    if(r.url)acts.push(['browser','↗',t('v33.browser'),'sub']);
+    h+=v33Actions(acts);
+  }
+  h+='<div class="v33hint" dir="auto">'+esc(t('v33.here'))+'</div>';
+  body.innerHTML=h;
+  body.setAttribute('data-v33','ch');
+  showSheet('chPageSheet');
+}
+function v33PaintQ(){
+  var r=CHP33,body=$('chPageBody');if(!body)return;
+  var ttl=$('chPageTitle');if(ttl)ttl.textContent=t('v33.searchTitle',{q:r.q});
+  var n=r.list.length,h='',i;
+  h+='<div class="v33num" dir="auto">'+esc(n?t('v33.searchN',{n:n}):t('v33.searchEmpty'))+'</div>';
+  if(n){
+    h+=v33Actions([['play','▶',t('v33.playAll')],['lib','🔎',t('v33.searchGo'),'sub']]);
+    for(i=0;i<n;i++)h+=chPageRow29(r.list[i],i,'');
+  }else{
+    h+=v33Actions([['addlinks','➕',t('v33.addLinks')],['back','←',t('v33.back'),'sub']]);
+  }
+  h+='<div class="v33hint" dir="auto">'+esc(t('v33.searchHint'))+'</div>';
+  body.innerHTML=h;
+  body.setAttribute('data-v33','q');
+  showSheet('chPageSheet');
+}
+/* a channel link: the channel page lives in the project */
+function v33Open(u,title){
+  var ref=v33Ref(u);
+  if(!ref)return false;
+  var ent=v33Entry(ref),L=v33Videos(ref,ent),name='';
+  if(ent)name=ent.name;
+  if(!name)name=cleanName(title,'')||'';
+  if(!name)name=(ref.kind==='h')?String(ref.v).replace(/^@/,''):ref.v;
+  CHP33={mode:'ch',ref:ref,key:ent?ent.key:(norm(name)||norm(ref.v)||ref.v),name:name,
+         handle:(ref.kind==='h'?ref.v:''),url:chPageURL(ref),entry:ent,list:L,q:''};
+  v33PaintCh();
+  return true;
+}
+/* a YouTube search link: what the library itself has for that query */
+function v33Search(u){
+  var q=v33IsSearchLink(u);
+  if(!q)return false;
+  var terms=snorm(q).split(/\s+/).filter(Boolean),i,j,it,ok,hit=[],rest=[];
+  for(i=0;i<items.length;i++){
+    it=items[i];ok=true;
+    for(j=0;j<terms.length;j++){
+      if(String(HAY[i]||'').indexOf(terms[j])<0){ok=false;break;}
+    }
+    if(!ok||it.k==='search')continue;
+    if(qPlayable29(it))hit.push(it);else rest.push(it);
+  }
+  CHP33={mode:'q',ref:null,key:'',name:'',handle:'',url:'',entry:null,list:hit.concat(rest),q:q};
+  v33PaintQ();
+  return true;
+}
+/* add the channel itself to the library, undoable */
+function v33AddChannel(){
+  var r=CHP33;
+  if(!r||!r.ref)return;
+  if(v33HasLink(r.ref)){say(t('v33.wasInLib'));return;}
+  var u=r.url||chPageURL(r.ref),k=uKey(u),i;
+  for(i=0;i<items.length;i++){if(uKey(items[i].u)===k){say(t('v33.wasInLib'));return;}}
+  var hd=String(r.ref.v||''),ni={u:u,k:'channel',t:despace(r.name||hd),s:hd,a:hd,th:'',v:'',
+    d:[],n:0,p:0,c:Date.now(),id:newId(),g:[]};
+  items.unshift(ni);
+  refresh();touch();
+  v33Open(u,r.name);
+  say(t('v33.addedChannel'),function(){
+    var at=items.indexOf(ni);
+    if(at>=0){items.splice(at,1);refresh();touch();}
+  },'save');
+}
+(function(){
+  var body=$('chPageBody');
+  if(!body)return;
+  body.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-cp33]'):null;
+    if(!b)return;
+    var a=b.getAttribute('data-cp33');
+    e.preventDefault();
+    if(a==='play'){
+      var L=[],i;
+      for(i=0;i<CHP33.list.length;i++)if(qPlayable29(CHP33.list[i]))L.push(CHP33.list[i]);
+      if(!L.length)return;
+      qSet29(L,0);qPlayAt29(0);hideSheets();
+      return;
+    }
+    if(a==='addch'){v33AddChannel();return;}
+    if(a==='addlinks'){
+      hideSheets();
+      try{$('addBtn').click();}catch(x){}
+      return;
+    }
+    if(a==='filter'){
+      var key=CHP33.key;
+      hideSheets();
+      if(key){state.ch=key;state.chKeys=[key];renderChips();render();}
+      try{window.scrollTo({top:0,behavior:'smooth'});}catch(x){}
+      return;
+    }
+    if(a==='lib'){
+      var q=CHP33.q||'';
+      hideSheets();
+      if(q){
+        var inp=$('q');
+        if(inp)inp.value=q;
+        try{setQuery(q);}catch(x){}
+      }
+      try{window.scrollTo({top:0,behavior:'smooth'});}catch(x){}
+      return;
+    }
+    if(a==='back'){hideSheets();return;}
+    if(a==='browser'){
+      var url=CHP33.url;
+      if(!url)return;
+      hideSheets();
+      try{sitesAdd(url,CHP33.name);}catch(x){}
+      try{v30OpenChosen(url);}catch(x){try{openExt(url);}catch(y){}}
+      return;
+    }
+  });
+})();
+
+/* tabs kept from the older version for a channel or a search: the project owns them now */
+var _sw31ToBrowser33=sw31ToBrowser;
+sw31ToBrowser=function(tb){
+  if(tb&&tb.u){
+    try{if(v33Ref(tb.u)){v33Open(tb.u,tb.t);return;}}catch(e){}
+    try{if(v33IsSearchLink(tb.u)){v33Search(tb.u);return;}}catch(e){}
+  }
+  return _sw31ToBrowser33(tb);
+};
+(function(){
+  try{
+    var out=[],i,tb,n=0;
+    for(i=0;i<SW31.length;i++){
+      tb=SW31[i];
+      if(tb&&tb.u&&(v33Ref(tb.u)||v33IsSearchLink(tb.u))){n++;continue;}
+      out.push(tb);
+    }
+    if(n){
+      SW31=out;
+      if(SW31I>=SW31.length)SW31I=SW31.length-1;
+      sw31Save();
+      try{sw31Render();}catch(e){}
+    }
+  }catch(e){}
+})();
+
+/* every door that used to hand a channel or a search to the browser now stays here */
+var _tvOpen33=tvOpen;
+tvOpen=function(u,title){
+  var s=String(u==null?'':u).trim();
+  if(s){
+    try{if(v33Ref(s)&&v33Open(s,title))return;}catch(e){}
+    try{if(v33Search(s))return;}catch(e){}
+  }
+  return _tvOpen33(u,title);
+};
+var _sw31Open33=sw31Open;
+sw31Open=function(u,title,o){
+  var s=String(u==null?'':u).trim();
+  if(s){
+    try{if(v33Ref(s)&&v33Open(s,title))return true;}catch(e){}
+    try{if(v33Search(s))return true;}catch(e){}
+  }
+  return _sw31Open33(u,title,o);
+};
+var _oh33=opensHere30;
+opensHere30=function(u,k){
+  var s=String(u==null?'':u).trim();
+  if(s){
+    try{if(v33Ref(s))return true;}catch(e){}
+    try{if(v33IsSearchLink(s))return true;}catch(e){}
+  }
+  return _oh33(u,k);
+};
+
 /* ---------- go ---------- */
 try{ensureToken();}catch(e){}
 applyI18N();
@@ -10143,6 +10504,16 @@ body.swopen .scrim{z-index:69}
 #mpKind.k-audio{color:#a78bfa}
 #mpKind svg{width:16px;height:16px;display:block}
 .pblk b{overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+</style>
+<style id="v33css">
+/* ===== v33: the channel page and the library search, both inside the project ===== */
+.v33acts{gap:0;margin:2px 0 10px}
+.v33acts button{padding:12px 4px;font-size:13.5px}
+.v33acts button.sub{color:var(--tx2);font-weight:700;font-size:12.5px}
+.v33acts button.sub i{color:var(--tx3)}
+.v33empty{border:1px dashed var(--line2);border-radius:12px;padding:13px 14px;margin:2px 0 12px;font-size:13px;line-height:1.75;color:var(--tx2);background:var(--card2)}
+.v33num{font-size:12.5px;color:var(--tx2);font-weight:700;margin:2px 0 10px;line-height:1.6}
+.v33hint{font-size:11.5px;color:var(--tx3);line-height:1.75;margin:10px 0 2px;font-weight:600}
 </style>
 </body></html>
 
