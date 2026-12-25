@@ -10330,6 +10330,155 @@ svEnvInit();
 try{renderSoundSeg();}catch(e){}
 try{renderSB();}catch(e){}
 idbProbe().then(function(){svBoot();},function(){svBoot();});
+
+/* ===== v34 ===== */
+
+/* ============================================================
+   v34 — a computer with the browser add-on: the site opens INSIDE the project.
+   Without the add-on nothing changes: every path below falls back to the old behaviour.
+   ============================================================ */
+(function(){
+  var V34={on:false,tries:0,iv:null};
+
+  function extHere(){
+    try{return document.documentElement.getAttribute('data-links-ext')==='1';}catch(e){return false;}
+  }
+  function isDesktop(){
+    try{return !v30Android()&&!v30IOS();}catch(e){return false;}
+  }
+  function setOn(v){
+    v=!!v;
+    if(v===V34.on)return;
+    V34.on=v;
+    try{sw31Render();}catch(e){}
+    try{if(V34.on&&SW31_EL){var f=SW31_EL.querySelector('.sw31foot span');if(f)f.textContent=t('v34.hint');}}catch(e){}
+  }
+  function probe(){
+    if(extHere()){setOn(isDesktop());return true;}
+    try{window.postMessage({__linksExt:'ping'},'*');}catch(e){}
+    return false;
+  }
+
+  /* the add-on answers the ping (and the content script fires this event when it lands late) */
+  window.addEventListener('message',function(ev){
+    var d=ev&&ev.data;
+    if(d&&typeof d==='object'&&d.__linksExt==='pong')setOn(isDesktop());
+  },false);
+  try{document.addEventListener('links-ext-ready',function(){setOn(isDesktop());},false);}catch(e){}
+  probe();
+  /* the add-on may be loaded while this tab is already open: keep looking for a while */
+  V34.iv=setInterval(function(){
+    V34.tries++;
+    if(extHere()){setOn(isDesktop());clearInterval(V34.iv);return;}
+    if(V34.tries>30)clearInterval(V34.iv);
+  },1000);
+
+  /* words, in the four languages the project already speaks */
+  (function(){
+    var S={
+      ar:{'v34.browser':'فتح فالمتصفح','v34.reload':'عاود حمّل','v34.plain':'ما بغاش يتحل هنا','v34.loading':'كنحمّل الصفحة…','v34.stuck':'الصفحة تأخرت ولا ما بغاتش تتحل هنا. تقدر تحلها فالمتصفح، ولا ترجع للعرض العادي.','v34.hint':'هاد المواقع كتتحل داخل المشروع بفضل تمديد المتصفح. إلا بقا شي موقع، عندك زر «فتح فالمتصفح».','v34.noembed':'هاد الموقع ما بغاش يتحل داخل المشروع، حتى مع التمديد. حلّو فالمتصفح.'},
+      en:{'v34.browser':'Open in browser','v34.reload':'Reload','v34.plain':'Will not open here','v34.loading':'Loading the page…','v34.stuck':'The page is slow or will not open here. You can open it in the browser, or go back to the plain view.','v34.hint':'These sites open inside the project thanks to the browser add-on. If one still refuses, use "Open in browser".','v34.noembed':'This site will not open inside the project, even with the add-on. Open it in the browser.'},
+      fr:{'v34.browser':'Ouvrir dans le navigateur','v34.reload':'Recharger','v34.plain':'Ne s\'ouvre pas ici','v34.loading':'Chargement de la page…','v34.stuck':'La page est lente ou refuse de s\'ouvrir ici. Ouvrez-la dans le navigateur, ou revenez à la vue simple.','v34.hint':'Ces sites s\'ouvrent dans le projet grâce à l\'extension. Si l\'un refuse encore, utilisez « Ouvrir dans le navigateur ».','v34.noembed':'Ce site refuse de s\'ouvrir dans le projet, même avec l\'extension. Ouvrez-le dans le navigateur.'},
+      es:{'v34.browser':'Abrir en el navegador','v34.reload':'Recargar','v34.plain':'No se abre aquí','v34.loading':'Cargando la página…','v34.stuck':'La página tarda o no se abre aquí. Puedes abrirla en el navegador o volver a la vista simple.','v34.hint':'Estos sitios se abren dentro del proyecto gracias a la extensión. Si alguno sigue sin abrirse, usa «Abrir en el navegador».','v34.noembed':'Este sitio no se abre dentro del proyecto, ni siquiera con la extensión. Ábrelo en el navegador.'}
+    };
+    try{
+      for(var l in S){
+        if(!I18N[l])continue;
+        for(var k in S[l])I18N[l][k]=S[l][k];
+      }
+      applyI18N();
+    }catch(e){}
+  })();
+
+  /* the pane: one site, in front of him, inside the project */
+  function paneHTML(tb){
+    var u=tb.u,h='';try{h=hostOf(u)||u;}catch(e){h=u;}
+    return '<div class="v34pane">'+
+      '<div class="v34bar">'+
+        '<span class="v34h" title="'+esc(u)+'">'+esc(h)+'</span>'+
+        '<button type="button" data-v34="reload" title="'+esc(t('v34.reload'))+'" aria-label="'+esc(t('v34.reload'))+'">↻</button>'+
+        '<button type="button" data-v34="plain" title="'+esc(t('v34.plain'))+'" aria-label="'+esc(t('v34.plain'))+'">?</button>'+
+        '<button type="button" class="v34go" data-v34="browser">↗ '+esc(t('v34.browser'))+'</button>'+
+      '</div>'+
+      '<div class="v34fr">'+
+        '<iframe class="v34i" src="'+esc(u)+'" referrerpolicy="no-referrer" allow="autoplay; fullscreen; encrypted-media; clipboard-write" allowfullscreen></iframe>'+
+        '<div class="v34ov"><div class="v34ovb">'+esc(t('v34.loading'))+'</div></div>'+
+      '</div>'+
+    '</div>';
+  }
+
+  var _v34Card=sw31CardHTML;
+  sw31CardHTML=function(){
+    var tb=SW31[SW31I];
+    if(!V34.on||!tb||!tb.u)return _v34Card();
+    if(tb._plain){
+      return '<div class="v34plainwrap">'+_v34Card()+'<div class="v34note">'+esc(t('v34.noembed'))+'</div></div>';
+    }
+    return paneHTML(tb);
+  };
+
+  var _v34ToBrowser=sw31ToBrowser;
+  sw31ToBrowser=function(tb){
+    if(!V34.on||!tb||tb._plain)return _v34ToBrowser(tb);
+    /* the pane already shows it; nothing goes to the browser */
+  };
+
+  /* a frame that never answers gets a way out, never a silent black pane */
+  function wire(){
+    if(!V34.on)return;
+    var body=document.getElementById('swBody');if(!body)return;
+    var pane=body.querySelector('.v34pane');if(!pane||pane._wired)return;
+    pane._wired=1;
+    var fr=body.querySelector('.v34i'),ov=body.querySelector('.v34ov'),done=false;
+    if(fr&&ov){
+      fr.addEventListener('load',function(){
+        if(done)return;done=true;
+        ov.classList.add('off');
+      },false);
+      setTimeout(function(){
+        if(done)return;done=true;
+        ov.innerHTML='<div class="v34ovb">'+esc(t('v34.stuck'))+
+          '<div class="v34obtns"><button type="button" class="v34go" data-v34="browser">↗ '+esc(t('v34.browser'))+'</button>'+
+          '<button type="button" data-v34="plain">'+esc(t('v34.plain'))+'</button></div></div>';
+      },9000);
+    }
+    try{var f=SW31_EL&&SW31_EL.querySelector('.sw31foot span');if(f)f.textContent=t('v34.hint');}catch(e){}
+  }
+  var _v34Render=sw31Render;
+  sw31Render=function(){
+    _v34Render();
+    try{wire();}catch(e){}
+  };
+
+  /* the pane's own buttons */
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('[data-v34]'):null;
+    if(!b)return;
+    e.preventDefault();e.stopPropagation();
+    var a=b.getAttribute('data-v34'),tb=SW31[SW31I];
+    if(!tb)return;
+    if(a==='reload'){
+      var fr=document.querySelector('#swBody .v34i');
+      if(fr){var ov=document.querySelector('#swBody .v34ov');if(ov)ov.classList.remove('off');
+        try{fr.contentWindow.location.reload();}catch(x){try{fr.src=fr.src;}catch(y){}}}
+      return;
+    }
+    if(a==='browser'){try{sw31ToBrowserRaw(tb);}catch(x){}return;}
+    if(a==='plain'){
+      tb._plain=1;
+      try{sw31Render();}catch(x){}
+      try{sw31ToBrowserRaw(tb);}catch(x){}
+      return;
+    }
+  },true);
+
+  /* opening in the browser on purpose, whatever the pane does */
+  function sw31ToBrowserRaw(tb){
+    if(!tb||!tb.u)return;
+    try{v30OpenChosen(tb.u);}catch(e){try{v30OpenTab(tb.u);}catch(_){}}
+  }
+})();
+
 })();
 
 
@@ -10514,6 +10663,27 @@ body.swopen .scrim{z-index:69}
 .v33empty{border:1px dashed var(--line2);border-radius:12px;padding:13px 14px;margin:2px 0 12px;font-size:13px;line-height:1.75;color:var(--tx2);background:var(--card2)}
 .v33num{font-size:12.5px;color:var(--tx2);font-weight:700;margin:2px 0 10px;line-height:1.6}
 .v33hint{font-size:11.5px;color:var(--tx3);line-height:1.75;margin:10px 0 2px;font-weight:600}
+</style>
+<style id="v34css">
+
+/* ===== v34: on a computer, with the browser add-on, a site opens inside the project ===== */
+.v34pane{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;background:#05070a}
+.v34bar{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 8px;background:#0e141d;border-bottom:1px solid #1f2836}
+.v34h{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:#93a4bb;font-weight:700;text-align:left;direction:ltr}
+.v34bar button{flex:0 0 auto;height:34px;padding:0 10px;border-radius:10px;border:1px solid #1f2836;background:#121821;color:#e9eff7;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.v34bar button:active{opacity:.72}
+.v34bar button.v34go{background:#4ade80;color:#062a15;border-color:transparent}
+.v34fr{position:relative;flex:1 1 auto;min-height:0;background:#05070a}
+.v34i{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:block}
+.v34ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#05070a;color:#93a4bb;font-size:12.5px;line-height:1.8;text-align:center;font-weight:700}
+.v34ov.off{display:none}
+.v34ov .v34ovb{max-width:40ch}
+.v34obtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.v34obtns button{height:42px;padding:0 14px;border-radius:12px;border:1px solid #1f2836;background:#121821;color:#e9eff7;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.v34obtns button.v34go{background:#4ade80;color:#062a15;border-color:transparent}
+.v34plainwrap{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.v34note{flex:0 0 auto;margin:0 14px 16px;padding:10px 12px;border:1px dashed #2a3546;border-radius:12px;background:#0e141d;color:#93a4bb;font-size:11.5px;line-height:1.8;text-align:center;font-weight:700}
+
 </style>
 </body></html>
 
