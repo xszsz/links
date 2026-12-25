@@ -1,5 +1,5 @@
 /* روابطي — offline shell + share target. Network first for the page, cache as the fallback. */
-var CACHE='links-v26';
+var CACHE='links-v27';
 var SHARE_CACHE='links-share';
 var SHARE_KEY='./share-inbox.json';
 var SHELL=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-512-maskable.png'];
