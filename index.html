@@ -9407,6 +9407,415 @@ tvRestore=function(){_v30Restore.apply(this,arguments);try{sitesCleanTabs30();}c
 try{sitesCleanTabs30();}catch(e){}
 try{sitesBadge30();}catch(e){}
 
+/* ============================================================
+   v31 — the sites he opened, as browser-style tabs inside the project.
+   Nothing of a website is rendered inside the project: the page opens
+   full screen in the browser, and the project keeps its tab (title and
+   address) so he can come home, open another address, and tap any tab
+   to go back to that page.
+   ============================================================ */
+(function(){
+  var S={
+    ar:{
+      'sw.title':'التبويبات','sw.home':'الرئيسية','sw.newtab':'رابط جديد',
+      'sw.addrPh':'لصق رابط هنا…',
+      'sw.openSurface':'تبويبات المواقع',
+      'sw.copy':'نسخ الرابط','sw.close':'سد التبويب','sw.closeAll':'سد الكل',
+      'sw.out':'فالمصفح','sw.open':'افتح فالمصفح','sw.opened':'تحل فالمصفح',
+      'sw.cardMsg':'الصفحة كتتحل فالمصفح كامل الشاشة. المشروع كيحفظ التبويب هنا باش ترجع ليه بأي وقت.',
+      'sw.hint':'هادو المواقع اللي حلّيتي. كل واحد كيتحل فالمصفح، والمشروع كيحفظو هنا: الرئيسية كترجعك للروابط بلا ما تسد شي تبويب، و«＋» كتزيد رابط آخر.',
+      'sw.empty':'لصق رابط فالصندوق الفوقاني، ولا اضغط «＋» باش تزيد واحد.',
+      'sw.paste':'لصق رابط',
+      'sw.max':'ما يمكنش نزيد أكثر من {n} تبويب. سد واحد قبل.',
+      'sw.bad':'هادشي ماشي رابط صحيح',
+      'sw.video':'هاد الرابط فيديو ولا صوت: كيتحل فالمشغل هنا',
+      'sw.pill':'المواقع · {n}',
+      'sw.note':'إلا كان الموقع مفتوح ديجا فالمصفح، تقدر ترجع ليه من المتصفح نيشان.',
+      'sw.closed':'تسد التبويب',
+      'v30.sitesHint':'المواقع اللي حلّيتي، بالعنوان. كل واحد كيتحل فالمصفح، وكيتسجل هنا باش ترجع ليه بضغطة. التبويبات المفتوحة دابا كاينين فـ«تبويبات المواقع».',
+      'web.hint':'روابط المواقع كتتحل فالمصفح كامل الشاشة، والمشروع كيحفظها كتبويبات: زر الرئيسية كيرجعك للروابط بلا ما تسد شي تبويب، وصندوق الرابط كيخليك تحل رابط آخر، وكل تبويب كيرجعك لصفحتو.',
+      'footer':'لمسة على رابط: الفيديو والصوت كيتشغلو فالعارض · الموقع كيتحل فالمصفح وكيبقى كتبويب هنا',
+      'v30.openwithHint':'كل موقع كيتحل فهاد المتصفح. إلا ما كانش مثبت، كيتحل فالمتصفح الافتراضي. فالحاسوب كيتحدد من النظام.'
+    },
+    en:{
+      'sw.title':'Tabs','sw.home':'Home','sw.newtab':'New address',
+      'sw.addrPh':'Paste a link…',
+      'sw.openSurface':'Site tabs',
+      'sw.copy':'Copy the link','sw.close':'Close tab','sw.closeAll':'Close all',
+      'sw.out':'In the browser','sw.open':'Open in the browser','sw.opened':'Opened in the browser',
+      'sw.cardMsg':'The page opens full screen in the browser. The project keeps the tab here so you can come back to it any time.',
+      'sw.hint':'These are the sites you opened. Each one opens in the browser, and the project keeps it here: Home takes you back to the library without closing a tab, and “＋” adds another address.',
+      'sw.empty':'Paste a link in the box above, or tap “＋” to add one.',
+      'sw.paste':'Paste a link',
+      'sw.max':'No more than {n} tabs. Close one first.',
+      'sw.bad':'That is not a valid link',
+      'sw.video':'That link is video or audio: it plays in the player here',
+      'sw.pill':'Sites · {n}',
+      'sw.note':'If the site is already open in the browser, you can go back to it from the browser directly.',
+      'sw.closed':'Tab closed',
+      'v30.sitesHint':'The sites you opened, with their address. Each one opens in the browser and is saved here so you can go back to it with one tap. The tabs open right now are in “Site tabs”.',
+      'web.hint':'Website links open full screen in the browser, and the project keeps them as tabs: Home takes you back to the library without closing a tab, the address box opens another link, and every tab takes you back to its page.',
+      'footer':'Tap a link: video and audio play in the viewer · a website opens in the browser and stays as a tab here',
+      'v30.openwithHint':'Every site opens in this browser. If it is not installed, the link opens in your default browser. On a computer the system decides.'
+    },
+    fr:{
+      'sw.title':'Onglets','sw.home':'Accueil','sw.newtab':'Nouvelle adresse',
+      'sw.addrPh':'Collez un lien…',
+      'sw.openSurface':'Onglets de sites',
+      'sw.copy':'Copier le lien','sw.close':'Fermer l’onglet','sw.closeAll':'Tout fermer',
+      'sw.out':'Dans le navigateur','sw.open':'Ouvrir dans le navigateur','sw.opened':'Ouvert dans le navigateur',
+      'sw.cardMsg':'La page s’ouvre en plein écran dans le navigateur. Le projet garde l’onglet ici pour y revenir quand vous voulez.',
+      'sw.hint':'Voici les sites que vous avez ouverts. Chacun s’ouvre dans le navigateur, et le projet le garde ici : Accueil vous ramène aux liens sans fermer d’onglet, et « ＋ » ajoute une autre adresse.',
+      'sw.empty':'Collez un lien dans la case ci-dessus, ou touchez « ＋ ».',
+      'sw.paste':'Coller un lien',
+      'sw.max':'Pas plus de {n} onglets. Fermez-en un d’abord.',
+      'sw.bad':'Ce lien n’est pas valide',
+      'sw.video':'Ce lien est une vidéo ou de l’audio : il se lit dans le lecteur ici',
+      'sw.pill':'Sites · {n}',
+      'sw.note':'Si le site est déjà ouvert dans le navigateur, vous pouvez y revenir depuis le navigateur.',
+      'sw.closed':'Onglet fermé',
+      'v30.sitesHint':'Les sites que vous avez ouverts, avec leur adresse. Chacun s’ouvre dans le navigateur et reste enregistré ici pour y revenir en un geste. Les onglets ouverts maintenant sont dans « Onglets de sites ».',
+      'web.hint':'Les liens de sites s’ouvrent en plein écran dans le navigateur, et le projet les garde comme onglets : Accueil vous ramène aux liens sans fermer d’onglet, la case d’adresse ouvre un autre lien, et chaque onglet vous ramène à sa page.',
+      'footer':'Touchez un lien : la vidéo et l’audio se lisent dans le lecteur · un site s’ouvre dans le navigateur et reste en onglet ici',
+      'v30.openwithHint':'Chaque site s’ouvre dans ce navigateur. S’il n’est pas installé, le lien s’ouvre dans votre navigateur par défaut. Sur ordinateur, c’est le système qui décide.'
+    },
+    es:{
+      'sw.title':'Pestañas','sw.home':'Inicio','sw.newtab':'Nueva dirección',
+      'sw.addrPh':'Pega un enlace…',
+      'sw.openSurface':'Pestañas de sitios',
+      'sw.copy':'Copiar el enlace','sw.close':'Cerrar pestaña','sw.closeAll':'Cerrar todas',
+      'sw.out':'En el navegador','sw.open':'Abrir en el navegador','sw.opened':'Abierto en el navegador',
+      'sw.cardMsg':'La página se abre a pantalla completa en el navegador. El proyecto guarda la pestaña aquí para que vuelvas a ella cuando quieras.',
+      'sw.hint':'Estos son los sitios que abriste. Cada uno se abre en el navegador, y el proyecto lo guarda aquí: Inicio te devuelve a los enlaces sin cerrar ninguna pestaña, y «＋» añade otra dirección.',
+      'sw.empty':'Pega un enlace en la caja de arriba, o toca «＋».',
+      'sw.paste':'Pegar un enlace',
+      'sw.max':'No más de {n} pestañas. Cierra una primero.',
+      'sw.bad':'Ese enlace no es válido',
+      'sw.video':'Ese enlace es vídeo o audio: se ve en el reproductor de aquí',
+      'sw.pill':'Sitios · {n}',
+      'sw.note':'Si el sitio ya está abierto en el navegador, puedes volver a él desde el navegador.',
+      'sw.closed':'Pestaña cerrada',
+      'v30.sitesHint':'Los sitios que abriste, con su dirección. Cada uno se abre en el navegador y queda guardado aquí para volver a él con un toque. Las pestañas abiertas ahora están en «Pestañas de sitios».',
+      'web.hint':'Los enlaces de sitios se abren a pantalla completa en el navegador, y el proyecto los guarda como pestañas: Inicio te devuelve a los enlaces sin cerrar ninguna pestaña, la caja de dirección abre otro enlace, y cada pestaña te devuelve a su página.',
+      'footer':'Toca un enlace: el vídeo y el audio se ven en el reproductor · un sitio se abre en el navegador y queda como pestaña aquí',
+      'v30.openwithHint':'Cada sitio se abre en este navegador. Si no está instalado, el enlace se abre en tu navegador predeterminado. En un ordenador decide el sistema.'
+    }
+  };
+  for(var l in S){if(!I18N[l])continue;for(var k in S[l])I18N[l][k]=S[l][k];}
+})();
+
+var SW31_KEY='linksSiteTabs31',SW31_MAX=14;
+var SW31=[],SW31I=-1,SW31_ON=0,SW31_EL=null,SW31_PUSH=0,SW31_NEW=0;
+var SW31_HOME='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M3.4 10.4 12 3.5l8.6 6.9"/><path d="M5.8 9.6V20.4h12.4V9.6"/><path d="M9.8 20.4v-5.3h4.4v5.3"/></svg>';
+try{
+  var _sw31=JSON.parse(localStorage.getItem(SW31_KEY)||'[]');
+  if(_sw31&&_sw31.length){
+    for(var _i31=0;_i31<_sw31.length&&_i31<SW31_MAX;_i31++){
+      var _e31=_sw31[_i31];
+      if(!_e31||!_e31.u)continue;
+      SW31.push({u:String(_e31.u),t:String(_e31.t||''),ts:_e31.ts||0});
+    }
+  }
+}catch(e){}
+function sw31Save(){
+  try{
+    var a=[],i,tb;
+    for(i=0;i<SW31.length;i++){tb=SW31[i];if(!tb.u)continue;a.push({u:tb.u,t:tb.t||'',ts:tb.ts||0});}
+    localStorage.setItem(SW31_KEY,JSON.stringify(a));
+  }catch(e){}
+}
+/* a pasted value that is a real address, or nothing (never a made-up one) */
+function sw31Clean(u){
+  var s=String(u==null?'':u).trim();
+  if(!s)return '';
+  if(/^https?:\/\/\S+$/i.test(s))return s;
+  if(/^[a-z][a-z0-9+.\-]*:/i.test(s))return '';
+  if(/^\/\//.test(s))return 'https:'+s;
+  if(/^[A-Za-z0-9\u0600-\u06FF-]+(\.[A-Za-z0-9\u0600-\u06FF-]+)+([\/?#]\S*)?$/.test(s))return 'https://'+s;
+  return '';
+}
+function sw31TabHTML(i){
+  var tb=SW31[i],h=hostOf(tb.u)||tb.u||'';
+  var lbl=tb.t||h||t('sw.newtab'),c=chColorOf(h||tb.u||'?'),l=chLetter(h||tb.u||'?');
+  return '<div class="swtab'+(i===SW31I?' on':'')+'" data-swt="'+i+'" role="tab" aria-selected="'+(i===SW31I?'true':'false')+'" title="'+esc(lbl)+'">'+
+    '<span class="sd" style="background:'+esc(c)+'">'+esc(l)+'</span>'+
+    '<span class="tt" dir="auto">'+esc(lbl)+'</span>'+
+    '<span class="ow" aria-hidden="true">↗</span>'+
+    '<button class="x" type="button" data-swx="'+i+'" aria-label="'+esc(t('sw.close'))+'">✕</button>'+
+  '</div>';
+}
+function sw31CardHTML(){
+  var tb=SW31[SW31I];
+  if(!tb){
+    return '<div class="swcard">'+
+      '<div class="swdot" style="background:#18202c;color:#93a4bb">＋</div>'+
+      '<b dir="auto">'+esc(t('sw.newtab'))+'</b>'+
+      '<p>'+esc(t('sw.empty'))+'</p>'+
+      '<div class="swbtns"><button type="button" class="pri" data-swcard="focus">'+esc(t('sw.paste'))+'</button></div>'+
+    '</div>';
+  }
+  var h=hostOf(tb.u)||tb.u,c=chColorOf(h||tb.u),l=chLetter(h||tb.u);
+  return '<div class="swcard">'+
+    '<div class="swdot" style="background:'+esc(c)+'">'+esc(l)+'</div>'+
+    '<b dir="auto">'+esc(tb.t||h)+'</b>'+
+    '<small dir="ltr">'+esc(h+(webPath(tb.u)||''))+'</small>'+
+    '<p>'+esc(t('sw.cardMsg'))+'</p>'+
+    '<div class="swbtns">'+
+      '<button type="button" class="pri" data-swcard="open">↗ '+esc(t('sw.open'))+'</button>'+
+      '<button type="button" data-swcard="copy">⧉ '+esc(t('sw.copy'))+'</button>'+
+      '<button type="button" data-swcard="close">✕ '+esc(t('sw.close'))+'</button>'+
+    '</div>'+
+    '<small class="swnote">'+esc(t('sw.note'))+'</small>'+
+  '</div>';
+}
+function sw31Render(){
+  var strip=$('swTabs');if(!strip)return;
+  var h='',i;
+  for(i=0;i<SW31.length;i++)h+=sw31TabHTML(i);
+  if(SW31.length<SW31_MAX)h+='<button class="swadd" type="button" data-sw31="new" title="'+esc(t('sw.newtab'))+'" aria-label="'+esc(t('sw.newtab'))+'">＋</button>';
+  if(SW31.length>1)h+='<button class="swadd clr" type="button" data-sw31="closeall">✕ '+esc(t('sw.closeAll'))+'</button>';
+  strip.innerHTML=h;
+  var on=strip.querySelector('.swtab.on');
+  if(on){
+    try{
+      var vis=on.offsetLeft>=strip.scrollLeft-8&&(on.offsetLeft+on.offsetWidth)<=strip.scrollLeft+strip.clientWidth+8;
+      if(!vis)on.scrollIntoView({inline:'center',block:'nearest'});
+    }catch(e){}
+  }
+  var body=$('swBody');
+  if(body)body.innerHTML=sw31CardHTML();
+  var ai=$('swAddr');
+  if(ai&&document.activeElement!==ai)ai.value=(SW31I>=0&&SW31[SW31I])?(SW31[SW31I].u||''):'';
+  sw31Pill();
+}
+function sw31Build(){
+  if(SW31_EL)return SW31_EL;
+  var d=document.createElement('div');
+  d.className='sw';d.id='sw';
+  d.innerHTML=
+    '<div class="swh">'+
+      '<button class="swhome" type="button" data-sw31="home" title="'+esc(t('sw.home'))+'">'+SW31_HOME+'<span>'+esc(t('sw.home'))+'</span></button>'+
+      '<input id="swAddr" class="swaddr" type="text" dir="ltr" inputmode="url" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(t('sw.addrPh'))+'">'+
+      '<button class="swb" type="button" data-sw31="new" title="'+esc(t('sw.newtab'))+'" aria-label="'+esc(t('sw.newtab'))+'">＋</button>'+
+    '</div>'+
+    '<div class="swtabs" id="swTabs" role="tablist"></div>'+
+    '<div class="swbody" id="swBody"></div>'+
+    '<div class="swfoot"><span>'+esc(t('sw.hint'))+'</span></div>';
+  document.body.appendChild(d);
+  SW31_EL=d;
+  d.addEventListener('click',sw31Click);
+  var ai=$('swAddr');
+  if(ai){
+    ai.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.keyCode===13){e.preventDefault();sw31Go();}
+    });
+    ai.addEventListener('focus',function(){try{ai.select();}catch(e){}});
+  }
+  return d;
+}
+function sw31Click(e){
+  var el=e.target;if(!el||!el.closest)return;
+  var x=el.closest('[data-swx]');
+  if(x){e.preventDefault();e.stopPropagation();sw31Close(+x.getAttribute('data-swx'));return;}
+  var tb=el.closest('[data-swt]');
+  if(tb){e.preventDefault();sw31Pick(+tb.getAttribute('data-swt'),1);return;}
+  var c=el.closest('[data-swcard]');
+  if(c){e.preventDefault();sw31CardAct(c.getAttribute('data-swcard'));return;}
+  var b=el.closest('[data-sw31]');
+  if(b){e.preventDefault();sw31Act(b.getAttribute('data-sw31'));return;}
+}
+function sw31Pill(){
+  var el=$('swPill');
+  if(!el){
+    el=document.createElement('button');
+    el.id='swPill';el.className='swpill';el.type='button';
+    el.innerHTML='<i>🌐</i><span></span>';
+    el.addEventListener('click',function(){sw31Show();});
+    document.body.appendChild(el);
+  }
+  if(SW31_ON||!SW31.length){el.classList.remove('on');return;}
+  var sp=el.querySelector('span'),lab=t('sw.pill',{n:SW31.length});
+  if(sp&&sp.textContent!==lab)sp.textContent=lab;
+  el.classList.add('on');
+  var mp=$('mpPill');
+  el.style.bottom=(mp&&mp.classList.contains('on'))?'calc(122px + env(safe-area-inset-bottom))':'calc(70px + env(safe-area-inset-bottom))';
+}
+function sw31Show(){
+  sw31Build();
+  SW31_ON=1;
+  try{if($('mp')&&$('mp').classList.contains('on'))tvHide();}catch(e){}
+  SW31_EL.classList.add('on');
+  document.body.classList.add('swopen');
+  document.body.style.overflow='hidden';
+  sw31Render();
+  if(!SW31_PUSH){try{history.pushState({sw31:1},'');SW31_PUSH=1;}catch(e){}}
+}
+function sw31Hide(){
+  SW31_ON=0;
+  if(SW31_EL)SW31_EL.classList.remove('on');
+  document.body.classList.remove('swopen');
+  document.body.style.overflow='';
+  sw31Pill();
+}
+window.addEventListener('popstate',function(){
+  if(SW31_ON){SW31_PUSH=0;sw31Hide();}
+});
+/* put a page in front of him, in the browser, full screen */
+function sw31ToBrowser(tb){
+  if(!tb||!tb.u)return;
+  try{v30OpenChosen(tb.u);}catch(e){try{v30OpenTab(tb.u);}catch(_){}}
+}
+function sw31Pick(i,open){
+  if(i<0||i>=SW31.length)return;
+  SW31I=i;
+  if(SW31[i])SW31[i].ts=Date.now();
+  sw31Render();sw31Save();
+  if(open)sw31ToBrowser(SW31[i]);
+}
+function sw31Open(u,title,o){
+  o=o||{};
+  var s=sw31Clean(u);
+  if(!s){if(o.user)say(t('sw.bad'),null,'err');return false;}
+  var m='';try{m=tvMode(s);}catch(e){}
+  if(m==='yt'||m==='ytlist'||m==='media'){
+    sw31Hide();
+    try{tvOpen(s,title);}catch(e){}
+    if(o.user)say(t('sw.video'));
+    return true;
+  }
+  var key=uKey(s),i,hit=-1;
+  for(i=0;i<SW31.length;i++){if(SW31[i].u&&uKey(SW31[i].u)===key){hit=i;break;}}
+  if(hit<0&&SW31.length>=SW31_MAX){say(t('sw.max',{n:SW31_MAX}),null,'err');return false;}
+  if(hit>=0){
+    if(title)SW31[hit].t=title;
+    SW31[hit].ts=Date.now();
+  }else{
+    SW31.unshift({u:s,t:title||'',ts:Date.now()});
+    hit=0;
+  }
+  SW31I=hit;
+  sw31Show();
+  sw31Render();sw31Save();
+  sw31ToBrowser(SW31[hit]);
+  return true;
+}
+function sw31Close(i){
+  var tb=SW31[i];if(!tb)return;
+  SW31.splice(i,1);
+  if(i<SW31I)SW31I--;
+  else if(i===SW31I)SW31I=Math.min(i,SW31.length-1);
+  if(SW31I>=SW31.length)SW31I=SW31.length-1;
+  sw31Save();sw31Render();
+}
+function sw31CloseAll(){
+  if(!SW31.length)return;
+  SW31=[];SW31I=-1;
+  sw31Save();sw31Render();
+}
+function sw31New(){
+  if(SW31.length>=SW31_MAX){say(t('sw.max',{n:SW31_MAX}),null,'err');return;}
+  SW31_NEW=1;
+  var ai=$('swAddr');
+  if(ai){ai.value='';try{ai.focus();}catch(e){}}
+}
+function sw31Go(){
+  var ai=$('swAddr');if(!ai)return;
+  var s=sw31Clean(ai.value);
+  if(!s){say(t('sw.bad'),null,'err');return;}
+  try{ai.blur();}catch(e){}
+  var m='';try{m=tvMode(s);}catch(e){}
+  if(m==='yt'||m==='ytlist'||m==='media'){sw31Hide();try{tvOpen(s,'');}catch(e){}say(t('sw.video'));return;}
+  if(SW31_NEW){
+    SW31_NEW=0;
+    sw31Open(s,'',{user:1});
+    return;
+  }
+  if(SW31I>=0&&SW31[SW31I]&&SW31[SW31I].u){
+    var key=uKey(s);
+    for(var i=0;i<SW31.length;i++){
+      if(i!==SW31I&&SW31[i].u&&uKey(SW31[i].u)===key){SW31I=i;SW31[i].ts=Date.now();sw31Render();sw31Save();sw31ToBrowser(SW31[i]);return;}
+    }
+    SW31[SW31I].u=s;SW31[SW31I].t='';SW31[SW31I].ts=Date.now();
+    sw31Render();sw31Save();sw31ToBrowser(SW31[SW31I]);
+    return;
+  }
+  sw31Open(s,'',{user:1});
+}
+function sw31CardAct(a){
+  var tb=SW31[SW31I];
+  if(a==='focus'){var ai=$('swAddr');if(ai){try{ai.focus();}catch(e){}}return;}
+  if(!tb)return;
+  if(a==='open'){sw31ToBrowser(tb);return;}
+  if(a==='copy'){copyText(tb.u);return;}
+  if(a==='close'){sw31Close(SW31I);return;}
+}
+function sw31Act(a){
+  if(a==='home'){sw31Hide();return;}
+  if(a==='new'){sw31New();return;}
+  if(a==='closeall'){sw31CloseAll();return;}
+}
+
+/* every website link goes through here: record the tab, then open the page */
+var _sw31SiteOpen=siteOpen;
+siteOpen=function(u,title){
+  u=String(u==null?'':u).trim();if(!u)return;
+  if(!/^https?:/i.test(u)){try{openExt(u);}catch(e){}return;}
+  try{sitesAdd(u,title);}catch(e){}
+  sw31Open(u,title,{user:1});
+};
+/* “opens here” now means: the player for video/audio, the browser for a site */
+var _sw31OpensHere=opensHere30;
+opensHere30=function(u,k){
+  var m='';try{m=tvMode(u);}catch(e){}
+  return (m==='yt'||m==='ytlist'||m==='media');
+};
+/* tapping the body of a website card used to jump straight out of the project
+   without recording anything: it now goes through the tab manager */
+(function(){
+  var L=$('list');if(!L)return;
+  L.addEventListener('click',function(e){
+    var el=e.target;if(!el||!el.closest)return;
+    if(state.selmode)return;
+    if(document.body.classList.contains('sovopen'))return;
+    if(el.closest('.cbx,.pinbtn,.act,.cp,.opn'))return;
+    var a=el.closest('a.link');if(!a)return;
+    if(a.getAttribute('data-yt')||a.getAttribute('data-play'))return;
+    var card=el.closest('.card');if(!card)return;
+    var it=items[+card.getAttribute('data-i')];if(!it)return;
+    if(linkType(it.u,it.k||'')!=='link')return;
+    e.preventDefault();
+    try{tvOpen(it.u,titleOf(it));}catch(x){}
+  });
+})();
+/* the settings row: the tabs, and the list of every site he opened */
+renderWebSeg=function(){
+  var box=$('webSeg');if(!box)return;
+  if(!box._w31){
+    box._w31=1;
+    box.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-swlist],[data-swtabs]'):null;if(!b)return;
+      if(b.hasAttribute('data-swlist'))openSites30();
+      else{hideSheets();sw31Show();}
+    });
+  }
+  box.innerHTML='<button type="button" data-swtabs="1">🌐 '+esc(t('sw.openSurface'))+(SW31.length?' · '+SW31.length:'')+'</button>'+
+    '<button type="button" data-swlist="1">'+IC_LINK+'<span id="wsitesLbl">'+esc(t('v30.sites'))+(SITES.length?' · '+SITES.length:'')+'</span></button>';
+};
+var _sw31I18N=applyI18N;
+applyI18N=function(){
+  _sw31I18N();
+  try{renderWebSeg();}catch(e){}
+  try{if(SW31_EL){sw31Render();}}catch(e){}
+  try{sw31Pill();}catch(e){}
+};
+var _sw31Refresh=refresh;
+refresh=function(){
+  _sw31Refresh();
+  try{sw31Pill();}catch(e){}
+  try{var b=$('webSeg');if(b&&b._w31)renderWebSeg();}catch(e){}
+};
+try{sw31Pill();}catch(e){}
+
 /* ---------- go ---------- */
 try{ensureToken();}catch(e){}
 applyI18N();
@@ -9536,6 +9945,48 @@ body.locked{overflow:hidden}
 /* viewer footer: six controls on a phone must not get clipped */
 .mpf{flex-wrap:wrap}
 .mpf a,.mpf button{flex:1 1 auto;min-width:max-content}
+
+/* ===== v31: site tabs — the project keeps the pages, the browser shows them ===== */
+.sw{position:fixed;inset:0;z-index:57;background:#05070a;display:none;flex-direction:column;
+  --bg:#05070a;--card:#121821;--card2:#18202c;--line:#1f2836;--tx:#e9eff7;--tx2:#93a4bb;--tx3:#61738c}
+.sw.on{display:flex}
+.swh{display:flex;align-items:center;gap:7px;padding:calc(8px + env(safe-area-inset-top)) 10px 7px;border-bottom:1px solid #10161f;flex:0 0 auto}
+.swh .swhome{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #1f2836;background:#121821;color:#e9eff7;font:inherit;font-size:12px;font-weight:800;line-height:1}
+.swh .swhome:active{opacity:.7}
+.swh .swaddr{flex:1 1 auto;min-width:0;height:38px;border-radius:11px;border:1px solid #1f2836;background:#121821;color:#dbe6f3;font:inherit;font-size:12px;font-weight:700;padding:0 10px;direction:ltr;text-align:left;outline:none;-webkit-appearance:none;appearance:none}
+.swh .swaddr:focus{border-color:#4ade80;background:#0f1620}
+.swh .swb{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:0;background:#18202c;color:#93a4bb;font-size:16px;font-weight:800;padding:0;line-height:1;display:flex;align-items:center;justify-content:center}
+.swh .swb:active{opacity:.7}
+.swtabs{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:0 10px 8px;flex:0 0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.swtabs::-webkit-scrollbar{height:0;display:none}
+.swtab{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:6px;max-width:min(58vw,210px);height:36px;padding:0 3px 0 9px;border-radius:10px;border:1px solid #1f2836;background:#121821;color:#93a4bb;font:inherit;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden}
+.swtab.on{background:#18202c;color:#e9eff7;border-color:#4ade80}
+.swtab .sd{flex:0 0 16px;width:16px;height:16px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#0a0d12;line-height:1}
+.swtab .tt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.swtab .ow{flex:0 0 auto;font-size:10px;color:#4ade80;opacity:.9}
+.swtab .x{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:0;background:transparent;color:inherit;font-size:11px;padding:0;line-height:1}
+.swtab .x:active{background:#25303f}
+.swadd{flex:0 0 auto;height:36px;min-width:36px;padding:0 12px;border-radius:10px;border:1px dashed #2b3644;background:transparent;color:#93a4bb;font:inherit;font-size:13px;font-weight:800}
+.swadd.clr{border-style:solid;border-color:rgba(245,196,81,.35);color:#f7d488;font-size:11.5px}
+.swbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
+.swcard{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:22px 18px;text-align:center}
+.swcard .swdot{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#0a0d12;line-height:1}
+.swcard b{font-size:14.5px;color:#e9eff7;overflow-wrap:anywhere;max-width:30ch;line-height:1.5}
+.swcard small{font-size:11px;color:#7b90a9;direction:ltr;overflow-wrap:anywhere;max-width:100%;line-height:1.6}
+.swcard p{margin:2px 0 0;font-size:12.5px;line-height:1.8;color:#93a4bb;max-width:36ch}
+.swcard .swbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.swcard .swbtns button{height:44px;padding:0 15px;border-radius:13px;border:1px solid #1f2836;background:#121821;color:#e9eff7;font:inherit;font-size:12.5px;font-weight:800}
+.swcard .swbtns button:active{opacity:.72}
+.swcard .swbtns button.pri{background:#4ade80;color:#062a15;border-color:transparent}
+.swcard small.swnote{color:#61738c;font-size:10.5px;margin-top:4px;direction:rtl;text-align:center}
+[dir=ltr] .swcard small.swnote{direction:ltr}
+.swfoot{flex:0 0 auto;padding:9px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #10161f;background:#070b10}
+.swfoot span{display:block;font-size:10.5px;line-height:1.75;color:#5f7591;font-weight:600}
+.swpill{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));display:none;align-items:center;gap:7px;height:42px;padding:0 15px;border-radius:999px;border:1px solid rgba(147,164,187,.45);background:#121821;color:#e9eff7;font:inherit;font-size:12.5px;font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.swpill.on{display:flex}
+.swpill i{font-style:normal}
+body.swopen .sheet{z-index:70}
+body.swopen .scrim{z-index:69}
 </style>
 </body></html>
 
