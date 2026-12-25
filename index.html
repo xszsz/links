@@ -3913,19 +3913,22 @@ function shareCat(catId){
     }
   };
 }
-var _renderCatRows28=renderCatRows;
-renderCatRows=function(){
-  _renderCatRows28();
+function catShareButtons(){
   var box=$('catRows');if(!box)return;
   var rows=box.querySelectorAll('.catrow'),i;
   for(i=0;i<rows.length;i++){
-    var id=rows[i].getAttribute('data-c');
+    if(rows[i].querySelector('[data-ca="share"]'))continue;
     var b=document.createElement('button');
     b.className='cd';b.setAttribute('data-ca','share');b.textContent='🔗';
     b.setAttribute('aria-label',t('share.cat'));
     var del=rows[i].querySelector('[data-ca="del"]');
     if(del)rows[i].insertBefore(b,del);else rows[i].appendChild(b);
   }
+}
+var _showSheet28=showSheet;
+showSheet=function(id){
+  _showSheet28(id);
+  if(id==='catSheet'){try{catShareButtons();}catch(e){}}
 };
 $('catRows').addEventListener('click',function(e){
   var b=e.target&&e.target.closest?e.target.closest('[data-ca="share"]'):null;if(!b)return;
