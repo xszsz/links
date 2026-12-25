@@ -9132,7 +9132,12 @@ var IC_VIDEO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 var IC_AUDIO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="18" height="18" aria-hidden="true"><path d="M9.2 17.6V6.9l8.6-1.6v10.4"/><circle cx="6.6" cy="18" r="2.6"/><circle cx="15.2" cy="15.7" r="2.6"/></svg>';
 var IC_LINK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="18" height="18" aria-hidden="true"><path d="M10.7 13.3a3.9 3.9 0 0 0 5.5 0l2.5-2.5a3.9 3.9 0 0 0-5.5-5.5l-1.3 1.3"/><path d="M13.3 10.7a3.9 3.9 0 0 0-5.5 0l-2.5 2.5a3.9 3.9 0 0 0 5.5 5.5l1.3-1.3"/></svg>';
 function iconFor(u,k){var ty=linkType(u,k);return ty==='video'?IC_VIDEO:(ty==='audio'?IC_AUDIO:IC_LINK);}
-function opnLabel(u,k){return linkType(u,k)==='link'?t('v30.openbrowser'):t('act.here');}
+/* the label follows what the button will really do: the player for a video or a
+   direct audio file, the real browser for every page (an audio site included) */
+function opensHere30(u,k){
+  try{var m=tvMode(u);return m==='yt'||m==='ytlist'||m==='media';}catch(e){return false;}
+}
+function opnLabel(u,k){return opensHere30(u,k)?t('act.here'):t('v30.openbrowser');}
 function typeWord(u,k){var ty=linkType(u,k);return ty==='video'?t('v30.video'):(ty==='audio'?t('v30.audio'):t('v30.link'));}
 
 /* ---- the sites he opened, kept on this device ---- */
@@ -9364,7 +9369,7 @@ openActions=function(i){
   try{
     var it=items[i];if(!it)return;
     var b=$('actList').querySelector('[data-a="here"]');
-    if(b&&linkType(it.u,it.k||'')==='link')b.innerHTML='<i>'+IC_LINK+'</i>'+esc(t('v30.openbrowser'));
+    if(b&&!opensHere30(it.u,it.k||''))b.innerHTML='<i>'+IC_LINK+'</i>'+esc(t('v30.openbrowser'));
   }catch(e){}
 };
 
