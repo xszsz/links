@@ -892,6 +892,9 @@ t.me/somechannel"></textarea></label>
     <div class="hint" style="margin:0 0 6px" data-i18n="sound.hint">صوت خفيف عند كل عملية: زيادة، تعديل، حذف، تثبيت، نقل.</div>
     <div class="hint" style="margin:14px 0 6px" data-i18n="more.web">روابط المواقع</div>
     <div class="seg" id="webSeg"></div>
+    <div class="hint" style="margin:14px 0 6px" data-i18n="v30.openwith">المتصفح ديال المواقع</div>
+    <div class="seg" id="openSeg30"></div>
+    <div class="hint" style="margin:0 0 6px" data-i18n="v30.openwithHint">روابط المواقع كتتحل فهاد المتصفح. إلا ما كانش مثبت، كيتحل الرابط فالمتصفح الافتراضي. فالحاسوب كيتحدد من النظام.</div>
     <div class="hint" style="margin:0 0 6px" data-i18n="web.hint">«داخل المشروع» = كتبويبات بحال المتصفح، كل واحدة فيها عنوان الموقع وزر الإغلاق. «فالمتصفح» = كتحل مباشرة فمتصفح الهاتف.</div>
     <div class="hint" style="margin:14px 0 6px" data-i18n="auto.title">التشغيل التلقائي</div>
     <div class="seg" id="autoSeg"></div>
@@ -1237,6 +1240,11 @@ t.me/somechannel"></textarea></label>
 <div class="sheet" id="revSheet">
   <div class="shd"><h2 id="revTitle">مراجعة</h2><button class="x" data-close="">✕</button></div>
   <div class="sbd"><div id="revBody"></div></div>
+</div>
+
+<div class="sheet" id="sitesSheet">
+  <div class="shd"><h2 data-i18n="v30.sitesTitle">المواقع المفتوحة</h2><button class="x" data-close="">✕</button></div>
+  <div class="sbd"><div id="sitesBody"></div></div>
 </div>
 
 <input type="file" id="locFile" accept="video/*,audio/*" style="display:none">
@@ -1740,8 +1748,8 @@ function cardHTML(it,i){
   var img=it.th?'<img src="'+esc(it.th)+'" loading="lazy" decoding="async" alt="" onerror="this.remove()">':'';
   var dsz=DUPM[uKey(it.u)]||0;
   var dup=dsz>1?('<span class="d">×'+dsz+'</span>'):((it.d&&it.d.length)?'<span class="d">×'+(it.d.length+1)+'</span>':'');
-  var plable=(k==='video'||k==='short'||!!mediaExt(it.u));
-  var pl=plable?'<span class="pl">▶</span>':'';
+  var lt30=linkType(it.u,k);
+  var pl=lt30==='video'?'<span class="pl">▶</span>':(lt30==='audio'?'<span class="pl aud">♪</span>':'');
   var dots='';
   if(it.g&&it.g.length){
     var cm=catMap(),dd='',shown=0;
@@ -1756,7 +1764,7 @@ function cardHTML(it,i){
     '<div class="thumb"><div class="ph"></div>'+img+pl+'</div>'+
     '<div class="txt"><div class="t" dir="auto">'+(state.titleLen==='full'?esc(title):isoLtr(title))+'</div><div class="m"><bdi class="s">'+esc(sub)+'</bdi>'+dots+dup+'</div></div>'+
     '</a>'+
-    '<div class="cardfoot"><button class="opn" data-opn="'+i+'" aria-label="'+esc(t('act.here'))+'" title="'+esc(t('act.here'))+'">'+OPEN_SVG+'</button>'+
+    '<div class="cardfoot"><button class="opn t-'+linkType(it.u,k)+'" data-opn="'+i+'" aria-label="'+esc(opnLabel(it.u,k))+'" title="'+esc(opnLabel(it.u,k))+'">'+iconFor(it.u,k)+'</button>'+
     '<button class="cp" data-u="'+esc(it.u)+'" aria-label="copy">'+COPY_SVG+'</button>'+
     '<button class="pinbtn'+(it.p?' on':'')+'" data-pin="'+esc(it.id)+'" aria-pressed="'+(it.p?'true':'false')+'" aria-label="'+esc(it.p?t('act.unpin'):t('act.pin'))+'"><span class="pinc">'+PIN_SVG(!!it.p)+'</span></button>'+
     '<button class="act" data-i="'+i+'" aria-label="options">⋮</button></div></div>';
@@ -9051,6 +9059,349 @@ refresh=function(){
   if(LK29.on&&LK29.pin)lkShow29();
 })();
 
+/* ===================== v30: type icons + websites open in the real browser ===================== */
+(function(){
+  var S={
+    ar:{
+      'v30.openbrowser':'حلّ فالمتصفح','v30.video':'فيديو','v30.audio':'صوت','v30.link':'موقع',
+      'v30.sites':'المواقع اللي حلّيتي','v30.sitesTitle':'المواقع المفتوحة',
+      'v30.sitesHint':'روابط المواقع ما كتتحلش داخل المشروع: كتتحل فمتصفح الهاتف بحال أي صفحة عادية، وكتبقى مسجلة هنا باش ترجع ليها بضغطة. المشغل اللي فالوسط كيبقى للفيديو والصوت.',
+      'v30.empty':'مازال ما حلّيتي حتى موقع.','v30.nomatch':'ما كاين حتى موقع بهاد الوصف.',
+      'v30.clear':'مسح اللائحة','v30.cleared':'تمسحات اللائحة','v30.removed':'تحيد الموقع',
+      'v30.reopen':'حلّ من جديد','v30.remove':'حيّد','v30.copyaddr':'نسخ العنوان',
+      'v30.filter':'قلّب فالمواقع…','v30.count':'{n} موقع','v30.openwith':'المتصفح ديال المواقع','v30.sys':'الافتراضي','v30.onComputer':'فالحاسوب الرابط كيتحل فالمتصفح الافتراضي ديال النظام.','v30.openwithHint':'روابط المواقع كتتحل فهاد المتصفح. إلا ما كانش مثبت، كيتحل الرابط فالمتصفح الافتراضي. فالحاسوب كيتحدد من النظام.','v30.inBrowser':'الروابط كتتحل فـ {b}','footer':'لمسة على رابط: الفيديو والصوت كيتشغلو فالعارض · الموقع كيتحل فالمتصفح',
+      'web.hint':'روابط المواقع ما بقاتش كتتحل داخل المشروع. كل موقع كيتحل فمتصفح الهاتف بحال صفحة عادية، وكيتسجل فاللائحة باش ترجع ليه.'
+    },
+    en:{
+      'v30.openbrowser':'Open in browser','v30.video':'Video','v30.audio':'Audio','v30.link':'Website',
+      'v30.sites':'Sites you opened','v30.sitesTitle':'Opened sites',
+      'v30.sitesHint':'Website links no longer open inside the project: they open in your phone browser like any normal page, and stay listed here so you can go back to them with one tap. The area in the middle stays for video and audio.',
+      'v30.empty':'You have not opened a site yet.','v30.nomatch':'No site matches that.',
+      'v30.clear':'Clear the list','v30.cleared':'List cleared','v30.removed':'Site removed',
+      'v30.reopen':'Open again','v30.remove':'Remove','v30.copyaddr':'Copy the address',
+      'v30.filter':'Search the sites…','v30.count':'{n} sites','v30.openwith':'Browser for website links','v30.sys':'Default','v30.onComputer':'On a computer the link opens in the system default browser.','v30.openwithHint':'Website links open in this browser. If it is not installed, the link opens in your default browser. On a computer the system decides.','v30.inBrowser':'Links open in {b}','footer':'Tap a link: video and audio play in the viewer · a website opens in the browser',
+      'web.hint':'Website links no longer open inside the project. Every site opens in your phone browser like a normal page, and is saved in the list so you can go back to it.'
+    },
+    fr:{
+      'v30.openbrowser':'Ouvrir dans le navigateur','v30.video':'Vidéo','v30.audio':'Audio','v30.link':'Site',
+      'v30.sites':'Sites ouverts','v30.sitesTitle':'Sites ouverts',
+      'v30.sitesHint':'Les liens de sites ne s’ouvrent plus dans le projet : ils s’ouvrent dans le navigateur du téléphone comme une page normale, et restent listés ici pour y revenir en un geste. La zone du milieu reste pour la vidéo et l’audio.',
+      'v30.empty':'Vous n’avez encore ouvert aucun site.','v30.nomatch':'Aucun site ne correspond.',
+      'v30.clear':'Vider la liste','v30.cleared':'Liste vidée','v30.removed':'Site retiré',
+      'v30.reopen':'Rouvrir','v30.remove':'Retirer','v30.copyaddr':'Copier l’adresse',
+      'v30.filter':'Chercher dans les sites…','v30.count':'{n} sites','v30.openwith':'Navigateur pour les liens de sites','v30.sys':'Par défaut','v30.onComputer':'Sur ordinateur, le lien s’ouvre dans le navigateur par défaut du système.','v30.openwithHint':'Les liens de sites s’ouvrent dans ce navigateur. S’il n’est pas installé, le lien s’ouvre dans votre navigateur par défaut. Sur ordinateur, c’est le système qui décide.','v30.inBrowser':'Les liens s’ouvrent dans {b}','footer':'Touchez un lien : la vidéo et l’audio se lisent dans le lecteur · un site s’ouvre dans le navigateur',
+      'web.hint':'Les liens de sites ne s’ouvrent plus dans le projet. Chaque site s’ouvre dans le navigateur du téléphone comme une page normale, et reste dans la liste pour y revenir.'
+    },
+    es:{
+      'v30.openbrowser':'Abrir en el navegador','v30.video':'Vídeo','v30.audio':'Audio','v30.link':'Sitio',
+      'v30.sites':'Sitios que abriste','v30.sitesTitle':'Sitios abiertos',
+      'v30.sitesHint':'Los enlaces de sitios ya no se abren dentro del proyecto: se abren en el navegador del teléfono como cualquier página normal, y quedan en esta lista para volver a ellos con un toque. La zona central sigue siendo para vídeo y audio.',
+      'v30.empty':'Todavía no has abierto ningún sitio.','v30.nomatch':'Ningún sitio coincide.',
+      'v30.clear':'Vaciar la lista','v30.cleared':'Lista vaciada','v30.removed':'Sitio quitado',
+      'v30.reopen':'Abrir otra vez','v30.remove':'Quitar','v30.copyaddr':'Copiar la dirección',
+      'v30.filter':'Buscar en los sitios…','v30.count':'{n} sitios','v30.openwith':'Navegador para los enlaces de sitios','v30.sys':'Predeterminado','v30.onComputer':'En un ordenador el enlace se abre en el navegador predeterminado del sistema.','v30.openwithHint':'Los enlaces de sitios se abren en este navegador. Si no está instalado, el enlace se abre en tu navegador predeterminado. En un ordenador decide el sistema.','v30.inBrowser':'Los enlaces se abren en {b}','footer':'Toca un enlace: el vídeo y el audio se ven en el reproductor · un sitio se abre en el navegador',
+      'web.hint':'Los enlaces de sitios ya no se abren dentro del proyecto. Cada sitio se abre en el navegador del teléfono como una página normal, y queda en la lista para volver a él.'
+    }
+  };
+  for(var l in S){if(!I18N[l])continue;for(var k in S[l])I18N[l][k]=S[l][k];}
+})();
+
+/* ---- what a link actually is: video, audio, or an ordinary page ---- */
+var V30_AUD_EXT={mp3:1,m4a:1,aac:1,ogg:1,oga:1,opus:1,wav:1,flac:1,weba:1,m4b:1,aiff:1,aif:1};
+var V30_AUD_HOST=/(^|\.)(soundcloud\.com|bandcamp\.com|mixcloud\.com|audiomack\.com|spotify\.com|deezer\.com|music\.apple\.com|podcasts\.apple\.com|podbean\.com|anchor\.fm|hearthis\.at|tunein\.com|radio\.co|radio\.fr|iheart\.com|audible\.[a-z.]+|babel\.audio|soundtrap\.com|castbox\.fm|overcast\.fm|pocketcasts\.com|listennotes\.com|podurama\.com|qobuz\.com|tidal\.com|audioboom\.com|buzzsprout\.com|simplecast\.com|transistor\.fm|megaphone\.fm|acast\.com|libsyn\.com|spreaker\.com|voicenote\.[a-z.]+)$/;
+var V30_VID_HOST=/(^|\.)(youtube\.com|youtu\.be|vimeo\.com|dailymotion\.com|dai\.ly|tiktok\.com|twitch\.tv|rumble\.com|odysee\.com|lbry\.tv|streamable\.com|bitchute\.com|bilibili\.com|veoh\.com|metacafe\.com|youku\.com|niconico\.jp|nicovideo\.jp|kick\.com|loom\.com|wistia\.com|jwplayer\.com|brighteon\.com|dtube\.tv|v\.redd\.it|videos\.fb\.com|fb\.watch|vidyard\.com|sproutvideo\.com|vzaar\.com|dacast\.com|archive\.org)$/;
+function linkType(u,k){
+  var s=String(u==null?'':u).trim();
+  if(!s)return 'link';
+  if(k==='video'||k==='short')return 'video';
+  if(k==='search'||k==='channel')return 'link';
+  if(ytId(s))return 'video';
+  var ext=mediaExt(s);
+  if(ext)return V30_AUD_EXT[ext]?'audio':'video';
+  var h='',p='';
+  try{var a=new URL(s);h=a.hostname.toLowerCase().replace(/^www\./,'');p=(a.pathname||'').toLowerCase();}
+  catch(e){h=(hostOf(s)||'').toLowerCase();}
+  if(/^(studio|music|tv|gaming)\.youtube\.com$/.test(h))return 'link';
+  if(V30_AUD_HOST.test(h))return 'audio';
+  if(V30_VID_HOST.test(h))return 'video';
+  if(/^(facebook\.com|fb\.com|m\.facebook\.com|web\.facebook\.com)$/.test(h)&&/(\/watch|\/video|\/reel|\/videos|\/share\/v)/.test(p))return 'video';
+  if(/^(instagram\.com)$/.test(h)&&/(\/reel|\/reels|\/tv)/.test(p))return 'video';
+  return 'link';
+}
+var IC_VIDEO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18" aria-hidden="true"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="2.8"/><path d="M10.1 9.3v5.4l4.5-2.7z" fill="currentColor" stroke="none"/></svg>';
+var IC_AUDIO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="18" height="18" aria-hidden="true"><path d="M9.2 17.6V6.9l8.6-1.6v10.4"/><circle cx="6.6" cy="18" r="2.6"/><circle cx="15.2" cy="15.7" r="2.6"/></svg>';
+var IC_LINK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="18" height="18" aria-hidden="true"><path d="M10.7 13.3a3.9 3.9 0 0 0 5.5 0l2.5-2.5a3.9 3.9 0 0 0-5.5-5.5l-1.3 1.3"/><path d="M13.3 10.7a3.9 3.9 0 0 0-5.5 0l-2.5 2.5a3.9 3.9 0 0 0 5.5 5.5l1.3-1.3"/></svg>';
+function iconFor(u,k){var ty=linkType(u,k);return ty==='video'?IC_VIDEO:(ty==='audio'?IC_AUDIO:IC_LINK);}
+function opnLabel(u,k){return linkType(u,k)==='link'?t('v30.openbrowser'):t('act.here');}
+function typeWord(u,k){var ty=linkType(u,k);return ty==='video'?t('v30.video'):(ty==='audio'?t('v30.audio'):t('v30.link'));}
+
+/* ---- the sites he opened, kept on this device ---- */
+var SITES_KEY='linksSites30',SITES_MAX=300,SITES=[],SITES_Q='';
+try{
+  var _s30=JSON.parse(localStorage.getItem(SITES_KEY)||'[]');
+  if(_s30&&_s30.length){for(var _i30=0;_i30<_s30.length;_i30++){var _e30=_s30[_i30];if(_e30&&_e30.u)SITES.push(_e30);}}
+}catch(e){SITES=[];}
+function sitesSave(){try{localStorage.setItem(SITES_KEY,JSON.stringify(SITES.slice(0,SITES_MAX)));}catch(e){}}
+function siteKeyOf(u){try{return uKey(u)||String(u||'');}catch(e){return String(u||'');}}
+function sitesAdd(u,title){
+  u=String(u==null?'':u).trim();if(!u)return null;
+  var key=siteKeyOf(u),now=Date.now(),i,e;
+  for(i=0;i<SITES.length;i++){
+    if(siteKeyOf(SITES[i].u)===key){
+      e=SITES.splice(i,1)[0];e.n=(e.n||1)+1;e.ts=now;
+      if(title&&String(title).trim())e.t=String(title).trim();
+      SITES.unshift(e);sitesSave();sitesBadge30();return e;
+    }
+  }
+  e={u:u,t:(title&&String(title).trim())?String(title).trim():'',ts:now,n:1};
+  SITES.unshift(e);
+  if(SITES.length>SITES_MAX)SITES.length=SITES_MAX;
+  sitesSave();sitesBadge30();
+  return e;
+}
+/* ---- which browser a website link goes to (on a phone the page can pick one;
+   on a computer the system decides, a page cannot choose a browser there) ---- */
+var OPENW_KEY='linksOpenWith30',OPENW='sys',OPENW_NAMES={brave:'Brave',firefox:'Firefox',chrome:'Chrome'};
+try{var _ow30=localStorage.getItem(OPENW_KEY);if(_ow30&&/^(sys|brave|firefox|chrome)$/.test(_ow30))OPENW=_ow30;}catch(e){}
+function openwSave(){try{localStorage.setItem(OPENW_KEY,OPENW);}catch(e){}}
+function v30Android(){return /android/i.test(navigator.userAgent||'');}
+function v30IOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function v30BrowserName(){return OPENW==='sys'?'':(OPENW_NAMES[OPENW]||'');}
+function v30TargetUrl(u){
+  if(OPENW==='sys')return u;
+  var pkg={brave:'com.brave.browser',firefox:'org.mozilla.firefox',chrome:'com.android.chrome'}[OPENW];
+  if(v30Android()&&pkg){
+    var rest=String(u).replace(/^https?:\/\//i,'');
+    return 'intent://'+rest+'#Intent;scheme=https;package='+pkg+';S.browser_fallback_url='+encodeURIComponent(u)+';end';
+  }
+  if(v30IOS()){
+    if(OPENW==='brave')return 'brave://open-url?url='+encodeURIComponent(u);
+    if(OPENW==='firefox')return 'firefox://open-url?url='+encodeURIComponent(u);
+    if(OPENW==='chrome')return String(u).replace(/^https:/i,'googlechromes:').replace(/^http:/i,'googlechrome:');
+  }
+  return u;
+}
+/* hand the link to the chosen browser; when the app is not installed the phone
+   falls back to the default browser (intent://) or we open the plain link */
+function v30OpenChosen(u){
+  var t=v30TargetUrl(u);
+  if(t===u||/^intent:/i.test(t)){v30OpenTab(t);return;}
+  var went=false,onHide=function(){went=true;};
+  try{document.addEventListener('visibilitychange',onHide);}catch(e){}
+  try{window.location.href=t;}catch(e){}
+  setTimeout(function(){
+    try{document.removeEventListener('visibilitychange',onHide);}catch(e){}
+    if(!went&&document.visibilityState==='visible')v30OpenTab(u);
+  },1400);
+}
+function renderOpenSeg30(){
+  var box=$('openSeg30');if(!box)return;
+  if(!box._w30){
+    box._w30=1;
+    box.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-ow]'):null;if(!b)return;
+      OPENW=b.getAttribute('data-ow')||'sys';openwSave();renderOpenSeg30();
+      try{sitesPaint30();}catch(_){}
+      say(t('web.saved'));
+    });
+  }
+  if(!v30Android()&&!v30IOS()){
+    box.innerHTML='<div class="hint" style="margin:0">'+esc(t('v30.onComputer'))+'</div>';
+    return;
+  }
+  var ks=['sys','brave','firefox','chrome'],h='',i,nm;
+  for(i=0;i<ks.length;i++){
+    nm=ks[i]==='sys'?t('v30.sys'):OPENW_NAMES[ks[i]];
+    h+='<button type="button" data-ow="'+ks[i]+'"'+(OPENW===ks[i]?' class="on"':'')+'>'+esc(nm)+'</button>';
+  }
+  box.innerHTML=h;
+}
+
+/* a real new tab: an anchor click from inside the tap, so the browser never blocks it
+   (window.open(...,'noopener') returns null even when it worked, which made the app
+   think every open had been blocked) */
+function v30OpenTab(u){
+  try{
+    var a=document.createElement('a');
+    a.href=u;a.target='_blank';a.rel='noopener noreferrer';
+    a.style.position='fixed';a.style.top='-40px';a.style.opacity='0';a.style.pointerEvents='none';
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){if(a.parentNode)a.parentNode.removeChild(a);},1500);
+    return true;
+  }catch(e){return false;}
+}
+var _v30Ext=openExt;
+openExt=function(u){
+  u=String(u==null?'':u).trim();if(!u)return;
+  if(!/^https?:/i.test(u)){_v30Ext(u);return;}
+  try{v30OpenChosen(u);}catch(e){_v30Ext(u);}
+};
+/* a website link: record it, then hand it to the real browser */
+function siteOpen(u,title){
+  u=String(u==null?'':u).trim();if(!u)return;
+  sitesAdd(u,title);
+  openExt(u);
+}
+function sitesBadge30(){
+  var b=$('mSites30');
+  if(b)b.textContent=SITES.length?(' · '+SITES.length):'';
+  var lb=$('wsitesLbl');
+  if(lb)lb.textContent=t('v30.sites')+(SITES.length?' · '+SITES.length:'');
+}
+function sitesRow30(e,i){
+  var h=hostOf(e.u)||'',p=webPath(e.u)||'',tt=(e.t||h||e.u);
+  var c=chColorOf(h||e.u),l=chLetter(h||e.u);
+  return '<div class="srow">'+
+    '<button class="sgo" type="button" data-sgo="'+i+'" title="'+esc(t('v30.reopen'))+'">'+
+      '<span class="sdot" style="background:'+esc(c)+'">'+esc(l)+'</span>'+
+      '<span class="stx"><b dir="auto">'+esc(tt)+'</b><small dir="ltr">'+esc(h+(p||''))+'</small></span>'+
+      ((e.n||1)>1?'<span class="sn">×'+e.n+'</span>':'')+
+    '</button>'+
+    '<button class="scp" type="button" data-scp="'+i+'" title="'+esc(t('v30.copyaddr'))+'" aria-label="'+esc(t('v30.copyaddr'))+'">⧉</button>'+
+    '<button class="sdel" type="button" data-sdel="'+i+'" title="'+esc(t('v30.remove'))+'" aria-label="'+esc(t('v30.remove'))+'">✕</button>'+
+  '</div>';
+}
+function sitesList30(){
+  var q=norm(SITES_Q||''),out='',i,e,n=0;
+  for(i=0;i<SITES.length;i++){
+    e=SITES[i];
+    if(q){
+      var hay=norm(String(e.t||'')+' '+(hostOf(e.u)||'')+' '+e.u);
+      if(hay.indexOf(q)<0)continue;
+    }
+    out+=sitesRow30(e,i);n++;
+  }
+  if(!n)return '<div class="sempty">'+esc(t(SITES.length?'v30.nomatch':'v30.empty'))+'</div>';
+  return out;
+}
+function sitesPaint30(){
+  var body=$('sitesBody');if(!body)return;
+  body.innerHTML='<div class="sitesWrap">'+
+    '<div class="sitesHint">'+esc(t('v30.sitesHint'))+(v30BrowserName()?('<br><b>'+esc(t('v30.inBrowser',{b:v30BrowserName()}))+'</b>'):'')+'</div>'+
+    '<div class="sitesBar"><input id="sitesQ" type="search" autocomplete="off" placeholder="'+esc(t('v30.filter'))+'" value="'+esc(SITES_Q)+'"><span class="sitesCnt">'+esc(t('v30.count',{n:SITES.length}))+'</span></div>'+
+    (SITES.length?'<button class="sitesClear" type="button" data-sclear="1">'+esc(t('v30.clear'))+'</button>':'')+
+    '<div class="sitesList">'+sitesList30()+'</div></div>';
+}
+function sitesWire30(){
+  var body=$('sitesBody');if(!body||body._w30)return;body._w30=1;
+  body.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-sgo],[data-sdel],[data-scp],[data-sclear]'):null;
+    if(!b)return;
+    var a=b.getAttribute('data-sgo');
+    if(a!==null&&a!==undefined){var en=SITES[+a];if(en)siteOpen(en.u,en.t);return;}
+    a=b.getAttribute('data-sdel');
+    if(a!==null&&a!==undefined){
+      var i=+a,gone=SITES[i];if(!gone)return;
+      SITES.splice(i,1);sitesSave();sitesPaint30();sitesBadge30();
+      say(t('v30.removed'),function(){SITES.splice(i,0,gone);sitesSave();sitesPaint30();sitesBadge30();});
+      return;
+    }
+    a=b.getAttribute('data-scp');
+    if(a!==null&&a!==undefined){var en2=SITES[+a];if(en2)copyText(en2.u);return;}
+    if(b.getAttribute('data-sclear')){
+      if(!SITES.length)return;
+      var all=SITES.slice();
+      SITES.length=0;sitesSave();sitesPaint30();sitesBadge30();
+      say(t('v30.cleared'),function(){SITES=all;sitesSave();sitesPaint30();sitesBadge30();});
+    }
+  });
+  body.addEventListener('input',function(e){
+    if(!e.target||e.target.id!=='sitesQ')return;
+    SITES_Q=e.target.value||'';
+    var l=body.querySelector('.sitesList');if(l)l.innerHTML=sitesList30();
+  });
+}
+function openSites30(){sitesWire30();sitesPaint30();showSheet('sitesSheet');}
+
+/* ---- settings: one row that opens the list, no more “inside the project” ---- */
+renderWebSeg=function(){
+  var box=$('webSeg');if(!box)return;
+  if(!box._w30){
+    box._w30=1;
+    box.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-wsites]'):null;if(!b)return;
+      openSites30();
+    });
+  }
+  box.innerHTML='<button type="button" data-wsites="1">'+IC_LINK+'<span id="wsitesLbl">'+esc(t('v30.sites'))+(SITES.length?' · '+SITES.length:'')+'</span></button>';
+  try{renderOpenSeg30();}catch(e){}
+};
+try{WEB.mode='out';webSaveMode();}catch(e){}
+(function(){
+  SHEETS.push('sitesSheet');
+  var more=$('moreSheet');
+  if(!more)return;
+  var statsBtn=more.querySelector('[data-m="stats"]');
+  var row='<button data-m="sites30" type="button"><i>'+IC_LINK+'</i><span data-i18n="v30.sites">'+esc(t('v30.sites'))+'</span><b id="mSites30"></b></button>';
+  if(statsBtn&&statsBtn.parentNode)statsBtn.insertAdjacentHTML('beforebegin',row);
+  else more.insertAdjacentHTML('afterbegin',row);
+  more.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-m]'):null;if(!b)return;
+    if(b.getAttribute('data-m')==='sites30')openSites30();
+  });
+})();
+
+/* ---- the viewer footer keeps an honest icon too ---- */
+function mpFoot30(){
+  var a=$('mpOpen');if(!a)return;
+  var tb=TABS[TABI];
+  if(!tb){a.innerHTML='';a.removeAttribute('class');return;}
+  var ty=linkType(tb.url,tb.k||'');
+  a.setAttribute('href',tb.url||'#');
+  a.setAttribute('title',typeWord(tb.url,tb.k||''));
+  a.className='t-'+ty;
+  a.innerHTML=iconFor(tb.url,tb.k||'')+'<span>'+esc(t('act.open'))+'</span>';
+}
+var _v30Activate=tvActivate;
+tvActivate=function(i,o){_v30Activate(i,o);try{mpFoot30();}catch(e){}};
+var _v30I18N=applyI18N;
+applyI18N=function(){_v30I18N();try{mpFoot30();renderWebSeg();renderOpenSeg30();sitesBadge30();}catch(e){}};
+var _v30Refresh=refresh;
+refresh=function(){_v30Refresh();try{sitesBadge30();}catch(e){}};
+var _v30Actions=openActions;
+openActions=function(i){
+  _v30Actions(i);
+  try{
+    var it=items[i];if(!it)return;
+    var b=$('actList').querySelector('[data-a="here"]');
+    if(b&&linkType(it.u,it.k||'')==='link')b.innerHTML='<i>'+IC_LINK+'</i>'+esc(t('v30.openbrowser'));
+  }catch(e){}
+};
+
+/* ---- one door for every link: player for video/audio, real browser for sites ---- */
+var _v30Open=tvOpen;
+tvOpen=function(u,title){
+  u=String(u==null?'':u).trim();if(!u)return;
+  var m=tvMode(u);
+  if(m!=='yt'&&m!=='ytlist'&&m!=='media'){siteOpen(u,title);return;}
+  _v30Open(u,title);
+};
+/* tabs restored from an older version may still be website panes: move them to the list */
+function sitesCleanTabs30(){
+  for(var i=TABS.length-1;i>=0;i--){
+    var tb=TABS[i];if(!tb)continue;
+    var m=tvMode(tb.url);
+    if(m==='yt'||m==='ytlist'||m==='media')continue;
+    sitesAdd(tb.url,tb.title);
+    try{tvClose(i);}catch(e){}
+  }
+}
+var _v30Restore=tvRestore;
+tvRestore=function(){_v30Restore.apply(this,arguments);try{sitesCleanTabs30();}catch(e){}};
+
+/* opening from the ⋮ menu records it too */
+(function(){
+  var al=$('actList');if(!al)return;
+  al.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-a]'):null;if(!b)return;
+    if(b.getAttribute('data-a')!=='open')return;
+    var it=items[cur];if(it)try{sitesAdd(it.u,titleOf(it));}catch(_){}
+  },true);
+})();
+
+try{sitesCleanTabs30();}catch(e){}
+try{sitesBadge30();}catch(e){}
+
 /* ---------- go ---------- */
 try{ensureToken();}catch(e){}
 applyI18N();
@@ -9151,5 +9502,35 @@ body.locked{overflow:hidden}
 </style>
 
 
+<style id="v30css">
+/* ===== v30: type icons + opened-sites list ===== */
+.cardfoot .opn.t-link{color:var(--tx2)}
+.cardfoot .opn.t-audio{color:var(--tx)}
+.pl.aud{font-size:11px}
+#mpOpen.t-link,#mpOpen.t-audio,#mpOpen.t-video{gap:6px}
+#mpOpen svg{width:16px;height:16px;flex:0 0 16px}
+#sitesSheet .sbd{padding:0}
+.sitesWrap{padding:10px 14px 16px}
+.sitesHint{font-size:12px;color:var(--tx3);line-height:1.65;margin:2px 0 10px}
+.sitesBar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sitesBar input{flex:1;min-width:0;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:inherit;font-size:14px;padding:0 11px;outline:0}
+.sitesBar input:focus{border-color:var(--focus)}
+.sitesCnt{font-size:11.5px;color:var(--tx3);font-weight:700;white-space:nowrap}
+.sitesClear{background:transparent;border:1px solid var(--line);color:var(--danger);border-radius:10px;font:inherit;font-size:12px;font-weight:700;padding:7px 11px;margin-bottom:8px}
+.srow{display:flex;align-items:stretch;gap:6px;border-bottom:1px solid var(--line)}
+.sgo{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:transparent;border:0;color:var(--tx);font:inherit;text-align:start;padding:10px 4px;border-radius:10px}
+.sgo:active{background:var(--card2)}
+.sdot{flex:0 0 30px;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#0a0d12}
+.stx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.stx b{font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stx small{font-size:11.5px;color:var(--tx3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start}
+.sn{font-size:11px;color:var(--tx3);font-weight:700}
+.scp,.sdel{flex:0 0 38px;width:38px;background:transparent;border:1px solid var(--line);color:var(--tx2);border-radius:10px;font-size:14px;margin:6px 0}
+.scp:active,.sdel:active{opacity:.7}
+.sempty{font-size:13px;color:var(--tx3);padding:22px 4px;text-align:center}
+/* viewer footer: six controls on a phone must not get clipped */
+.mpf{flex-wrap:wrap}
+.mpf a,.mpf button{flex:1 1 auto;min-width:max-content}
+</style>
 </body></html>
 
