@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>استوديو المدونة</title>
+<meta name="description" content="استوديو لكتابة مقالات المدونة بالذكاء الاصطناعي ونشرها على بلوجر"/>
+<meta name="theme-color" content="#0b0f19"/>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<link rel="icon" href="./icon-192.png" type="image/png"/>
+<link rel="apple-touch-icon" href="./apple-touch-icon.png"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="الاستوديو"/>
+<style>
+:root{
+  --bg:#0b0f19;--bg2:#0f1522;--card:#141b28;--card2:#1a2233;--line:#232e40;
+  --txt:#e9eef7;--muted:#94a3b8;--accent:#e11d48;--accent2:#ff3b5c;--ok:#10b981;--warn:#f59e0b;
+  --r:16px;--rs:11px;--shadow:0 14px 40px rgba(0,0,0,.45);
+  --font:'Cairo','Segoe UI',system-ui,-apple-system,sans-serif;
+}
+html[data-theme='light']{--bg:#f5f7fb;--bg2:#fff;--card:#fff;--card2:#f1f4f9;--line:#e3e8f0;--txt:#0f172a;--muted:#5b6779;--shadow:0 14px 40px rgba(15,23,42,.10)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font);font-size:15px;line-height:1.8;
+  padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
+button,.btn,a{-webkit-tap-highlight-color:transparent}
+.btn{touch-action:manipulation}
+a{color:var(--accent)}
+input,select,textarea,button{font-family:inherit;font-size:16px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;min-height:62px;padding:8px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:grid;place-items:center;color:#fff;font-size:14px}
+.tabs{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+.tabs button{background:none;border:0;color:var(--muted);font-weight:700;padding:8px 13px;border-radius:10px;cursor:pointer;transition:.15s}
+.tabs button:hover{color:var(--txt);background:var(--card2)}
+.tabs button.on{background:var(--accent);color:#fff}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--txt);display:grid;place-items:center;cursor:pointer;transition:.15s;flex:0 0 auto}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:760px){
+  .brand{font-size:16px}
+  .tabs{width:100%;margin:4px 0 0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:4px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{white-space:nowrap;font-size:12.5px;padding:6px 9px}
+}
+main{padding:22px 0 70px}
+.tab{display:none}
+.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:0 0 18px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font-size:18px;font-weight:800}
+.card .hint{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+label.f{display:block;margin:0 0 12px}
+label.f span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
+input[type=text],input[type=url],input[type=password],input[type=number],select,textarea{
+  width:100%;background:var(--card2);border:1px solid var(--line);border-radius:var(--rs);
+  padding:11px 13px;color:var(--txt);outline:0;transition:.15s
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(225,29,72,.15)}
+textarea{min-height:120px;resize:vertical;line-height:1.7}
+textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;direction:ltr;text-align:left}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:800;cursor:pointer;transition:.15s;min-height:44px}
+.btn:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--card2)}
+.btn.sm{padding:8px 14px;font-size:13.5px;border-radius:10px}
+.btn.src-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sep{height:1px;background:var(--line);margin:18px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:rgba(16,185,129,.35)}
+.pill.bad{color:#f87171;border-color:rgba(248,113,113,.35)}
+.pill.wait{color:var(--warn);border-color:rgba(245,158,11,.35)}
+.note{background:var(--card2);border:1px solid var(--line);border-radius:var(--rs);padding:12px 14px;font-size:13.5px;color:var(--muted)}
+.note b{color:var(--txt)}
+.out{background:var(--card2);border:1px solid var(--line);border-radius:var(--rs);padding:16px;margin-top:14px;min-height:60px}
+.out:empty{display:none}
+.prev{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rs);padding:18px;margin-top:12px;max-height:520px;overflow:auto}
+.prev h1{font-size:22px;line-height:1.4;margin:0 0 10px}
+.prev h2{font-size:18px;margin:1.2em 0 .5em}
+.prev p{margin:0 0 1em;line-height:1.95}
+.prev ul,.prev ol{padding-inline-start:1.3em}
+.prev blockquote{margin:1em 0;padding:10px 14px;border-inline-start:4px solid var(--accent);background:var(--card2);border-start-start-radius:0;border-end-start-radius:0;border-start-end-radius:10px;border-end-end-radius:10px}
+.prev img{max-width:100%;border-radius:10px}
+.prev .labels{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.prev .labels span{font-size:12px;background:var(--card2);border:1px solid var(--line);padding:3px 10px;border-radius:999px;color:var(--muted)}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.prow{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:var(--rs);background:var(--card2);margin:0 0 10px}
+.pleft{min-width:0;flex:1}
+.ptitle{font-weight:800;font-size:14.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--txt)}
+.ptitle:hover{color:var(--accent)}
+.pmeta{font-size:12.5px;color:var(--muted);margin-top:3px}
+.pacts{display:flex;gap:6px;flex-wrap:wrap}
+.btn.danger:hover{border-color:#f87171;color:#f87171}
+.crow{border:1px solid var(--line);border-radius:var(--rs);background:var(--card2);padding:12px 14px;margin:0 0 10px}
+.chead{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:6px}
+.cbody{font-size:14px;margin-bottom:10px;line-height:1.8}
+#toast{position:fixed;inset-inline:0;bottom:22px;display:flex;justify-content:center;pointer-events:none;z-index:60}
+#toast div{background:#111827;color:#fff;border:1px solid #374151;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;transform:translateY(10px);transition:.25s;max-width:90vw}
+#toast div.show{opacity:1;transform:none}
+#toast div.err{background:#7f1d1d;border-color:#b91c1c}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding-inline-start:34px;margin:0 0 10px;font-size:14px;color:var(--muted)}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+kbd{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px}
+details{border:1px solid var(--line);border-radius:var(--rs);padding:12px 14px;background:var(--card2);margin:10px 0}
+details summary{cursor:pointer;font-weight:700;font-size:14px}
+details[open] summary{margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap hd">
+    <div class="brand"><span class="logo">▶</span> استوديو المدونة</div>
+    <nav class="tabs">
+      <button class="on" data-tab="video">فيديو إلى مقال</button>
+      <button data-tab="write">كتابة مقال</button>
+      <button data-tab="compose">المقال والنشر</button>
+      <button data-tab="manage">إدارة المدونة</button>
+      <button data-tab="settings">الإعدادات</button>
+      <button class="icon-btn" id="installBtn" style="display:none" title="تثبيت التطبيق" type="button">
+        <svg fill="none" height="17" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="17"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ video to article ============ -->
+  <section class="tab on" id="tab-video">
+    <div class="card">
+      <h2>فيديو إلى مقال</h2>
+      <p class="hint">الصق رابط يوتيوب أو ارفع ملف فيديو، فيكتب الذكاء الاصطناعي عنوانًا ومقالًا عربيًا كاملًا من محتوى الفيديو نفسه.</p>
+      <div class="row" style="margin-bottom:14px">
+        <button class="btn ghost sm src-btn on" data-src="url">رابط يوتيوب</button>
+        <button class="btn ghost sm src-btn" data-src="file">ملف فيديو من الجهاز</button>
+      </div>
+      <div id="srcUrl">
+        <label class="f"><span>رابط الفيديو</span>
+          <input id="vUrl" placeholder="https://www.youtube.com/watch?v=..." type="url"/>
+        </label>
+      </div>
+      <div id="srcFile" style="display:none">
+        <label class="f"><span>ملف الفيديو (حتى 15 ميجابايت، MP4 أو WebM)</span>
+          <input accept="video/*" id="vFile" type="file"/>
+        </label>
+      </div>
+      <div class="grid3">
+        <label class="f"><span>الطول</span>
+          <select id="vLen">
+            <option value="short">قصير (500 كلمة)</option>
+            <option selected value="mid">متوسط (900 كلمة)</option>
+            <option value="long">مفصّل (1400 كلمة)</option>
+          </select>
+        </label>
+        <label class="f"><span>الأسلوب</span>
+          <select id="vTone">
+            <option selected value="teach">تعليمي خطوة بخطوة</option>
+            <option value="news">خبري مباشر</option>
+            <option value="story">سردي مشوّق</option>
+            <option value="review">تحليلي نقدي</option>
+          </select>
+        </label>
+        <label class="f"><span>المزوّد</span><select id="vProv"></select></label>
+      </div>
+      <label class="f"><span>تعليمات إضافية (اختياري)</span>
+        <textarea id="vExtra" placeholder="مثال: ركّز على الأدوات المذكورة، وأضف قائمة خطوات في النهاية."></textarea>
+      </label>
+      <div class="row">
+        <button class="btn" id="vGo">أنشئ المقال</button>
+        <span class="pill" id="vStat">جاهز</span>
+      </div>
+      <div class="out" id="vOut"></div>
+    </div>
+  </section>
+
+  <!-- ============ write ============ -->
+  <section class="tab" id="tab-write">
+    <div class="card">
+      <h2>كتابة مقال</h2>
+      <p class="hint">اكتب موضوعًا، وسيخرج لك مقال عربي كامل جاهز للنشر مع عنوان ووصف وتصنيفات.</p>
+      <label class="f"><span>الموضوع</span>
+        <input id="wTopic" placeholder="مثال: أفضل طرق تعلم البرمجة للمبتدئين في 2027" type="text"/>
+      </label>
+      <div class="grid2">
+        <label class="f"><span>كلمات مفتاحية (اختياري)</span>
+          <input id="wKeys" placeholder="برمجة, تعلم, مبتدئين" type="text"/>
+        </label>
+        <label class="f"><span>الطول</span>
+          <select id="wLen">
+            <option value="short">قصير (500 كلمة)</option>
+            <option selected value="mid">متوسط (900 كلمة)</option>
+            <option value="long">مفصّل (1400 كلمة)</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid2">
+        <label class="f"><span>الأسلوب</span>
+          <select id="wTone">
+            <option selected value="teach">تعليمي خطوة بخطوة</option>
+            <option value="news">خبري مباشر</option>
+            <option value="story">سردي مشوّق</option>
+            <option value="review">تحليلي نقدي</option>
+          </select>
+        </label>
+        <label class="f"><span>المزوّد</span><select id="wProv"></select></label>
+      </div>
+      <div class="row">
+        <button class="btn" id="wGo">اكتب المقال</button>
+        <span class="pill" id="wStat">جاهز</span>
+      </div>
+      <div class="out" id="wOut"></div>
+    </div>
+  </section>
+
+  <!-- ============ compose ============ -->
+  <section class="tab" id="tab-compose">
+    <div class="card">
+      <h2>المقال والنشر</h2>
+      <p class="hint">راجع النص، ثم انشره على بلوجر مباشرة أو أرسله بالبريد.</p>
+      <label class="f"><span>العنوان</span><input id="cTitle" type="text"/></label>
+      <div class="grid2">
+        <label class="f"><span>التصنيفات (بينها فاصلة)</span><input id="cLabels" placeholder="يوتيوب, شروحات" type="text"/></label>
+        <label class="f"><span>رابط الفيديو (اختياري)</span><input id="cVideo" placeholder="https://www.youtube.com/watch?v=..." type="url"/></label>
+      </div>
+      <label class="f"><span>وصف الميتا (Meta description)</span><input id="cDesc" placeholder="حتى 160 حرفًا، يظهر في نتائج جوجل" type="text"/></label>
+      <label class="f"><span>نص المقال (HTML)</span><textarea class="code" id="cBody" rows="14"></textarea></label>
+      <div class="row">
+        <button class="btn ghost sm" id="cPrev">معاينة</button>
+        <button class="btn ghost sm" id="cCopy">نسخ HTML</button>
+        <button class="btn ghost sm" id="cDl">تنزيل .html</button>
+        <button class="btn ghost sm" id="cClear">تفريغ</button>
+      </div>
+      <div class="prev" id="cPrevBox"></div>
+      <div class="sep"></div>
+      <h2 style="font-size:16px">النشر</h2>
+      <p class="hint">الطريقة الأولى تحتاج رابط Apps Script مضبوطًا في الإعدادات. الثانية تعمل بمجرد وضع بريد بلوجر السري.</p>
+      <div class="row">
+        <select id="cStatus"><option value="draft">حفظ كمسودة</option><option value="live">نشر مباشر</option></select>
+        <button class="btn" id="cPublish">انشر على بلوجر</button>
+        <button class="btn ghost" id="cEmail">أرسل بالبريد</button>
+        <button class="btn ghost" id="cEml">تنزيل رسالة .eml</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <input id="cWhen" style="max-width:230px" type="datetime-local"/>
+        <button class="btn ghost" id="cSchedule">جدولة النشر</button>
+        <span class="pill" id="editPill" style="display:none"></span>
+        <button class="btn ghost sm" id="editCancel" style="display:none">إلغاء التعديل</button>
+      </div>
+      <div class="out" id="cOut"></div>
+    </div>
+  </section>
+
+  <!-- ============ manage ============ -->
+  <section class="tab" id="tab-manage">
+    <div class="card">
+      <h2>إدارة المدونة</h2>
+      <p class="hint">قائمة المقالات والمسودات والتعليقات وإحصاءات المدونة. تعمل عبر Apps Script، فرابطه ورمز المدونة مطلوبان في الإعدادات.</p>
+      <div class="row" style="margin-bottom:8px">
+        <span class="pill" id="stPosts">المقالات: —</span>
+        <span class="pill" id="st7">مشاهدات 7 أيام: —</span>
+        <span class="pill" id="st30">مشاهدات 30 يومًا: —</span>
+        <button class="btn ghost sm" id="mRefresh">تحديث</button>
+      </div>
+      <div class="sep"></div>
+      <div class="row" style="margin-bottom:10px">
+        <input id="mSearch" placeholder="ابحث في المقالات" style="max-width:260px" type="text"/>
+        <select id="mStatus" style="max-width:170px">
+          <option value="all">الكل</option>
+          <option value="live">منشور</option>
+          <option value="draft">مسودة</option>
+          <option value="scheduled">مجدول</option>
+        </select>
+      </div>
+      <div class="row" id="mLabels" style="gap:6px;margin-bottom:14px"></div>
+      <div id="mList"></div>
+      <div class="row"><button class="btn ghost sm" id="mMore" style="display:none">المزيد</button></div>
+      <div class="out" id="mOut"></div>
+    </div>
+
+    <div class="card">
+      <h2>التعليقات</h2>
+      <p class="hint">وافق أو احذف أو ضع علامة مزعج. تظهر أحدث 25 تعليقًا في كل حالة.</p>
+      <div class="row" style="margin-bottom:12px">
+        <select id="cmStatus" style="max-width:210px">
+          <option value="pending">بانتظار المراجعة</option>
+          <option value="live">منشورة</option>
+          <option value="spam">مزعجة</option>
+        </select>
+        <button class="btn ghost sm" id="cmLoad">تحميل التعليقات</button>
+      </div>
+      <div id="cmList"></div>
+    </div>
+  </section>
+
+  <!-- ============ settings ============ -->
+  <section class="tab" id="tab-settings">
+    <div class="card">
+      <h2>مفاتيح الذكاء الاصطناعي</h2>
+      <p class="hint">المفاتيح تُحفظ في هذا المتصفح فقط، ولا تُرسل إلى أي مكان غير مزوّدها. Gemini يعمل مباشرة من المتصفح، أما OpenAI والمزوّد المتوافق فيحتاجان رابط Apps Script لأن المتصفح يمنع الاتصال بهما مباشرة.</p>
+      <label class="f"><span>Gemini API key (من Google AI Studio) — مطلوب لتحويل الفيديو إلى مقال</span>
+        <input id="sGem" placeholder="AIza..." type="password"/>
+      </label>
+      <details>
+        <summary>كيف أحصل على مفتاح Gemini المجاني؟</summary>
+        <ol class="steps">
+          <li>افتح <a href="https://aistudio.google.com/apikey" rel="noreferrer" target="_blank">aistudio.google.com/apikey</a> بنفس حساب Google.</li>
+          <li>اضغط «Create API key» واختر مشروعًا (أو أنشئ واحدًا).</li>
+          <li>انسخ المفتاح والصقه في الخانة أعلاه ثم اضغط حفظ.</li>
+        </ol>
+        <div class="note">الطبقة المجانية تكفي للتجربة والاستخدام الخفيف. تُستهلك حصة يومية، وحصة فيديو يوتيوب محدودة في الطبقة المجانية.</div>
+      </details>
+      <div class="sep"></div>
+      <div class="grid2">
+        <label class="f"><span>OpenAI API key (اختياري)</span><input id="sOai" placeholder="sk-..." type="password"/></label>
+        <label class="f"><span>موديل OpenAI</span><input id="sOaiModel" placeholder="gpt-4.1-mini" type="text"/></label>
+      </div>
+      <div class="sep"></div>
+      <div class="grid2">
+        <label class="f"><span>مزوّد متوافق: العنوان الأساسي</span><input id="sCmpBase" placeholder="https://openrouter.ai/api/v1" type="text"/></label>
+        <label class="f"><span>مزوّد متوافق: المفتاح</span><input id="sCmpKey" placeholder="sk-or-..." type="password"/></label>
+      </div>
+      <label class="f"><span>مزوّد متوافق: اسم الموديل</span><input id="sCmpModel" placeholder="google/gemini-3.8-flash" type="text"/></label>
+      <div class="grid2">
+        <label class="f"><span>موديل Gemini</span>
+          <select id="sGemModel">
+            <option selected value="gemini-3.8-flash">gemini-3.8-flash (مجاني، يدعم الفيديو)</option>
+            <option value="gemini-4-neon">gemini-4-neon (الأقوى)</option>
+            <option value="gemini-4-carbon">gemini-4-carbon (استدلال ثقيل)</option>
+            <option value="gemini-helium">gemini-helium (سريع واقتصادي)</option>
+            <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+          </select>
+        </label>
+        <label class="f"><span>المزوّد الافتراضي</span>
+          <select id="sDefault">
+            <option selected value="gemini">Gemini</option>
+            <option value="openai">OpenAI</option>
+            <option value="compat">مزوّد متوافق</option>
+          </select>
+        </label>
+      </div>
+      <div class="row"><button class="btn" id="sSave">حفظ المفاتيح</button><button class="btn ghost" id="sTest">اختبار الاتصال</button><span class="pill" id="sStat">لم يُحفظ بعد</span></div>
+    </div>
+
+    <div class="card">
+      <h2>النشر على بلوجر</h2>
+      <p class="hint">طريقتان، استخدم ما يناسبك. الأولى تحتاج لصق سكربت Google مرة واحدة.</p>
+      <label class="f"><span>رابط Apps Script (ينتهي بـ /exec)</span><input id="sAsUrl" placeholder="https://script.google.com/macros/s/.../exec" type="text"/></label>
+      <div class="grid2">
+        <label class="f"><span>رمز الحماية (token)</span><input id="sAsToken" placeholder="اختر كلمة سر طويلة" type="password"/></label>
+        <label class="f"><span>رقم المدونة (Blog ID)</span><input id="sBlogId" placeholder="1234567890123456789" type="text"/></label>
+      </div>
+      <label class="f"><span>بريد بلوجر للنشر (Mail2Blogger)</span><input id="sMail" placeholder="username.secret@blogger.com" type="text"/></label>
+      <div class="row"><button class="btn" id="sPub">حفظ إعدادات النشر</button><button class="btn ghost" id="sPing">اختبار Apps Script</button><span class="pill" id="sPubStat">—</span></div>
+    </div>
+
+    <div class="card">
+      <h2>تثبيت التطبيق</h2>
+      <p class="hint">يمكن تثبيت الاستوديو كتطبيق على الشاشة الرئيسية، فيفتح بملء الشاشة بلا شريط متصفح.</p>
+      <div class="row"><button class="btn" id="installBtn2">تثبيت على هذا الجهاز</button></div>
+      <div class="note" style="margin-top:12px">على iPhone: افتح الصفحة في Safari ثم زر المشاركة ← «إضافة إلى الشاشة الرئيسية». على أندرويد: قائمة Chrome ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</div>
+    </div>
+
+    <div class="card">
+      <h2>النسخ الاحتياطي</h2>
+      <div class="row">
+        <button class="btn ghost" id="sExport">تصدير الإعدادات</button>
+        <button class="btn ghost" id="sImportBtn">استيراد الإعدادات</button>
+        <input accept="application/json" id="sImport" style="display:none" type="file"/>
+        <button class="btn ghost" id="sWipe">حذف كل شيء من هذا المتصفح</button>
+      </div>
+      <div class="note" style="margin-top:12px">الإعدادات والمقالات محفوظة في متصفحك. لا تفتح الملف في وضع التصفح المتخفي وإلا ضاعت.</div>
+    </div>
+  </section>
+
+</main>
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- helpers ---------- */
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var LS='bs_v1', LSD='bs_draft_v1';
+var lang='ar';
+try{var lg=(document.documentElement.getAttribute('lang')||'ar').slice(0,2); if(lg){lang=lg;}}catch(e){}
+var toastEl=$('#toast');
+function toast(msg,kind){
+  var d=document.createElement('div');
+  d.textContent=msg;
+  if(kind==='err'){d.className='err';}
+  toastEl.innerHTML=''; toastEl.appendChild(d);
+  setTimeout(function(){d.classList.add('show');},10);
+  clearTimeout(window.__tt);
+  window.__tt=setTimeout(function(){d.classList.remove('show');},3800);
+}
+function pill(el,txt,kind){el.className='pill'+(kind?' '+kind:'');el.textContent=txt;}
+
+/* ---------- settings ---------- */
+var DEF={gem:'',gemModel:'gemini-3.8-flash',oai:'',oaiModel:'gpt-4.1-mini',cmpBase:'',cmpKey:'',cmpModel:'',def:'gemini',asUrl:'',asToken:'',blogId:'',mail:''};
+var S=DEF;
+try{var raw=localStorage.getItem(LS); if(raw){S=Object.assign({},DEF,JSON.parse(raw));}}catch(e){}
+function saveS(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){toast('تعذر الحفظ في المتصفح','err');}}
+
+var F={gem:'#sGem',gemModel:'#sGemModel',oai:'#sOai',oaiModel:'#sOaiModel',cmpBase:'#sCmpBase',cmpKey:'#sCmpKey',cmpModel:'#sCmpModel',def:'#sDefault',asUrl:'#sAsUrl',asToken:'#sAsToken',blogId:'#sBlogId',mail:'#sMail'};
+function bindSettings(){
+  Object.keys(F).forEach(function(k){var el=$(F[k]); if(el){el.value=S[k]||'';}});
+  var has=(S.gem||S.oai||S.cmpKey);
+  pill($('#sStat'),has?'محفوظ':'لم يُضبط بعد',has?'ok':'wait');
+}
+function readSettings(){
+  Object.keys(F).forEach(function(k){var el=$(F[k]); if(el){S[k]=el.value.trim();}});
+  saveS(); fillProv(); bindSettings();
+}
+
+/* ---------- tabs ---------- */
+function showTab(name){
+  $$('.tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===name);});
+  $$('.tab').forEach(function(t){t.classList.toggle('on',t.id==='tab-'+name);});
+  var act=$('.tabs button.on');
+  if(act&&act.scrollIntoView){try{act.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('.tabs button').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'));});});
+
+/* ---------- provider selects ---------- */
+function fillProv(){
+  var list=[['gemini','Gemini']];
+  if(S.oai){list.push(['openai','OpenAI']);}
+  if(S.cmpBase&&S.cmpKey){list.push(['compat','مزوّد متوافق']);}
+  ['#vProv','#wProv'].forEach(function(sel){
+    var el=$(sel); if(!el){return;}
+    var cur=el.value||S.def;
+    el.innerHTML=list.map(function(p){
+      var on=(p[0]===(cur||S.def))?' selected':'';
+      return '<option value="'+p[0]+'"'+on+'>'+p[1]+'</option>';
+    }).join('');
+  });
+}
+
+/* ---------- AI layer ---------- */
+function gemText(system,parts,model){
+  if(!S.gem){return Promise.reject(new Error('أضف مفتاح Gemini في الإعدادات أولًا.'));}
+  var body={model:model||S.gemModel,input:parts};
+  if(system){body.system_instruction=system;}
+  return fetch('https://generativelanguage.googleapis.com/v1beta/interactions',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-goog-api-key':S.gem},
+    body:JSON.stringify(body)
+  }).then(function(r){
+    return r.text().then(function(t){
+      var j=null;
+      try{j=JSON.parse(t);}catch(e){throw new Error('رد غير مفهوم من Gemini: '+t.slice(0,180));}
+      if(!r.ok){throw new Error((j.error&&j.error.message)||('Gemini HTTP '+r.status));}
+      var out='';
+      (j.steps||[]).forEach(function(s){
+        (s.content||[]).forEach(function(c){if(c.type==='text'&&c.text){out+=c.text;}});
+      });
+      if(!out&&j.output_text){out=j.output_text;}
+      if(!out){throw new Error('لم يرجع Gemini نصًا. قد يكون الموديل غير متاح لحسابك.');}
+      return out;
+    });
+  });
+}
+function bridgeAI(base,key,model,system,user){
+  if(!S.asUrl){return Promise.reject(new Error('هذا المزوّد لا يسمح بالاتصال من المتصفح. أضف رابط Apps Script في الإعدادات للمرور عبره.'));}
+  return fetch(S.asUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({token:S.asToken,action:'ai',base:base,key:key,model:model,system:system||'',prompt:user})})
+  .then(function(r){return r.text();})
+  .then(function(t){
+    var j=null; try{j=JSON.parse(t);}catch(e){}
+    if(!j){throw new Error('رد غير مفهوم من السكربت: '+t.slice(0,160));}
+    if(!j.ok){throw new Error(j.error||'فشل الطلب عبر السكربت');}
+    return j.text||'';
+  });
+}
+function chatText(base,key,model,system,user){
+  if(!key){return Promise.reject(new Error('لا يوجد مفتاح لهذا المزوّد.'));}
+  var url=(base||'https://api.openai.com/v1').replace(/\/+$/,'')+'/chat/completions';
+  return fetch(url,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+    body:JSON.stringify({model:model,temperature:0.7,messages:[{role:'system',content:system||''},{role:'user',content:user}]})
+  }).catch(function(err){
+    if(String(err && err.message).indexOf('fetch') > -1 || String(err && err.name) === 'TypeError'){
+      return bridgeAI(base,key,model,system,user);
+    }
+    throw err;
+  }).then(function(r){
+    return r.text().then(function(t){
+      var j=null;
+      try{j=JSON.parse(t);}catch(e){throw new Error('رد غير مفهوم: '+t.slice(0,180));}
+      if(!r.ok){throw new Error((j.error&&j.error.message)||('HTTP '+r.status));}
+      var c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+      if(!c){throw new Error('لم يرجع المزوّد نصًا.');}
+      return c;
+    });
+  });
+}
+function aiText(prov,system,prompt){
+  if(prov==='openai'){return chatText('https://api.openai.com/v1',S.oai,S.oaiModel,system,prompt);}
+  if(prov==='compat'){return chatText(S.cmpBase,S.cmpKey,S.cmpModel,system,prompt);}
+  return gemText(system,[{type:'text',text:prompt}]);
+}
+function aiVision(system,prompt,media){
+  if(media.kind==='url'){
+    return gemText(system,[{type:'text',text:prompt},{type:'video',uri:media.url}]);
+  }
+  return gemText(system,[{type:'text',text:prompt},{type:'video',data:media.data,mime_type:media.mime}]);
+}
+function parseJSON(t){
+  if(!t){throw new Error('رد فارغ من المزوّد.');}
+  var s=String(t).trim().replace(/^```[a-z]*\s*/i,'').replace(/```\s*$/,'').trim();
+  var a=s.indexOf('{'), b=s.lastIndexOf('}');
+  if(a<0||b<a){throw new Error('لم أجد JSON في الرد: '+s.slice(0,160));}
+  var obj=JSON.parse(s.slice(a,b+1));
+  if(obj.article){obj.article=cleanHTML(obj.article);}
+  if(typeof obj.labels==='string'){obj.labels=obj.labels.split(/[,،]/);}
+  obj.labels=(obj.labels||[]).map(function(x){return String(x).trim();}).filter(Boolean).slice(0,6);
+  return obj;
+}
+function cleanHTML(h){
+  return String(h)
+    .replace(/```[a-z]*/gi,'')
+    .replace(/<\/?(html|head|body|script|style)[^>]*>/gi,'')
+    .replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi,'<h2>$1</h2>')
+    .trim();
+}
+
+/* ---------- prompts ---------- */
+var LEN={short:'حوالي 500 كلمة',mid:'حوالي 900 كلمة',long:'حوالي 1400 كلمة'};
+var TONE={teach:'تعليمي عملي خطوة بخطوة',news:'خبري مباشر وموضوعي',story:'سردي مشوّق',review:'تحليلي نقدي متوازن'};
+var SYS='أنت محرر عربي محترف يكتب لمدونة فيديو عربية. تكتب بعربية فصحى واضحة وجمل قصيرة، وتتجنب الحشو والعبارات الجاهزة.';
+function jsonRule(){
+  return 'أعد النتيجة بصيغة JSON فقط بلا أي نص قبلها أو بعدها، بهذا الشكل:\n'+
+  '{"title":"عنوان دقيق وجذاب حتى 70 حرفًا","description":"وصف للمقال حتى 160 حرفًا","labels":["تصنيف1","تصنيف2","تصنيف3"],"article":"<h2>عنوان فرعي</h2><p>فقرة</p>"}\n'+
+  'قواعد المقال داخل article: HTML فقط، استخدم h2 وp وul وblockquote، بلا وسوم html أو head أو body، بلا markdown، بلا صور، ولا تكرر العنوان في أول سطر.';
+}
+function videoPrompt(o){
+  return 'شاهد هذا الفيديو ثم اكتب مقالًا عربيًا يعرض محتواه كاملًا لمن لم يشاهده.\n'+
+  'الطول المطلوب: '+LEN[o.len]+'. الأسلوب: '+TONE[o.tone]+'.\n'+
+  'ابدأ بمقدمة قصيرة تشرح لماذا يستحق الفيديو المشاهدة، ثم غطِّ الأفكار الأساسية بالترتيب مع عناوين فرعية، واختم بخلاصة عملية في نقاط.\n'+
+  'لا تخترع معلومات غير موجودة في الفيديو، وإذا لم تفهم جزءًا فاكتب ما فهمته فقط.\n'+
+  (o.extra?('تعليمات إضافية من صاحب المدونة: '+o.extra+'\n'):'')+
+  jsonRule();
+}
+function writePrompt(o){
+  return 'اكتب مقالًا عربيًا عن: '+o.topic+'.\n'+
+  (o.keys?('اجعل هذه الكلمات المفتاحية حاضرة بشكل طبيعي: '+o.keys+'.\n'):'')+
+  'الطول: '+LEN[o.len]+'. الأسلوب: '+TONE[o.tone]+'.\n'+
+  'ابدأ بمقدمة تشد القارئ في سطرين، ثم عناوين فرعية واضحة، ثم خلاصة عملية في نهاية المقال. لا تحشُ ولا تكرر.\n'+
+  jsonRule();
+}
+
+/* ---------- video to article ---------- */
+var srcKind='url';
+$$('.src-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    srcKind=b.getAttribute('data-src');
+    $$('.src-btn').forEach(function(x){x.classList.toggle('on',x===b);});
+    $('#srcUrl').style.display=(srcKind==='url')?'block':'none';
+    $('#srcFile').style.display=(srcKind==='file')?'block':'none';
+  });
+});
+function fileToB64(file){
+  return new Promise(function(res,rej){
+    if(file.size>15*1024*1024){rej(new Error('الملف أكبر من 15 ميجابايت. استخدم فيديو أقصر أو رابطًا.'));return;}
+    var fr=new FileReader();
+    fr.onload=function(){var s=String(fr.result);res({kind:'b64',data:s.split(',')[1],mime:file.type||'video/mp4'});};
+    fr.onerror=function(){rej(new Error('تعذر قراءة الملف.'));};
+    fr.readAsDataURL(file);
+  });
+}
+function ytId(u){
+  if(!u){return '';}
+  var m=String(u).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return m?m[1]:'';
+}
+function showResult(box,r,extra){
+  box.innerHTML='';
+  var h=document.createElement('h3'); h.textContent=r.title||''; h.style.margin='0 0 6px'; h.style.fontSize='17px';
+  var p=document.createElement('p'); p.textContent=r.description||''; p.style.cssText='color:var(--muted);font-size:13.5px;margin:0 0 10px';
+  var tags=document.createElement('div'); tags.className='row'; tags.style.marginBottom='10px';
+  (r.labels||[]).forEach(function(l){var s=document.createElement('span');s.className='pill';s.textContent=l;tags.appendChild(s);});
+  var prev=document.createElement('div'); prev.className='prev'; prev.innerHTML=r.article||'';
+  var b=document.createElement('button'); b.className='btn'; b.textContent='استخدم هذا المقال'; b.style.marginTop='12px';
+  b.addEventListener('click',function(){fillCompose(r,extra);});
+  box.appendChild(h); box.appendChild(p); box.appendChild(tags); box.appendChild(prev); box.appendChild(b);
+}
+$('#vGo').addEventListener('click',function(){
+  var btn=this;
+  var prov=$('#vProv').value||'gemini';
+  var url=$('#vUrl').value.trim();
+  var file=$('#vFile').files[0];
+  if(!url&&!file){toast('ضع رابط فيديو أو ارفع ملفًا','err');return;}
+  if(prov!=='gemini'){toast('تحويل الفيديو إلى مقال يحتاج Gemini حاليًا','err');return;}
+  if(url&&!ytId(url)){toast('الرابط ليس رابط يوتيوب واضحًا، وسأحاول معه كما هو','err');}
+  btn.disabled=true; pill($('#vStat'),'جاري تحليل الفيديو...','wait');
+  var mediaP=file?fileToB64(file):Promise.resolve({kind:'url',url:url});
+  mediaP.then(function(media){
+    var prompt=videoPrompt({len:$('#vLen').value,tone:$('#vTone').value,extra:$('#vExtra').value.trim()});
+    return aiVision(SYS,prompt,media);
+  }).then(function(txt){
+    var r=parseJSON(txt);
+    pill($('#vStat'),'تم','ok');
+    showResult($('#vOut'),r,{video:url});
+  }).catch(function(e){
+    pill($('#vStat'),'خطأ','bad');
+    toast(e.message||'فشل الطلب','err');
+    $('#vOut').textContent='';
+  }).then(function(){btn.disabled=false;});
+});
+
+/* ---------- write ---------- */
+$('#wGo').addEventListener('click',function(){
+  var btn=this;
+  var topic=$('#wTopic').value.trim();
+  if(!topic){toast('اكتب الموضوع أولًا','err');return;}
+  btn.disabled=true; pill($('#wStat'),'جاري الكتابة...','wait');
+  aiText($('#wProv').value||'gemini',SYS,writePrompt({topic:topic,keys:$('#wKeys').value.trim(),len:$('#wLen').value,tone:$('#wTone').value}))
+  .then(function(txt){
+    var r=parseJSON(txt);
+    pill($('#wStat'),'تم','ok');
+    showResult($('#wOut'),r,{});
+  }).catch(function(e){
+    pill($('#wStat'),'خطأ','bad');
+    toast(e.message||'فشل الطلب','err');
+  }).then(function(){btn.disabled=false;});
+});
+
+/* ---------- compose ---------- */
+function labelsArr(){
+  return $('#cLabels').value.split(/[,،]/).map(function(s){return s.trim();}).filter(Boolean);
+}
+function fillCompose(r,extra){
+  $('#cTitle').value=r.title||'';
+  $('#cLabels').value=(r.labels||[]).join(', ');
+  $('#cBody').value=r.article||'';
+  $('#cDesc').value=r.description||'';
+  if(extra&&extra.video&&!$('#cVideo').value){$('#cVideo').value=extra.video;}
+  saveDraft(); showTab('compose'); renderPreview();
+}
+function postHTML(){
+  var out='';
+  var v=$('#cVideo').value.trim();
+  var id=ytId(v);
+  if(id){
+    out+='<div class="video-embed"><iframe width="560" height="315" src="https://www.youtube.com/embed/'+id+'" frameborder="0" allowfullscreen="allowfullscreen"></iframe></div>\n';
+  }else if(v){
+    out+='<p><a href="'+v+'">'+v+'</a></p>\n';
+  }
+  out+=$('#cBody').value;
+  return out;
+}
+function renderPreview(){
+  var box=$('#cPrevBox');
+  box.innerHTML='';
+  var h=document.createElement('h1'); h.textContent=$('#cTitle').value||'بلا عنوان';
+  box.appendChild(h);
+  var art=document.createElement('div'); art.innerHTML=$('#cBody').value||'';
+  box.appendChild(art);
+  var ls=labelsArr();
+  if(ls.length){
+    var d=document.createElement('div'); d.className='labels';
+    ls.forEach(function(l){var s=document.createElement('span'); s.textContent=l; d.appendChild(s);});
+    box.appendChild(d);
+  }
+}
+$('#cPrev').addEventListener('click',renderPreview);
+$('#cCopy').addEventListener('click',function(){
+  var txt=postHTML();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){toast('تم نسخ كود المقال');},function(){toast('تعذر النسخ','err');});
+  }else{toast('المتصفح لا يدعم النسخ التلقائي','err');}
+});
+function dl(blob,name){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},1200);
+}
+$('#cDl').addEventListener('click',function(){
+  var doc='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+
+    ($('#cTitle').value||'مقال')+'</title></head><body>'+postHTML()+'</body></html>';
+  dl(new Blob([doc],{type:'text/html;charset=utf-8'}),'post.html');
+});
+$('#cClear').addEventListener('click',function(){
+  if(!confirm('تفريغ كل حقول المقال؟')){return;}
+  ['#cTitle','#cLabels','#cVideo','#cBody','#cDesc'].forEach(function(s){$(s).value='';});
+  $('#cPrevBox').innerHTML=''; saveDraft();
+});
+
+/* ---------- publish: apps script ---------- */
+/* ---------- bridge api ---------- */
+function api(payload){
+  if(!S.asUrl){return Promise.reject(new Error('أضف رابط Apps Script في الإعدادات'));}
+  payload.token=S.asToken;
+  return fetch(S.asUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+  .then(function(r){return r.text();})
+  .then(function(t){
+    var j=null; try{j=JSON.parse(t);}catch(e){}
+    if(!j){throw new Error('رد غير مفهوم من السكربت: '+t.slice(0,160));}
+    if(!j.ok){throw new Error(j.error||'فشل الطلب');}
+    return j;
+  });
+}
+
+/* ---------- manage: posts ---------- */
+var mState={items:[],next:'',q:'',status:'all',label:''};
+function stName(s){
+  return s==='live'?'منشور':(s==='draft'?'مسودة':(s==='scheduled'?'مجدول':(s||'')));
+}
+function smallBtn(label,fn,danger){
+  var b=document.createElement('button');
+  b.className='btn ghost sm'+(danger?' danger':'');
+  b.type='button'; b.textContent=label;
+  b.addEventListener('click',fn);
+  return b;
+}
+function loadStats(){
+  api({action:'stats',blogId:S.blogId}).then(function(j){
+    $('#stPosts').textContent=(j.name?j.name+' — ':'')+'المقالات: '+j.posts;
+    $('#st7').textContent='مشاهدات 7 أيام: '+j.views7;
+    $('#st30').textContent='مشاهدات 30 يومًا: '+j.views30;
+  }).catch(function(e){toast(e.message,'err');});
+}
+function loadPosts(reset){
+  if(!S.asUrl){return;}
+  if(reset){mState.items=[];mState.next='';}
+  $('#mOut').textContent='جاري التحميل...';
+  api({action:'posts',blogId:S.blogId,status:mState.status,q:mState.q,labels:mState.label,pageToken:mState.next||'',max:25})
+  .then(function(j){
+    mState.items=mState.items.concat(j.items||[]);
+    mState.next=j.next||'';
+    $('#mOut').textContent='';
+    renderPosts(); buildLabels();
+  }).catch(function(e){$('#mOut').textContent='فشل: '+e.message;});
+}
+function postOp(action,id){
+  api({action:action,blogId:S.blogId,postId:id}).then(function(){
+    toast('تم'); loadPosts(true); loadStats();
+  }).catch(function(e){toast(e.message,'err');});
+}
+function editPost(id){
+  api({action:'post',blogId:S.blogId,postId:id}).then(function(j){
+    loadForEdit(j.post);
+  }).catch(function(e){toast(e.message,'err');});
+}
+function renderPosts(){
+  var box=$('#mList'); box.innerHTML='';
+  if(!mState.items.length){box.innerHTML='<div class="note">لا توجد مقالات في هذه القائمة.</div>';return;}
+  mState.items.forEach(function(p){
+    var row=document.createElement('div'); row.className='prow';
+    var left=document.createElement('div'); left.className='pleft';
+    var a=document.createElement('a');
+    a.href=p.url||'#'; a.target='_blank'; a.rel='noreferrer';
+    a.className='ptitle'; a.textContent=p.title||'(بلا عنوان)';
+    var meta=document.createElement('div'); meta.className='pmeta';
+    var bits=[];
+    if(p.published){bits.push(new Date(p.published).toLocaleDateString(lang));}
+    bits.push(stName(p.status));
+    if(p.labels&&p.labels.length){bits.push(p.labels.join('، '));}
+    meta.textContent=bits.join(' • ');
+    left.appendChild(a); left.appendChild(meta);
+    var acts=document.createElement('div'); acts.className='pacts';
+    acts.appendChild(smallBtn('تعديل',function(){editPost(p.id);}));
+    if(p.status==='draft'){acts.appendChild(smallBtn('نشر',function(){postOp('publishOne',p.id);}));}
+    if(p.status==='live'||p.status==='scheduled'){acts.appendChild(smallBtn('إلى مسودة',function(){postOp('revert',p.id);}));}
+    acts.appendChild(smallBtn('حذف',function(){
+      if(confirm('حذف «'+(p.title||'')+'» نهائيًا؟')){postOp('remove',p.id);}
+    },true));
+    row.appendChild(left); row.appendChild(acts);
+    box.appendChild(row);
+  });
+  $('#mMore').style.display=mState.next?'inline-flex':'none';
+}
+function buildLabels(){
+  var box=$('#mLabels'); box.innerHTML='';
+  var map={};
+  mState.items.forEach(function(p){(p.labels||[]).forEach(function(l){map[l]=(map[l]||0)+1;});});
+  var keys=Object.keys(map).sort(function(a,b){return map[b]-map[a];}).slice(0,14);
+  if(mState.label){
+    var c=document.createElement('button');
+    c.className='pill'; c.type='button'; c.textContent='✕ '+mState.label;
+    c.addEventListener('click',function(){mState.label='';loadPosts(true);});
+    box.appendChild(c);
+  }
+  keys.forEach(function(k){
+    if(k===mState.label){return;}
+    var b=document.createElement('button');
+    b.className='pill'; b.type='button'; b.textContent=k+' ('+map[k]+')';
+    b.addEventListener('click',function(){mState.label=k;loadPosts(true);});
+    box.appendChild(b);
+  });
+}
+$('#mRefresh').addEventListener('click',function(){loadStats();loadPosts(true);});
+$('#mMore').addEventListener('click',function(){loadPosts(false);});
+$('#mStatus').addEventListener('change',function(){mState.status=this.value;loadPosts(true);});
+var sTimer=null;
+$('#mSearch').addEventListener('input',function(){
+  var v=this.value.trim();
+  clearTimeout(sTimer);
+  sTimer=setTimeout(function(){mState.q=v;loadPosts(true);},450);
+});
+
+/* ---------- manage: comments ---------- */
+function loadComments(){
+  if(!S.asUrl){toast('أضف رابط Apps Script أولًا','err');return;}
+  var box=$('#cmList'); box.textContent='جاري التحميل...';
+  api({action:'comments',blogId:S.blogId,status:$('#cmStatus').value}).then(function(j){
+    box.innerHTML='';
+    if(!j.items.length){box.innerHTML='<div class="note">لا توجد تعليقات في هذه الحالة.</div>';return;}
+    j.items.forEach(function(c){
+      var d=document.createElement('div'); d.className='crow';
+      var head=document.createElement('div'); head.className='chead';
+      head.textContent=(c.author||'زائر')+' • '+(c.published?new Date(c.published).toLocaleDateString(lang):'');
+      var body=document.createElement('div'); body.className='cbody'; body.textContent=c.content||'';
+      var acts=document.createElement('div'); acts.className='pacts';
+      if(c.status!=='live'){acts.appendChild(smallBtn('موافقة',function(){commentOp('approve',c.id);}));}
+      acts.appendChild(smallBtn('إزالة المحتوى',function(){commentOp('remove',c.id);}));
+      acts.appendChild(smallBtn('مزعج',function(){commentOp('spam',c.id);}));
+      acts.appendChild(smallBtn('حذف',function(){
+        if(confirm('حذف التعليق نهائيًا؟')){commentOp('delete',c.id);}
+      },true));
+      d.appendChild(head); d.appendChild(body); d.appendChild(acts);
+      box.appendChild(d);
+    });
+  }).catch(function(e){box.textContent='فشل: '+e.message;});
+}
+function commentOp(op,id){
+  api({action:'comment',op:op,commentId:id,blogId:S.blogId}).then(function(){
+    toast('تم'); loadComments();
+  }).catch(function(e){toast(e.message,'err');});
+}
+var mBtn=$('.tabs button[data-tab="manage"]');
+if(mBtn){mBtn.addEventListener('click',function(){
+  if(!S.asUrl){toast('أضف رابط Apps Script في الإعدادات أولًا','err');return;}
+  loadStats(); loadPosts(true);
+});}
+$('#cmLoad').addEventListener('click',loadComments);
+$('#cmStatus').addEventListener('change',loadComments);
+
+/* ---------- edit mode ---------- */
+var editId='';
+function loadForEdit(p){
+  editId=p.id||'';
+  var html=p.content||'';
+  var vid='';
+  var m=html.match(/<div class="video-embed">[\s\S]*?<\/div>/i);
+  if(m){
+    var idm=m[0].match(/(?:embed\/|v=)([A-Za-z0-9_-]{6,})/);
+    if(idm){vid=idm[1];}
+    html=html.replace(m[0],'');
+  }
+  $('#cTitle').value=p.title||'';
+  $('#cLabels').value=(p.labels||[]).join(', ');
+  $('#cVideo').value=vid?('https://www.youtube.com/watch?v='+vid):'';
+  $('#cBody').value=html.trim();
+  $('#cDesc').value='';
+  $('#editPill').style.display='';
+  $('#editPill').textContent='تعديل: '+String(p.title||'').slice(0,40);
+  $('#editCancel').style.display='';
+  showTab('compose'); renderPreview(); saveDraft();
+}
+function clearEdit(){
+  editId='';
+  $('#editPill').style.display='none';
+  $('#editCancel').style.display='none';
+}
+$('#editCancel').addEventListener('click',function(){clearEdit();toast('أُلغي التعديل');});
+
+/* ---------- publish with edit + schedule ---------- */
+function publish(force){
+  if(!S.asUrl){toast('أضف رابط Apps Script في الإعدادات أولًا','err'); showTab('settings'); return;}
+  var title=$('#cTitle').value.trim();
+  if(!title){toast('العنوان مطلوب','err');return;}
+  var mode=$('#cStatus').value;
+  if(force==='schedule'){mode='schedule';}
+  var payload={token:S.asToken,action:(editId?'update':'publish'),blogId:S.blogId,title:title,
+    content:postHTML(),labels:labelsArr(),mode:mode,description:$('#cDesc').value.trim()};
+  if(editId){payload.postId=editId;}
+  if(mode==='schedule'){
+    var w=$('#cWhen').value;
+    if(!w){toast('حدد تاريخ ووقت النشر','err');return;}
+    payload.when=new Date(w).toISOString();
+  }
+  var out=$('#cOut'); out.textContent=(mode==='schedule'?'جاري الجدولة...':'جاري الحفظ...');
+  fetch(S.asUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+  .then(function(r){return r.text();})
+  .then(function(t){
+    var j=null; try{j=JSON.parse(t);}catch(e){}
+    if(j&&j.ok){
+      out.innerHTML='';
+      var msg=j.scheduled?'تمت الجدولة.':(j.draft?'تم حفظ المسودة.':'تم النشر.');
+      var p=document.createElement('div'); p.textContent=msg; out.appendChild(p);
+      if(j.url){var a=document.createElement('a'); a.href=j.url; a.target='_blank'; a.rel='noreferrer';
+        a.textContent=j.url; a.style.display='block'; a.style.marginTop='6px'; out.appendChild(a);}
+      if(editId){clearEdit();}
+      if(S.asUrl&&$('#tab-manage').classList.contains('on')){loadPosts(true);loadStats();}
+    }else{
+      out.textContent='فشل: '+((j&&j.error)||t.slice(0,300));
+    }
+  })
+  .catch(function(e){out.textContent='فشل الاتصال بالسكربت: '+e.message;});
+}
+$('#cPublish').addEventListener('click',function(){publish();});
+$('#cSchedule').addEventListener('click',function(){publish('schedule');});
+
+/* ---------- publish: email ---------- */
+function b64utf8(s){return btoa(unescape(encodeURIComponent(s)));}
+$('#cEmail').addEventListener('click',function(){
+  if(!S.mail){toast('أضف بريد بلوجر في الإعدادات','err'); showTab('settings'); return;}
+  var body=postHTML();
+  if(body.length>1600){
+    toast('المقال طويل على تطبيق البريد. استخدم «تنزيل رسالة .eml» وأرسلها من Gmail.','err');
+    return;
+  }
+  var href='mailto:'+encodeURIComponent(S.mail)+'?subject='+encodeURIComponent($('#cTitle').value||'')+'&body='+encodeURIComponent(body);
+  window.location.href=href;
+});
+$('#cEml').addEventListener('click',function(){
+  if(!S.mail){toast('أضف بريد بلوجر في الإعدادات','err'); showTab('settings'); return;}
+  var title=$('#cTitle').value||'مقال جديد';
+  var subj='=?UTF-8?B?'+b64utf8(title)+'?=';
+  var html='<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>'+postHTML()+'</body></html>';
+  var msg=['To: '+S.mail,'Subject: '+subj,'MIME-Version: 1.0','Content-Type: text/html; charset=UTF-8','Content-Transfer-Encoding: 8bit','',html].join('\r\n');
+  dl(new Blob([msg],{type:'message/rfc822'}),'blog-post.eml');
+  toast('افتح الملف من التنزيلات وأرسله من Gmail');
+});
+
+/* ---------- settings actions ---------- */
+$('#sSave').addEventListener('click',function(){readSettings(); toast('تم حفظ المفاتيح');});
+$('#sPub').addEventListener('click',function(){readSettings(); toast('تم حفظ إعدادات النشر'); pill($('#sPubStat'),'محفوظ','ok');});
+$('#sTest').addEventListener('click',function(){
+  readSettings();
+  pill($('#sStat'),'جاري الاختبار...','wait');
+  aiText(S.def,SYS,'أعد كلمة واحدة فقط: تم').then(function(t){
+    pill($('#sStat'),'يعمل ✓','ok'); toast('الاتصال ناجح: '+String(t).slice(0,40));
+  }).catch(function(e){pill($('#sStat'),'فشل','bad'); toast(e.message||'فشل','err');});
+});
+$('#sPing').addEventListener('click',function(){
+  readSettings();
+  if(!S.asUrl){toast('أضف رابط Apps Script','err');return;}
+  pill($('#sPubStat'),'جاري الاختبار...','wait');
+  var u=S.asUrl+(S.asUrl.indexOf('?')>-1?'&':'?')+'action=ping&token='+encodeURIComponent(S.asToken);
+  fetch(u).then(function(r){return r.text();}).then(function(t){
+    var j=null; try{j=JSON.parse(t);}catch(e){}
+    if(j&&j.ok){pill($('#sPubStat'),'يعمل ✓','ok'); toast('السكربت جاهز: '+((j.blogs&&j.blogs.length)?j.blogs.join(' | '):'متصل'));}
+    else{pill($('#sPubStat'),'فشل','bad'); toast('رد السكربت: '+t.slice(0,200),'err');}
+  }).catch(function(e){pill($('#sPubStat'),'فشل','bad'); toast('تعذر الاتصال: '+e.message,'err');});
+});
+$('#sExport').addEventListener('click',function(){
+  dl(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),'studio-settings.json');
+});
+$('#sImportBtn').addEventListener('click',function(){$('#sImport').click();});
+$('#sImport').addEventListener('change',function(){
+  var f=this.files[0]; if(!f){return;}
+  var fr=new FileReader();
+  fr.onload=function(){
+    try{
+      var o=JSON.parse(String(fr.result));
+      S=Object.assign({},DEF,o); saveS(); bindSettings(); fillProv(); toast('تم الاستيراد');
+    }catch(e){toast('ملف غير صالح','err');}
+  };
+  fr.readAsText(f);
+});
+$('#sWipe').addEventListener('click',function(){
+  if(!confirm('حذف الإعدادات والمقال المحفوظ من هذا المتصفح؟')){return;}
+  localStorage.removeItem(LS); localStorage.removeItem(LSD); S=Object.assign({},DEF);
+  bindSettings(); fillProv(); toast('تم الحذف');
+});
+
+/* ---------- draft ---------- */
+function saveDraft(){
+  try{
+    localStorage.setItem(LSD,JSON.stringify({t:$('#cTitle').value,l:$('#cLabels').value,v:$('#cVideo').value,b:$('#cBody').value,d:$('#cDesc').value}));
+  }catch(e){}
+}
+function loadDraft(){
+  try{
+    var o=JSON.parse(localStorage.getItem(LSD)||'null');
+    if(!o){return;}
+    $('#cTitle').value=o.t||''; $('#cLabels').value=o.l||''; $('#cVideo').value=o.v||'';
+    $('#cBody').value=o.b||''; $('#cDesc').value=o.d||'';
+    if(o.b){renderPreview();}
+  }catch(e){}
+}
+['#cTitle','#cLabels','#cVideo','#cBody','#cDesc'].forEach(function(s){
+  var el=$(s); if(el){el.addEventListener('input',saveDraft);}
+});
+
+/* ---------- install (PWA) ---------- */
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault(); deferredPrompt=e;
+  var b=$('#installBtn'); if(b){b.style.display='grid';}
+});
+function doInstall(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){deferredPrompt=null;var b=$('#installBtn');if(b){b.style.display='none';}});
+  }else{
+    toast('إن لم تظهر نافذة التثبيت: من قائمة المتصفح اختر «تثبيت التطبيق»، وعلى iPhone من زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».');
+  }
+}
+if($('#installBtn')){$('#installBtn').addEventListener('click',doInstall);}
+if($('#installBtn2')){$('#installBtn2').addEventListener('click',doInstall);}
+
+/* ---------- service worker ---------- */
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
+
+/* ---------- init ---------- */
+bindSettings(); fillProv(); loadDraft();
+if(!S.gem&&!S.oai&&!S.cmpKey){showTab('settings');}
+})();
+</script>
+</body>
+</html>
