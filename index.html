@@ -10918,6 +10918,31 @@ idbProbe().then(function(){svBoot();},function(){svBoot();});
   },true);
 })();
 
+/* ===== v38: a site link is a normal navigation - the browser, no tab, no card ===== */
+(function(){
+  siteOpen=function(u,title){
+    u=String(u==null?'':u).trim();if(!u)return;
+    try{sitesAdd(u,title);}catch(e){}
+    openExt(u);
+  };
+  /* the sheet says "open in browser" for a site again, because that is what happens */
+  var _v38Act=openActions;
+  openActions=function(i){
+    _v38Act(i);
+    try{
+      var it=items[i];if(!it)return;
+      var b=$('actList').querySelector('[data-a="here"]');
+      if(b&&!opensHere30(it.u,it.k||''))b.innerHTML='<i>'+IC_LINK+'</i>'+esc(t('v30.openbrowser'));
+    }catch(e){}
+  };
+  /* a site tab restored from an older session is not a thing any more */
+  try{
+    for(var i=TABS.length-1;i>=0;i--){
+      if(TABS[i]&&TABS[i].mode==='web'){try{tvClose(i);}catch(e){}}
+    }
+  }catch(e){}
+})();
+
 })();
 
 
