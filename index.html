@@ -3590,30 +3590,30 @@ function webPaint(tab,o){
   },20000);
 }
 /* ---- the modes: video keeps the player, everything else becomes a browser tab ---- */
-var _tvMode26=tvMode;
+var _v27Mode=tvMode;
 tvMode=function(u){
-  var m=_tvMode26(u);
+  var m=_v27Mode(u);
   if(m==='yt'||m==='ytlist'||m==='media')return m;
   return 'web';
 };
-var _tvPaint26=tvPaint;
+var _v27Paint=tvPaint;
 tvPaint=function(tab,o){
   if(tab&&tab.mode==='web'){webPaint(tab,o||{});return;}
-  _tvPaint26(tab,o);
+  _v27Paint(tab,o);
 };
-var _tvStop26=tvStop;
+var _v27Stop=tvStop;
 tvStop=function(tab){
   if(tab&&tab.mode==='web'){tab.playing=false;posSave();return;}
-  _tvStop26(tab);
+  _v27Stop(tab);
 };
-var _tvWake26=tvWake;
+var _v27Wake=tvWake;
 tvWake=function(i,away){
   var tb=TABS[i];if(!tb)return;
   if(tb.mode==='web'){
     if(!tb.mounted||(!tb.frame&&!tb.noembed))webPaint(tb,{});
     return;
   }
-  _tvWake26(i,away);
+  _v27Wake(i,away);
 };
 /* how many site tabs stay loaded at once (like a browser, the ones you left stay put) */
 var WEB_KEEP=5;
@@ -3627,9 +3627,9 @@ tvTrimFrames=function(){
   arr.sort(function(a,b){return (a.lru||0)-(b.lru||0);});
   for(var j=0;j<arr.length-WEB_KEEP;j++)tvUnmount(arr[j]);
 };
-var _tvTabHTML27=tvTabHTML;
+var _v27Tab=tvTabHTML;
 tvTabHTML=function(i){
-  var tb=TABS[i],h=_tvTabHTML27(i);
+  var tb=TABS[i],h=_v27Tab(i);
   if(tb&&tb.mode==='web'){
     var host=webHost(tb.url);
     var chip='<span class="wdot2" style="background:'+esc(chColorOf(host))+'">'+esc(chLetter(host))+'</span>';
@@ -3637,18 +3637,18 @@ tvTabHTML=function(i){
   }
   return h;
 };
-var _tvActivate27=tvActivate;
+var _v27Act=tvActivate;
 tvActivate=function(i,o){
-  _tvActivate27(i,o);
+  _v27Act(i,o);
   var tb=TABS[TABI],web=!!(tb&&tb.mode==='web'),ids=['mpPrev','mpRate','mpNext'],k,el;
   for(k=0;k<ids.length;k++){el=$(ids[k]);if(el)el.style.display=web?'none':'';}
 };
 /* the setting: keep website links in the project, or send them to the phone browser */
-var _tvOpen27=tvOpen;
+var _v27Open=tvOpen;
 tvOpen=function(u,title){
   u=String(u==null?'':u).trim();if(!u)return;
   if(WEB.mode==='out'&&tvMode(u)==='web'){openExt(u);return;}
-  _tvOpen27(u,title);
+  _v27Open(u,title);
 };
 function renderWebSeg(){
   var box=$('webSeg');if(!box)return;
@@ -3682,9 +3682,9 @@ $('mpBox').addEventListener('click',function(e){
     say(t('web.learned'));
   }
 });
-var _applyI18N27=applyI18N;
+var _v27I18N=applyI18N;
 applyI18N=function(){
-  _applyI18N27();
+  _v27I18N();
   try{renderWebSeg();}catch(e){}
   try{tvRender(true);}catch(e){}
 };
@@ -3701,8 +3701,8 @@ function webNormalizeTabs(){
   if(TABI>=0&&TABI<TABS.length&&TABS[TABI].mode==='web')webPaint(TABS[TABI],{});
   try{tvRender(true);}catch(e){}
 }
-var _tvRestore27=tvRestore;
-tvRestore=function(){_tvRestore27();try{webNormalizeTabs();}catch(e){}};
+var _v27Restore=tvRestore;
+tvRestore=function(){_v27Restore();try{webNormalizeTabs();}catch(e){}};
 webNormalizeTabs();
 try{renderWebSeg();}catch(e){}
 
