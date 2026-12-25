@@ -9676,11 +9676,11 @@ function sw31Open(u,title,o){
   o=o||{};
   var s=sw31Clean(u);
   if(!s){if(o.user)say(t('sw.bad'),null,'err');return false;}
-  var m='';try{m=tvMode(s);}catch(e){}
-  if(m==='yt'||m==='ytlist'||m==='media'){
+  var d='site';try{d=v32Decide(s);}catch(e){}
+  if(d!=='site'){
     sw31Hide();
     try{tvOpen(s,title);}catch(e){}
-    if(o.user)say(t('sw.video'));
+    if(o.user&&d==='play')say(t('sw.video'));
     return true;
   }
   var key=uKey(s),i,hit=-1;
@@ -9723,22 +9723,7 @@ function sw31Go(){
   var s=sw31Clean(ai.value);
   if(!s){say(t('sw.bad'),null,'err');return;}
   try{ai.blur();}catch(e){}
-  var m='';try{m=tvMode(s);}catch(e){}
-  if(m==='yt'||m==='ytlist'||m==='media'){sw31Hide();try{tvOpen(s,'');}catch(e){}say(t('sw.video'));return;}
-  if(SW31_NEW){
-    SW31_NEW=0;
-    sw31Open(s,'',{user:1});
-    return;
-  }
-  if(SW31I>=0&&SW31[SW31I]&&SW31[SW31I].u){
-    var key=uKey(s);
-    for(var i=0;i<SW31.length;i++){
-      if(i!==SW31I&&SW31[i].u&&uKey(SW31[i].u)===key){SW31I=i;SW31[i].ts=Date.now();sw31Render();sw31Save();sw31ToBrowser(SW31[i]);return;}
-    }
-    SW31[SW31I].u=s;SW31[SW31I].t='';SW31[SW31I].ts=Date.now();
-    sw31Render();sw31Save();sw31ToBrowser(SW31[SW31I]);
-    return;
-  }
+  SW31_NEW=0;
   sw31Open(s,'',{user:1});
 }
 function sw31CardAct(a){
@@ -9769,24 +9754,6 @@ opensHere30=function(u,k){
   var m='';try{m=tvMode(u);}catch(e){}
   return (m==='yt'||m==='ytlist'||m==='media');
 };
-/* tapping the body of a website card used to jump straight out of the project
-   without recording anything: it now goes through the tab manager */
-(function(){
-  var L=$('list');if(!L)return;
-  L.addEventListener('click',function(e){
-    var el=e.target;if(!el||!el.closest)return;
-    if(state.selmode)return;
-    if(document.body.classList.contains('sovopen'))return;
-    if(el.closest('.cbx,.pinbtn,.act,.cp,.opn'))return;
-    var a=el.closest('a.link');if(!a)return;
-    if(a.getAttribute('data-yt')||a.getAttribute('data-play'))return;
-    var card=el.closest('.card');if(!card)return;
-    var it=items[+card.getAttribute('data-i')];if(!it)return;
-    if(linkType(it.u,it.k||'')!=='link')return;
-    e.preventDefault();
-    try{tvOpen(it.u,titleOf(it));}catch(x){}
-  });
-})();
 /* the settings row: the tabs, and the list of every site he opened */
 renderWebSeg=function(){
   var box=$('webSeg');if(!box)return;
@@ -9815,6 +9782,177 @@ refresh=function(){
   try{var b=$('webSeg');if(b&&b._w31)renderWebSeg();}catch(e){}
 };
 try{sw31Pill();}catch(e){}
+
+/* ============================================================
+   v32 — videos stay inside the project, and the viewer footer is one row.
+   ============================================================ */
+(function(){
+  var S={
+    ar:{
+      'v32.cantYt':'هاد الفيديو ما كيتشغلش هنا، حيت الناشر منع التشغيل خارج يوتيوب. المشروع ما كيديرش سيرفر ولا بروكسي، فما كاينش طريق آخر باش يتشغل هنا.',
+      'v32.cantHost':'هاد الموقع ما كيسمحش بالفيديو يتحل داخل صفحة أخرى، وما كاينش سيرفر فالمشروع باش نجيبو من مكان آخر.',
+      'v32.close':'سد المشغل',
+      'v32.err':'الفيديو ما بانش هنا'
+    },
+    en:{
+      'v32.cantYt':'This video does not play here: the uploader blocked playing outside YouTube. The project uses no server and no proxy, so there is no other way to play it here.',
+      'v32.cantHost':'This site does not allow a video to play inside another page, and the project uses no server to fetch it from elsewhere.',
+      'v32.close':'Close the viewer',
+      'v32.err':'This video does not play here'
+    },
+    fr:{
+      'v32.cantYt':'Cette vidéo ne se lit pas ici : l’auteur a bloqué la lecture en dehors de YouTube. Le projet n’utilise ni serveur ni proxy, il n’y a donc pas d’autre moyen de la lire ici.',
+      'v32.cantHost':'Ce site n’autorise pas une vidéo à se lire dans une autre page, et le projet n’utilise aucun serveur pour la récupérer ailleurs.',
+      'v32.close':'Fermer le lecteur',
+      'v32.err':'Cette vidéo ne se lit pas ici'
+    },
+    es:{
+      'v32.cantYt':'Este vídeo no se reproduce aquí: el autor bloqueó la reproducción fuera de YouTube. El proyecto no usa servidor ni proxy, así que no hay otra forma de verlo aquí.',
+      'v32.cantHost':'Este sitio no permite que un vídeo se reproduzca dentro de otra página, y el proyecto no usa ningún servidor para traerlo de otro lugar.',
+      'v32.close':'Cerrar el reproductor',
+      'v32.err':'Este vídeo no se ve aquí'
+    }
+  };
+  for(var l in S){if(!I18N[l])continue;for(var k in S[l])I18N[l][k]=S[l][k];}
+})();
+
+/* the Brave button leaves the footer: the ⋮ menu already opens a link in the browser */
+try{var _mb32=$('mpBrave');if(_mb32&&_mb32.parentNode)_mb32.parentNode.removeChild(_mb32);}catch(e){}
+(function(){
+  var _oa32=openActions;
+  openActions=function(i){
+    _oa32(i);
+    try{
+      var rows=$('actList');if(!rows)return;
+      var b=rows.querySelector('[data-a="brave"]');
+      if(b&&b.parentNode)b.parentNode.removeChild(b);
+      var it=items[i];if(!it)return;
+      var ty='link';try{ty=linkType(it.u,it.k||'');}catch(e){}
+      if(ty==='video'||ty==='audio'){
+        var op=rows.querySelector('[data-a="open"]');
+        if(op&&op.parentNode)op.parentNode.removeChild(op);
+        var here=rows.querySelector('[data-a="here"]');
+        if(here)here.innerHTML='<i>▣</i>'+esc(t('act.here'));
+      }
+    }catch(e){}
+  };
+})();
+
+/* one clean footer row: ‹ · speed · › · copy · close */
+(function(){
+  var f=$('mpFoot');
+  if(!f||$('mpShut'))return;
+  var b=document.createElement('button');
+  b.id='mpShut';b.type='button';b.textContent='✕';
+  b.setAttribute('aria-label',t('v32.close'));b.title=t('v32.close');
+  b.onclick=function(){if(TABI>=0)tvClose(TABI);else tvHide();};
+  f.appendChild(b);
+})();
+/* what this link is, kept in the viewer header instead of the crowded footer */
+(function(){
+  var hd=document.querySelector('#mp .mph');
+  if(!hd||$('mpKind'))return;
+  var sp=document.createElement('span');sp.id='mpKind';sp.className='mpkind';
+  try{hd.insertBefore(sp,$('mpTitle'));}catch(e){}
+})();
+mpFoot30=function(){
+  var sp=$('mpKind');if(!sp)return;
+  var tb=TABS[TABI];
+  if(!tb){sp.innerHTML='';sp.className='mpkind';return;}
+  var ty='link';try{ty=linkType(tb.url,tb.k||'');}catch(e){}
+  sp.innerHTML=iconFor(tb.url,tb.k||'');
+  sp.className='mpkind on k-'+ty;
+};
+
+/* a video that cannot play here says so, and offers nothing that leaves the project */
+tvBlockHTML=function(tab){
+  var h=hostOf(tab.url)||tab.url;
+  var msg=(tab.mode==='blocked')?t('v32.cantHost'):t('v32.cantYt');
+  return '<div class="pblk">'+
+    '<div class="pblkico">▶</div>'+
+    '<b dir="auto">'+esc(tab.title||h)+'</b>'+
+    '<p dir="auto">'+esc(msg)+'</p>'+
+    '<small dir="auto">'+esc(tab.url)+'</small>'+
+  '</div>';
+};
+function v32CantShow(tab){
+  if(!tab||!tab.node)return;
+  tab.embedErr=1;tab.built=true;tab.mounted=1;tab.playing=false;
+  tab.node.innerHTML='';
+  var body=document.createElement('div');body.className='pbody';
+  body.innerHTML=tvBlockHTML(tab);
+  tab.node.appendChild(body);
+  try{tvSync();}catch(e){}
+}
+/* the player reports an error when the video cannot be embedded (uploader or region) */
+window.addEventListener('message',function(e){
+  var o=e.data;
+  if(typeof o==='string'){if(o.charAt(0)!=='{')return;try{o=JSON.parse(o);}catch(_){return;}}
+  if(!o||o.event!=='onError')return;
+  var tab=null;
+  for(var i=0;i<TABS.length;i++){
+    var tb=TABS[i];if(!tb||!tb.frame||!e.source)continue;
+    var same=false;try{same=(tb.frame.contentWindow===e.source);}catch(_){same=false;}
+    if(same){tab=tb;break;}
+  }
+  if(tab)v32CantShow(tab);
+});
+
+/* one door: a page goes to the site tabs, everything the player can hold stays in the player */
+var _v32PlayerOpen=_v30Open;
+function v32CantOpen(u,title){
+  var key=uKey(u),i;
+  for(i=0;i<TABS.length;i++){if(TABS[i].key===key){tvActivate(i,{auto:true});return;}}
+  if(TABS.length>=TAB_LIMIT){say(t('tab.limit',{n:TAB_LIMIT}),null,'err');return;}
+  var tab={key:key,url:u,title:title||u,mode:'blocked',embed:'',node:null,plyr:null,src:'',
+           time:0,playing:false,built:false,mounted:0,dirty:false,revive:false};
+  var node=document.createElement('div');
+  node.className='mpane';node.setAttribute('role','tabpanel');
+  tab.node=node;$('mpBox').appendChild(node);
+  TABS.push(tab);
+  tvActivate(TABS.length-1,{auto:true});
+}
+function v32Decide(u){
+  var m='';try{m=_v27Mode(u);}catch(e){}
+  if(m==='yt'||m==='ytlist'||m==='media')return 'play';
+  if(m==='ytpage')return 'site';
+  var ty='link';try{ty=linkType(u,'');}catch(e){}
+  if(ty==='video'||ty==='audio')return 'cant';
+  return 'site';
+}
+tvOpen=function(u,title){
+  u=String(u==null?'':u).trim();if(!u)return;
+  var d=v32Decide(u);
+  if(d==='play'){_v32PlayerOpen(u,title);return;}
+  if(d==='cant'){v32CantOpen(u,title);return;}
+  siteOpen(u,title);
+};
+/* a tap on a card never leaves the project on its own */
+(function(){
+  var L=$('list');if(!L)return;
+  L.addEventListener('click',function(e){
+    var el=e.target;if(!el||!el.closest)return;
+    if(state.selmode)return;
+    if(document.body.classList.contains('sovopen'))return;
+    if(el.closest('.cbx,.pinbtn,.act,.cp,.opn'))return;
+    var a=el.closest('a.link');if(!a)return;
+    if(a.getAttribute('data-yt')||a.getAttribute('data-play'))return;
+    var card=el.closest('.card');if(!card)return;
+    var it=items[+card.getAttribute('data-i')];if(!it)return;
+    e.preventDefault();
+    try{tvOpen(it.u,titleOf(it));}catch(x){}
+  });
+})();
+var _v32I18N=applyI18N;
+applyI18N=function(){
+  _v32I18N();
+  try{
+    var b=$('mpShut');
+    if(b){b.setAttribute('aria-label',t('v32.close'));b.title=t('v32.close');}
+    mpFoot30();
+  }catch(e){}
+};
+try{mpFoot30();}catch(e){}
 
 /* ---------- go ---------- */
 try{ensureToken();}catch(e){}
@@ -9987,6 +10125,22 @@ body.locked{overflow:hidden}
 .sw31pill i{font-style:normal}
 body.swopen .sheet{z-index:70}
 body.swopen .scrim{z-index:69}
+
+/* ===== v32: one clean footer row, no Brave button, type icon in the header ===== */
+.mpf{flex-wrap:nowrap;gap:6px;padding:8px 8px calc(9px + env(safe-area-inset-bottom))}
+.mpf a,.mpf button{flex:0 0 auto;min-width:0;height:44px;padding:0 10px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpf .mpnav{gap:5px;flex:0 0 auto}
+.mpf .mpnav button{width:40px;min-width:40px;padding:0;font-size:15px}
+.mpf .mpnav button.rate{width:auto;min-width:52px;padding:0 8px;font-size:12px}
+#mpCopy{flex:1 1 auto;min-width:0}
+#mpOpen{display:none !important}
+#mpBrave{display:none !important}
+#mpShut{flex:0 0 44px;width:44px;padding:0;font-size:15px;color:#93a4bb}
+#mpKind{flex:0 0 20px;display:none;align-items:center;justify-content:center;color:#93a4bb}
+#mpKind.on{display:flex}
+#mpKind.k-video{color:#7dd3fc}
+#mpKind.k-audio{color:#a78bfa}
+#mpKind svg{width:16px;height:16px;display:block}
 </style>
 </body></html>
 
